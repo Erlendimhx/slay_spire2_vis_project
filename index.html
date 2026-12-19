@@ -2341,7 +2341,7 @@ async function init() {
         "high": 64.26
       },
       "skip": {
-        "label": "一层3抓后跳过",
+        "label": "一层第4抓起跳过",
         "field": "act1_late_skip_rate",
         "direction": "lower_better",
         "min_raw": 14.3,
@@ -2374,6 +2374,8 @@ async function init() {
       "sample_weak_total_dmg": 9.17,
       "weak_15plus_rate": 19.8,
       "other4_weak_dmg": 4.75,
+      "other4_min_dmg": 2.22,
+      "other4_max_dmg": 7.24,
       "other4_weak_fights": 8222,
       "all_weak_dmg": 4.38,
       "fool_weak_dmg": null,
@@ -2404,8 +2406,7 @@ async function init() {
         "wipe": 34.9,
         "smith": 16.6,
         "skip": 85.7
-      },
-      "gci_equal": 41.8
+      }
     },
     {
       "build_id": "v0.106.x",
@@ -2419,6 +2420,8 @@ async function init() {
       "sample_weak_total_dmg": 8.58,
       "weak_15plus_rate": 16.8,
       "other4_weak_dmg": 5.13,
+      "other4_min_dmg": 2.05,
+      "other4_max_dmg": 7.62,
       "other4_weak_fights": 9079,
       "all_weak_dmg": 4.68,
       "fool_weak_dmg": null,
@@ -2449,8 +2452,7 @@ async function init() {
         "wipe": 14.3,
         "smith": 14.3,
         "skip": 77.8
-      },
-      "gci_equal": 46.6
+      }
     },
     {
       "build_id": "v0.109.x",
@@ -2464,6 +2466,8 @@ async function init() {
       "sample_weak_total_dmg": 9.08,
       "weak_15plus_rate": 20.1,
       "other4_weak_dmg": 4.78,
+      "other4_min_dmg": 2.32,
+      "other4_max_dmg": 7.28,
       "other4_weak_fights": 5618,
       "all_weak_dmg": 4.29,
       "fool_weak_dmg": null,
@@ -2494,8 +2498,7 @@ async function init() {
         "wipe": 29.6,
         "smith": 53.5,
         "skip": 60.3
-      },
-      "gci_equal": 41.7
+      }
     },
     {
       "build_id": "v0.110.x",
@@ -2509,6 +2512,8 @@ async function init() {
       "sample_weak_total_dmg": 9.1,
       "weak_15plus_rate": 19.1,
       "other4_weak_dmg": 5.0,
+      "other4_min_dmg": 2.44,
+      "other4_max_dmg": 7.71,
       "other4_weak_fights": 4464,
       "all_weak_dmg": 4.39,
       "fool_weak_dmg": null,
@@ -2539,8 +2544,7 @@ async function init() {
         "wipe": 34.4,
         "smith": 38.1,
         "skip": 44.4
-      },
-      "gci_equal": 34.2
+      }
     },
     {
       "build_id": "v0.111.x",
@@ -2554,6 +2558,8 @@ async function init() {
       "sample_weak_total_dmg": 8.99,
       "weak_15plus_rate": 18.0,
       "other4_weak_dmg": 4.84,
+      "other4_min_dmg": 2.03,
+      "other4_max_dmg": 7.26,
       "other4_weak_fights": 5297,
       "all_weak_dmg": 4.34,
       "fool_weak_dmg": null,
@@ -2584,8 +2590,7 @@ async function init() {
         "wipe": 45.4,
         "smith": 60.4,
         "skip": 15.9
-      },
-      "gci_equal": 36.2
+      }
     },
     {
       "build_id": "v0.113.x",
@@ -2599,6 +2604,8 @@ async function init() {
       "sample_weak_total_dmg": 8.94,
       "weak_15plus_rate": 18.4,
       "other4_weak_dmg": 4.97,
+      "other4_min_dmg": 2.34,
+      "other4_max_dmg": 7.3,
       "other4_weak_fights": 6301,
       "all_weak_dmg": 3.96,
       "fool_weak_dmg": 3.1,
@@ -2629,8 +2636,7 @@ async function init() {
         "wipe": 51.5,
         "smith": 73.4,
         "skip": 14.3
-      },
-      "gci_equal": 38.1
+      }
     },
     {
       "build_id": "v0.114.0",
@@ -2644,6 +2650,8 @@ async function init() {
       "sample_weak_total_dmg": 8.99,
       "weak_15plus_rate": 19.0,
       "other4_weak_dmg": 4.62,
+      "other4_min_dmg": 2.0,
+      "other4_max_dmg": 7.04,
       "other4_weak_fights": 5686,
       "all_weak_dmg": 3.89,
       "fool_weak_dmg": 3.16,
@@ -2674,8 +2682,7 @@ async function init() {
         "wipe": 85.7,
         "smith": 81.1,
         "skip": 19.0
-      },
-      "gci_equal": 50.6
+      }
     },
     {
       "build_id": "v0.115.0",
@@ -2689,6 +2696,8 @@ async function init() {
       "sample_weak_total_dmg": 8.25,
       "weak_15plus_rate": 16.4,
       "other4_weak_dmg": 4.53,
+      "other4_min_dmg": 1.88,
+      "other4_max_dmg": 7.03,
       "other4_weak_fights": 8207,
       "all_weak_dmg": 3.96,
       "fool_weak_dmg": 3.17,
@@ -2719,8 +2728,7 @@ async function init() {
         "wipe": 62.9,
         "smith": 85.7,
         "skip": 49.2
-      },
-      "gci_equal": 71.1
+      }
     }
   ],
   "overall_sankey": {
@@ -2741,6 +2749,11 @@ async function init() {
         "stage": 0
       },
       {
+        "id": "w_none",
+        "name": "未遇弱怪/开局弃局",
+        "stage": 0
+      },
+      {
         "id": "r_smith",
         "name": "首火堆锻造",
         "stage": 1
@@ -2756,13 +2769,13 @@ async function init() {
         "stage": 1
       },
       {
-        "id": "s_smooth",
-        "name": "选牌顺畅 (跳过<25%)",
+        "id": "s_low",
+        "name": "低跳过 (<25%)",
         "stage": 2
       },
       {
-        "id": "s_clunky",
-        "name": "选牌卡手 (跳过≥25%)",
+        "id": "s_high",
+        "name": "高跳过 (≥25%)",
         "stage": 2
       },
       {
@@ -2799,11 +2812,11 @@ async function init() {
       },
       {
         "source": "r_smith",
-        "target": "s_smooth",
+        "target": "s_low",
         "value": 2249
       },
       {
-        "source": "s_smooth",
+        "source": "s_low",
         "target": "e_win",
         "value": 597
       },
@@ -2813,7 +2826,7 @@ async function init() {
         "value": 1331
       },
       {
-        "source": "s_smooth",
+        "source": "s_low",
         "target": "e_mid_die",
         "value": 2535
       },
@@ -2824,7 +2837,7 @@ async function init() {
       },
       {
         "source": "r_heal",
-        "target": "s_smooth",
+        "target": "s_low",
         "value": 1010
       },
       {
@@ -2839,11 +2852,11 @@ async function init() {
       },
       {
         "source": "r_heal",
-        "target": "s_clunky",
+        "target": "s_high",
         "value": 410
       },
       {
-        "source": "s_clunky",
+        "source": "s_high",
         "target": "e_mid_die",
         "value": 1170
       },
@@ -2854,16 +2867,16 @@ async function init() {
       },
       {
         "source": "r_none",
-        "target": "s_smooth",
+        "target": "s_low",
         "value": 261
       },
       {
-        "source": "s_smooth",
+        "source": "s_low",
         "target": "e_high_wipe",
         "value": 217
       },
       {
-        "source": "s_smooth",
+        "source": "s_low",
         "target": "e_low_wipe",
         "value": 171
       },
@@ -2879,23 +2892,23 @@ async function init() {
       },
       {
         "source": "r_smith",
-        "target": "s_clunky",
+        "target": "s_high",
         "value": 1344
       },
       {
-        "source": "s_clunky",
+        "source": "s_high",
         "target": "e_high_wipe",
         "value": 114
       },
       {
         "source": "r_none",
         "target": "s_early",
-        "value": 383
+        "value": 875
       },
       {
         "source": "s_early",
         "target": "e_mid_die",
-        "value": 595
+        "value": 1087
       },
       {
         "source": "r_smith",
@@ -2903,9 +2916,14 @@ async function init() {
         "value": 174
       },
       {
-        "source": "s_clunky",
+        "source": "s_high",
         "target": "e_win",
         "value": 396
+      },
+      {
+        "source": "w_none",
+        "target": "r_none",
+        "value": 492
       },
       {
         "source": "w_low",
@@ -2913,13 +2931,13 @@ async function init() {
         "value": 198
       },
       {
-        "source": "s_clunky",
+        "source": "s_high",
         "target": "e_low_wipe",
         "value": 110
       },
       {
         "source": "r_none",
-        "target": "s_clunky",
+        "target": "s_high",
         "value": 36
       },
       {
@@ -2939,6 +2957,261 @@ async function init() {
       }
     ]
   },
+  "overall_sankey_endgame": {
+    "nodes": [
+      {
+        "id": "w_low",
+        "name": "弱怪低损 (0~4血)",
+        "stage": 0
+      },
+      {
+        "id": "w_mid",
+        "name": "弱怪中损 (5~14血)",
+        "stage": 0
+      },
+      {
+        "id": "w_high",
+        "name": "弱怪高损 (≥15血)",
+        "stage": 0
+      },
+      {
+        "id": "r_smith",
+        "name": "首火堆锻造",
+        "stage": 1
+      },
+      {
+        "id": "r_heal",
+        "name": "首火堆休息",
+        "stage": 1
+      },
+      {
+        "id": "r_none",
+        "name": "未至火堆/其他",
+        "stage": 1
+      },
+      {
+        "id": "s_low",
+        "name": "低跳过 (<25%)",
+        "stage": 2
+      },
+      {
+        "id": "s_high",
+        "name": "高跳过 (≥25%)",
+        "stage": 2
+      },
+      {
+        "id": "s_early",
+        "name": "未满3抓止步",
+        "stage": 2
+      },
+      {
+        "id": "e_win",
+        "name": "A10 通关",
+        "stage": 3
+      },
+      {
+        "id": "e_high_wipe",
+        "name": "高血三层Boss暴毙",
+        "stage": 3
+      },
+      {
+        "id": "e_low_wipe",
+        "name": "残血三层Boss战败",
+        "stage": 3
+      }
+    ],
+    "links": [
+      {
+        "source": "w_mid",
+        "target": "r_smith",
+        "value": 626
+      },
+      {
+        "source": "r_smith",
+        "target": "s_low",
+        "value": 770
+      },
+      {
+        "source": "s_low",
+        "target": "e_win",
+        "value": 597
+      },
+      {
+        "source": "w_low",
+        "target": "r_heal",
+        "value": 59
+      },
+      {
+        "source": "r_heal",
+        "target": "s_low",
+        "value": 211
+      },
+      {
+        "source": "s_low",
+        "target": "e_high_wipe",
+        "value": 217
+      },
+      {
+        "source": "s_low",
+        "target": "e_low_wipe",
+        "value": 171
+      },
+      {
+        "source": "w_mid",
+        "target": "r_heal",
+        "value": 176
+      },
+      {
+        "source": "w_low",
+        "target": "r_smith",
+        "value": 543
+      },
+      {
+        "source": "w_high",
+        "target": "r_heal",
+        "value": 74
+      },
+      {
+        "source": "w_high",
+        "target": "r_smith",
+        "value": 126
+      },
+      {
+        "source": "r_smith",
+        "target": "s_high",
+        "value": 522
+      },
+      {
+        "source": "s_high",
+        "target": "e_high_wipe",
+        "value": 114
+      },
+      {
+        "source": "s_high",
+        "target": "e_win",
+        "value": 396
+      },
+      {
+        "source": "r_heal",
+        "target": "s_high",
+        "value": 98
+      },
+      {
+        "source": "s_high",
+        "target": "e_low_wipe",
+        "value": 110
+      },
+      {
+        "source": "r_smith",
+        "target": "s_early",
+        "value": 3
+      },
+      {
+        "source": "s_early",
+        "target": "e_high_wipe",
+        "value": 2
+      },
+      {
+        "source": "w_mid",
+        "target": "r_none",
+        "value": 3
+      },
+      {
+        "source": "r_none",
+        "target": "s_low",
+        "value": 4
+      },
+      {
+        "source": "s_early",
+        "target": "e_low_wipe",
+        "value": 1
+      },
+      {
+        "source": "w_high",
+        "target": "r_none",
+        "value": 1
+      }
+    ]
+  },
+  "overall_skip_by_order": [
+    {
+      "key": "1",
+      "label": "第1抓",
+      "rewards": 5822,
+      "skips": 201,
+      "skip_rate": 3.5,
+      "ci": [
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "key": "2",
+      "label": "第2抓",
+      "rewards": 5748,
+      "skips": 368,
+      "skip_rate": 6.4,
+      "ci": [
+        5.8,
+        7.1
+      ]
+    },
+    {
+      "key": "3",
+      "label": "第3抓",
+      "rewards": 5609,
+      "skips": 551,
+      "skip_rate": 9.8,
+      "ci": [
+        9.1,
+        10.6
+      ]
+    },
+    {
+      "key": "4",
+      "label": "第4抓",
+      "rewards": 5310,
+      "skips": 677,
+      "skip_rate": 12.7,
+      "ci": [
+        11.9,
+        13.7
+      ]
+    },
+    {
+      "key": "5",
+      "label": "第5抓",
+      "rewards": 4812,
+      "skips": 759,
+      "skip_rate": 15.8,
+      "ci": [
+        14.8,
+        16.8
+      ]
+    },
+    {
+      "key": "6",
+      "label": "第6抓",
+      "rewards": 4177,
+      "skips": 758,
+      "skip_rate": 18.1,
+      "ci": [
+        17.0,
+        19.3
+      ]
+    },
+    {
+      "key": "7+",
+      "label": "第7+抓",
+      "rewards": 5387,
+      "skips": 1091,
+      "skip_rate": 20.3,
+      "ci": [
+        19.2,
+        21.3
+      ]
+    }
+  ],
   "details": {
     "v0.103.x": {
       "weak_pool_runs": [
@@ -6771,20 +7044,23 @@ async function init() {
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 45,
           "high_hp_wipes": 26,
-          "all_wipes": 45
+          "low_hp_wipes": 19
         },
         {
           "id": "DOORMAKER_BOSS",
           "name": "DOORMAKER",
+          "all_wipes": 28,
           "high_hp_wipes": 15,
-          "all_wipes": 28
+          "low_hp_wipes": 13
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 15,
           "high_hp_wipes": 11,
-          "all_wipes": 15
+          "low_hp_wipes": 4
         }
       ],
       "campfire_snowball": {
@@ -6801,90 +7077,472 @@ async function init() {
           "later_rests": 936
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 251,
           "picked": 15,
-          "pass_rate": 94.0
+          "pass_rate": 94.0,
+          "pass_ci": [
+            90.4,
+            96.3
+          ],
+          "pick_rate": 6.0,
+          "pick_ci": [
+            3.7,
+            9.6
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 255,
           "picked": 21,
-          "pass_rate": 91.8
+          "pass_rate": 91.8,
+          "pass_ci": [
+            87.7,
+            94.6
+          ],
+          "pick_rate": 8.2,
+          "pick_ci": [
+            5.4,
+            12.3
+          ]
         },
         {
           "id": "EXPERTISE",
           "name": "独门技术",
           "offered": 98,
           "picked": 8,
-          "pass_rate": 91.8
+          "pass_rate": 91.8,
+          "pass_ci": [
+            84.7,
+            95.8
+          ],
+          "pick_rate": 8.2,
+          "pick_ci": [
+            4.2,
+            15.3
+          ]
         },
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 97,
           "picked": 8,
-          "pass_rate": 91.8
+          "pass_rate": 91.8,
+          "pass_ci": [
+            84.6,
+            95.8
+          ],
+          "pick_rate": 8.2,
+          "pick_ci": [
+            4.2,
+            15.4
+          ]
         },
         {
           "id": "FOLLOW_THROUGH",
           "name": "FOLLOW THROUGH",
           "offered": 238,
           "picked": 21,
-          "pass_rate": 91.2
+          "pass_rate": 91.2,
+          "pass_ci": [
+            86.9,
+            94.2
+          ],
+          "pick_rate": 8.8,
+          "pick_ci": [
+            5.8,
+            13.1
+          ]
         },
         {
           "id": "FLICK_FLACK",
           "name": "翻越撑击",
           "offered": 225,
           "picked": 20,
-          "pass_rate": 91.1
+          "pass_rate": 91.1,
+          "pass_ci": [
+            86.7,
+            94.2
+          ],
+          "pick_rate": 8.9,
+          "pick_ci": [
+            5.8,
+            13.3
+          ]
         },
         {
           "id": "MIRAGE",
           "name": "蜃景",
           "offered": 88,
           "picked": 8,
-          "pass_rate": 90.9
+          "pass_rate": 90.9,
+          "pass_ci": [
+            83.1,
+            95.3
+          ],
+          "pick_rate": 9.1,
+          "pick_ci": [
+            4.7,
+            16.9
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 91,
           "picked": 9,
-          "pass_rate": 90.1
+          "pass_rate": 90.1,
+          "pass_ci": [
+            82.3,
+            94.7
+          ],
+          "pick_rate": 9.9,
+          "pick_ci": [
+            5.3,
+            17.7
+          ]
         },
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 95,
           "picked": 10,
-          "pass_rate": 89.5
+          "pass_rate": 89.5,
+          "pass_ci": [
+            81.7,
+            94.2
+          ],
+          "pick_rate": 10.5,
+          "pick_ci": [
+            5.8,
+            18.3
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 245,
           "picked": 26,
-          "pass_rate": 89.4
+          "pass_rate": 89.4,
+          "pass_ci": [
+            84.9,
+            92.7
+          ],
+          "pick_rate": 10.6,
+          "pick_ci": [
+            7.3,
+            15.1
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 91,
           "picked": 12,
-          "pass_rate": 86.8
+          "pass_rate": 86.8,
+          "pass_ci": [
+            78.4,
+            92.3
+          ],
+          "pick_rate": 13.2,
+          "pick_ci": [
+            7.7,
+            21.6
+          ]
         },
         {
           "id": "DODGE_AND_ROLL",
           "name": "闪躲翻滚",
           "offered": 242,
           "picked": 35,
-          "pass_rate": 85.5
+          "pass_rate": 85.5,
+          "pass_ci": [
+            80.6,
+            89.4
+          ],
+          "pick_rate": 14.5,
+          "pick_ci": [
+            10.6,
+            19.4
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 103,
+          "picked": 78,
+          "pass_rate": 24.3,
+          "pass_ci": [
+            17.0,
+            33.4
+          ],
+          "pick_rate": 75.7,
+          "pick_ci": [
+            66.6,
+            83.0
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 85,
+          "picked": 64,
+          "pass_rate": 24.7,
+          "pass_ci": [
+            16.8,
+            34.8
+          ],
+          "pick_rate": 75.3,
+          "pick_ci": [
+            65.2,
+            83.2
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 95,
+          "picked": 60,
+          "pass_rate": 36.8,
+          "pass_ci": [
+            27.8,
+            46.9
+          ],
+          "pick_rate": 63.2,
+          "pick_ci": [
+            53.1,
+            72.2
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 82,
+          "picked": 50,
+          "pass_rate": 39.0,
+          "pass_ci": [
+            29.2,
+            49.8
+          ],
+          "pick_rate": 61.0,
+          "pick_ci": [
+            50.2,
+            70.8
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 93,
+          "picked": 55,
+          "pass_rate": 40.9,
+          "pass_ci": [
+            31.4,
+            51.0
+          ],
+          "pick_rate": 59.1,
+          "pick_ci": [
+            49.0,
+            68.6
+          ]
+        },
+        {
+          "id": "WELL_LAID_PLANS",
+          "name": "计划妥当",
+          "offered": 88,
+          "picked": 48,
+          "pass_rate": 45.5,
+          "pass_ci": [
+            35.5,
+            55.8
+          ],
+          "pick_rate": 54.5,
+          "pick_ci": [
+            44.2,
+            64.5
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 98,
+          "picked": 53,
+          "pass_rate": 45.9,
+          "pass_ci": [
+            36.4,
+            55.8
+          ],
+          "pick_rate": 54.1,
+          "pick_ci": [
+            44.2,
+            63.6
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 248,
+          "picked": 129,
+          "pass_rate": 48.0,
+          "pass_ci": [
+            41.8,
+            54.2
+          ],
+          "pick_rate": 52.0,
+          "pick_ci": [
+            45.8,
+            58.2
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 105,
+          "picked": 53,
+          "pass_rate": 49.5,
+          "pass_ci": [
+            40.1,
+            58.9
+          ],
+          "pick_rate": 50.5,
+          "pick_ci": [
+            41.1,
+            59.9
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 84,
+          "picked": 41,
+          "pass_rate": 51.2,
+          "pass_ci": [
+            40.7,
+            61.6
+          ],
+          "pick_rate": 48.8,
+          "pick_ci": [
+            38.4,
+            59.3
+          ]
+        },
+        {
+          "id": "REFLEX",
+          "name": "本能反应",
+          "offered": 95,
+          "picked": 46,
+          "pass_rate": 51.6,
+          "pass_ci": [
+            41.7,
+            61.4
+          ],
+          "pick_rate": 48.4,
+          "pick_ci": [
+            38.6,
+            58.3
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 92,
+          "picked": 42,
+          "pass_rate": 54.3,
+          "pass_ci": [
+            44.2,
+            64.1
+          ],
+          "pick_rate": 45.7,
+          "pick_ci": [
+            35.9,
+            55.8
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 787,
+          "skips": 13,
+          "skip_rate": 1.7,
+          "ci": [
+            1.0,
+            2.8
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 785,
+          "skips": 49,
+          "skip_rate": 6.2,
+          "ci": [
+            4.8,
+            8.2
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 777,
+          "skips": 56,
+          "skip_rate": 7.2,
+          "ci": [
+            5.6,
+            9.2
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 739,
+          "skips": 82,
+          "skip_rate": 11.1,
+          "ci": [
+            9.0,
+            13.6
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 664,
+          "skips": 84,
+          "skip_rate": 12.7,
+          "ci": [
+            10.3,
+            15.4
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 583,
+          "skips": 93,
+          "skip_rate": 16.0,
+          "ci": [
+            13.2,
+            19.1
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 839,
+          "skips": 145,
+          "skip_rate": 17.3,
+          "ci": [
+            14.9,
+            20.0
+          ]
         }
       ],
       "sankey": {
@@ -6905,6 +7563,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -6920,13 +7583,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -6963,11 +7626,11 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 306
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 100
           },
@@ -6977,7 +7640,7 @@ async function init() {
             "value": 162
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 375
           },
@@ -6988,7 +7651,7 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 185
           },
           {
@@ -7003,11 +7666,11 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 57
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 123
           },
@@ -7018,16 +7681,16 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 47
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 40
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 23
           },
@@ -7043,23 +7706,23 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 141
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 11
           },
           {
             "source": "r_none",
             "target": "s_early",
-            "value": 27
+            "value": 40
           },
           {
             "source": "s_early",
             "target": "e_mid_die",
-            "value": 47
+            "value": 60
           },
           {
             "source": "r_smith",
@@ -7067,9 +7730,14 @@ async function init() {
             "value": 18
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 54
+          },
+          {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 13
           },
           {
             "source": "w_low",
@@ -7077,19 +7745,170 @@ async function init() {
             "value": 12
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 13
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 3
           },
           {
             "source": "r_heal",
             "target": "s_early",
             "value": 3
+          },
+          {
+            "source": "s_early",
+            "target": "e_high_wipe",
+            "value": 1
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_early",
+            "name": "未满3抓止步",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 81
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 116
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 100
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 12
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 47
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 40
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 23
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 41
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 73
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 14
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 21
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 58
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 11
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 54
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 20
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 13
+          },
+          {
+            "source": "r_smith",
+            "target": "s_early",
+            "value": 1
           },
           {
             "source": "s_early",
@@ -10522,20 +11341,23 @@ async function init() {
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 34,
           "high_hp_wipes": 22,
-          "all_wipes": 34
+          "low_hp_wipes": 12
         },
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 23,
           "high_hp_wipes": 14,
-          "all_wipes": 23
+          "low_hp_wipes": 9
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 23,
           "high_hp_wipes": 11,
-          "all_wipes": 23
+          "low_hp_wipes": 12
         }
       ],
       "campfire_snowball": {
@@ -10552,90 +11374,472 @@ async function init() {
           "later_rests": 781
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 84,
           "picked": 5,
-          "pass_rate": 94.0
+          "pass_rate": 94.0,
+          "pass_ci": [
+            86.8,
+            97.4
+          ],
+          "pick_rate": 6.0,
+          "pick_ci": [
+            2.6,
+            13.2
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 244,
           "picked": 17,
-          "pass_rate": 93.0
+          "pass_rate": 93.0,
+          "pass_ci": [
+            89.1,
+            95.6
+          ],
+          "pick_rate": 7.0,
+          "pick_ci": [
+            4.4,
+            10.9
+          ]
         },
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 85,
           "picked": 6,
-          "pass_rate": 92.9
+          "pass_rate": 92.9,
+          "pass_ci": [
+            85.4,
+            96.7
+          ],
+          "pick_rate": 7.1,
+          "pick_ci": [
+            3.3,
+            14.6
+          ]
         },
         {
           "id": "EXPERTISE",
           "name": "独门技术",
           "offered": 88,
           "picked": 8,
-          "pass_rate": 90.9
+          "pass_rate": 90.9,
+          "pass_ci": [
+            83.1,
+            95.3
+          ],
+          "pick_rate": 9.1,
+          "pick_ci": [
+            4.7,
+            16.9
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 241,
           "picked": 23,
-          "pass_rate": 90.5
+          "pass_rate": 90.5,
+          "pass_ci": [
+            86.1,
+            93.6
+          ],
+          "pick_rate": 9.5,
+          "pick_ci": [
+            6.4,
+            13.9
+          ]
         },
         {
           "id": "OUTBREAK",
           "name": "毒性爆发",
           "offered": 91,
           "picked": 10,
-          "pass_rate": 89.0
+          "pass_rate": 89.0,
+          "pass_ci": [
+            80.9,
+            93.9
+          ],
+          "pick_rate": 11.0,
+          "pick_ci": [
+            6.1,
+            19.1
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 246,
           "picked": 28,
-          "pass_rate": 88.6
+          "pass_rate": 88.6,
+          "pass_ci": [
+            84.0,
+            92.0
+          ],
+          "pick_rate": 11.4,
+          "pick_ci": [
+            8.0,
+            16.0
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 96,
           "picked": 11,
-          "pass_rate": 88.5
+          "pass_rate": 88.5,
+          "pass_ci": [
+            80.6,
+            93.5
+          ],
+          "pick_rate": 11.5,
+          "pick_ci": [
+            6.5,
+            19.4
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 244,
           "picked": 29,
-          "pass_rate": 88.1
+          "pass_rate": 88.1,
+          "pass_ci": [
+            83.5,
+            91.6
+          ],
+          "pick_rate": 11.9,
+          "pick_ci": [
+            8.4,
+            16.5
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 261,
           "picked": 32,
-          "pass_rate": 87.7
+          "pass_rate": 87.7,
+          "pass_ci": [
+            83.2,
+            91.2
+          ],
+          "pick_rate": 12.3,
+          "pick_ci": [
+            8.8,
+            16.8
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 87,
           "picked": 11,
-          "pass_rate": 87.4
+          "pass_rate": 87.4,
+          "pass_ci": [
+            78.8,
+            92.8
+          ],
+          "pick_rate": 12.6,
+          "pick_ci": [
+            7.2,
+            21.2
+          ]
         },
         {
           "id": "DEADLY_POISON",
           "name": "致命毒药",
           "offered": 248,
           "picked": 32,
-          "pass_rate": 87.1
+          "pass_rate": 87.1,
+          "pass_ci": [
+            82.4,
+            90.7
+          ],
+          "pick_rate": 12.9,
+          "pick_ci": [
+            9.3,
+            17.6
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 86,
+          "picked": 69,
+          "pass_rate": 19.8,
+          "pass_ci": [
+            12.7,
+            29.4
+          ],
+          "pick_rate": 80.2,
+          "pick_ci": [
+            70.6,
+            87.3
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 82,
+          "picked": 53,
+          "pass_rate": 35.4,
+          "pass_ci": [
+            25.9,
+            46.2
+          ],
+          "pick_rate": 64.6,
+          "pick_ci": [
+            53.8,
+            74.1
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 75,
+          "picked": 48,
+          "pass_rate": 36.0,
+          "pass_ci": [
+            26.1,
+            47.3
+          ],
+          "pick_rate": 64.0,
+          "pick_ci": [
+            52.7,
+            73.9
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 81,
+          "picked": 48,
+          "pass_rate": 40.7,
+          "pass_ci": [
+            30.7,
+            51.6
+          ],
+          "pick_rate": 59.3,
+          "pick_ci": [
+            48.4,
+            69.3
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 91,
+          "picked": 53,
+          "pass_rate": 41.8,
+          "pass_ci": [
+            32.2,
+            52.0
+          ],
+          "pick_rate": 58.2,
+          "pick_ci": [
+            48.0,
+            67.8
+          ]
+        },
+        {
+          "id": "WELL_LAID_PLANS",
+          "name": "计划妥当",
+          "offered": 93,
+          "picked": 52,
+          "pass_rate": 44.1,
+          "pass_ci": [
+            34.4,
+            54.2
+          ],
+          "pick_rate": 55.9,
+          "pick_ci": [
+            45.8,
+            65.6
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 112,
+          "picked": 62,
+          "pass_rate": 44.6,
+          "pass_ci": [
+            35.8,
+            53.9
+          ],
+          "pick_rate": 55.4,
+          "pick_ci": [
+            46.1,
+            64.2
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 223,
+          "picked": 122,
+          "pass_rate": 45.3,
+          "pass_ci": [
+            38.9,
+            51.8
+          ],
+          "pick_rate": 54.7,
+          "pick_ci": [
+            48.2,
+            61.1
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 94,
+          "picked": 51,
+          "pass_rate": 45.7,
+          "pass_ci": [
+            36.0,
+            55.8
+          ],
+          "pick_rate": 54.3,
+          "pick_ci": [
+            44.2,
+            64.0
+          ]
+        },
+        {
+          "id": "TACTICIAN",
+          "name": "战术大师",
+          "offered": 84,
+          "picked": 38,
+          "pass_rate": 54.8,
+          "pass_ci": [
+            44.1,
+            65.0
+          ],
+          "pick_rate": 45.2,
+          "pick_ci": [
+            35.0,
+            55.9
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 78,
+          "picked": 35,
+          "pass_rate": 55.1,
+          "pass_ci": [
+            44.1,
+            65.7
+          ],
+          "pick_rate": 44.9,
+          "pick_ci": [
+            34.3,
+            55.9
+          ]
+        },
+        {
+          "id": "REFLEX",
+          "name": "本能反应",
+          "offered": 75,
+          "picked": 33,
+          "pass_rate": 56.0,
+          "pass_ci": [
+            44.7,
+            66.7
+          ],
+          "pick_rate": 44.0,
+          "pick_ci": [
+            33.3,
+            55.3
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 761,
+          "skips": 18,
+          "skip_rate": 2.4,
+          "ci": [
+            1.5,
+            3.7
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 757,
+          "skips": 37,
+          "skip_rate": 4.9,
+          "ci": [
+            3.6,
+            6.7
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 744,
+          "skips": 70,
+          "skip_rate": 9.4,
+          "ci": [
+            7.5,
+            11.7
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 711,
+          "skips": 75,
+          "skip_rate": 10.5,
+          "ci": [
+            8.5,
+            13.0
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 647,
+          "skips": 89,
+          "skip_rate": 13.8,
+          "ci": [
+            11.3,
+            16.6
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 572,
+          "skips": 90,
+          "skip_rate": 15.7,
+          "ci": [
+            13.0,
+            18.9
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 766,
+          "skips": 145,
+          "skip_rate": 18.9,
+          "ci": [
+            16.3,
+            21.9
+          ]
         }
       ],
       "sankey": {
@@ -10656,6 +11860,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -10671,13 +11880,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -10715,12 +11924,12 @@ async function init() {
           {
             "source": "r_none",
             "target": "s_early",
-            "value": 48
+            "value": 75
           },
           {
             "source": "s_early",
             "target": "e_mid_die",
-            "value": 62
+            "value": 89
           },
           {
             "source": "w_high",
@@ -10729,11 +11938,11 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 179
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 376
           },
@@ -10744,13 +11953,18 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 272
           },
           {
             "source": "w_mid",
             "target": "r_heal",
             "value": 135
+          },
+          {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 27
           },
           {
             "source": "w_low",
@@ -10768,23 +11982,23 @@ async function init() {
             "value": 224
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 65
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 58
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 150
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 162
           },
           {
@@ -10794,11 +12008,11 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 40
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 20
           },
@@ -10808,7 +12022,7 @@ async function init() {
             "value": 21
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 40
           },
@@ -10818,17 +12032,17 @@ async function init() {
             "value": 45
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 27
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 23
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 10
           },
@@ -10836,6 +12050,142 @@ async function init() {
             "source": "r_smith",
             "target": "s_early",
             "value": 11
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 70
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 90
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 65
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 18
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 9
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 20
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 70
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 61
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 40
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 11
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 27
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 9
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 25
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 23
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 10
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 7
           }
         ]
       }
@@ -14279,20 +15629,23 @@ async function init() {
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 34,
           "high_hp_wipes": 15,
-          "all_wipes": 34
+          "low_hp_wipes": 19
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 24,
           "high_hp_wipes": 15,
-          "all_wipes": 24
+          "low_hp_wipes": 9
         },
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 23,
           "high_hp_wipes": 13,
-          "all_wipes": 23
+          "low_hp_wipes": 10
         }
       ],
       "campfire_snowball": {
@@ -14309,90 +15662,472 @@ async function init() {
           "later_rests": 690
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 96,
           "picked": 3,
-          "pass_rate": 96.9
+          "pass_rate": 96.9,
+          "pass_ci": [
+            91.2,
+            98.9
+          ],
+          "pick_rate": 3.1,
+          "pick_ci": [
+            1.1,
+            8.8
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 208,
           "picked": 9,
-          "pass_rate": 95.7
+          "pass_rate": 95.7,
+          "pass_ci": [
+            92.0,
+            97.7
+          ],
+          "pick_rate": 4.3,
+          "pick_ci": [
+            2.3,
+            8.0
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 260,
           "picked": 14,
-          "pass_rate": 94.6
+          "pass_rate": 94.6,
+          "pass_ci": [
+            91.2,
+            96.8
+          ],
+          "pick_rate": 5.4,
+          "pick_ci": [
+            3.2,
+            8.8
+          ]
         },
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 82,
           "picked": 5,
-          "pass_rate": 93.9
+          "pass_rate": 93.9,
+          "pass_ci": [
+            86.5,
+            97.4
+          ],
+          "pick_rate": 6.1,
+          "pick_ci": [
+            2.6,
+            13.5
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 202,
           "picked": 13,
-          "pass_rate": 93.6
+          "pass_rate": 93.6,
+          "pass_ci": [
+            89.3,
+            96.2
+          ],
+          "pick_rate": 6.4,
+          "pick_ci": [
+            3.8,
+            10.7
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 224,
           "picked": 15,
-          "pass_rate": 93.3
+          "pass_rate": 93.3,
+          "pass_ci": [
+            89.2,
+            95.9
+          ],
+          "pick_rate": 6.7,
+          "pick_ci": [
+            4.1,
+            10.8
+          ]
         },
         {
           "id": "STRANGLE",
           "name": "紧勒",
           "offered": 75,
           "picked": 7,
-          "pass_rate": 90.7
+          "pass_rate": 90.7,
+          "pass_ci": [
+            82.0,
+            95.4
+          ],
+          "pick_rate": 9.3,
+          "pick_ci": [
+            4.6,
+            18.0
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 206,
           "picked": 24,
-          "pass_rate": 88.3
+          "pass_rate": 88.3,
+          "pass_ci": [
+            83.3,
+            92.0
+          ],
+          "pick_rate": 11.7,
+          "pick_ci": [
+            8.0,
+            16.7
+          ]
         },
         {
           "id": "FINISHER",
           "name": "终结技",
           "offered": 67,
           "picked": 8,
-          "pass_rate": 88.1
+          "pass_rate": 88.1,
+          "pass_ci": [
+            78.2,
+            93.8
+          ],
+          "pick_rate": 11.9,
+          "pick_ci": [
+            6.2,
+            21.8
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 74,
           "picked": 9,
-          "pass_rate": 87.8
+          "pass_rate": 87.8,
+          "pass_ci": [
+            78.5,
+            93.5
+          ],
+          "pick_rate": 12.2,
+          "pick_ci": [
+            6.5,
+            21.5
+          ]
         },
         {
           "id": "DAGGER_SPRAY",
           "name": "匕首雨",
           "offered": 224,
           "picked": 31,
-          "pass_rate": 86.2
+          "pass_rate": 86.2,
+          "pass_ci": [
+            81.0,
+            90.1
+          ],
+          "pick_rate": 13.8,
+          "pick_ci": [
+            9.9,
+            19.0
+          ]
         },
         {
           "id": "FLICK_FLACK",
           "name": "翻越撑击",
           "offered": 214,
           "picked": 31,
-          "pass_rate": 85.5
+          "pass_rate": 85.5,
+          "pass_ci": [
+            80.2,
+            89.6
+          ],
+          "pick_rate": 14.5,
+          "pick_ci": [
+            10.4,
+            19.8
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 85,
+          "picked": 69,
+          "pass_rate": 18.8,
+          "pass_ci": [
+            11.9,
+            28.4
+          ],
+          "pick_rate": 81.2,
+          "pick_ci": [
+            71.6,
+            88.1
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 96,
+          "picked": 69,
+          "pass_rate": 28.1,
+          "pass_ci": [
+            20.1,
+            37.8
+          ],
+          "pick_rate": 71.9,
+          "pick_ci": [
+            62.2,
+            79.9
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 87,
+          "picked": 58,
+          "pass_rate": 33.3,
+          "pass_ci": [
+            24.3,
+            43.8
+          ],
+          "pick_rate": 66.7,
+          "pick_ci": [
+            56.2,
+            75.7
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 84,
+          "picked": 52,
+          "pass_rate": 38.1,
+          "pass_ci": [
+            28.4,
+            48.8
+          ],
+          "pick_rate": 61.9,
+          "pick_ci": [
+            51.2,
+            71.6
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 87,
+          "picked": 52,
+          "pass_rate": 40.2,
+          "pass_ci": [
+            30.6,
+            50.7
+          ],
+          "pick_rate": 59.8,
+          "pick_ci": [
+            49.3,
+            69.4
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 76,
+          "picked": 42,
+          "pass_rate": 44.7,
+          "pass_ci": [
+            34.1,
+            55.9
+          ],
+          "pick_rate": 55.3,
+          "pick_ci": [
+            44.1,
+            65.9
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 60,
+          "picked": 32,
+          "pass_rate": 46.7,
+          "pass_ci": [
+            34.6,
+            59.1
+          ],
+          "pick_rate": 53.3,
+          "pick_ci": [
+            40.9,
+            65.4
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 72,
+          "picked": 36,
+          "pass_rate": 50.0,
+          "pass_ci": [
+            38.7,
+            61.3
+          ],
+          "pick_rate": 50.0,
+          "pick_ci": [
+            38.7,
+            61.3
+          ]
+        },
+        {
+          "id": "INFINITE_BLADES",
+          "name": "无尽刀刃",
+          "offered": 86,
+          "picked": 39,
+          "pass_rate": 54.7,
+          "pass_ci": [
+            44.2,
+            64.7
+          ],
+          "pick_rate": 45.3,
+          "pick_ci": [
+            35.3,
+            55.8
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 215,
+          "picked": 96,
+          "pass_rate": 55.3,
+          "pass_ci": [
+            48.7,
+            61.8
+          ],
+          "pick_rate": 44.7,
+          "pick_ci": [
+            38.2,
+            51.3
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 238,
+          "picked": 105,
+          "pass_rate": 55.9,
+          "pass_ci": [
+            49.5,
+            62.0
+          ],
+          "pick_rate": 44.1,
+          "pick_ci": [
+            38.0,
+            50.5
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 97,
+          "picked": 42,
+          "pass_rate": 56.7,
+          "pass_ci": [
+            46.8,
+            66.1
+          ],
+          "pick_rate": 43.3,
+          "pick_ci": [
+            33.9,
+            53.2
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 742,
+          "skips": 37,
+          "skip_rate": 5.0,
+          "ci": [
+            3.6,
+            6.8
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 731,
+          "skips": 47,
+          "skip_rate": 6.4,
+          "ci": [
+            4.9,
+            8.4
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 715,
+          "skips": 61,
+          "skip_rate": 8.5,
+          "ci": [
+            6.7,
+            10.8
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 680,
+          "skips": 79,
+          "skip_rate": 11.6,
+          "ci": [
+            9.4,
+            14.2
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 611,
+          "skips": 99,
+          "skip_rate": 16.2,
+          "ci": [
+            13.5,
+            19.3
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 523,
+          "skips": 88,
+          "skip_rate": 16.8,
+          "ci": [
+            13.9,
+            20.3
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 671,
+          "skips": 130,
+          "skip_rate": 19.4,
+          "ci": [
+            16.6,
+            22.5
+          ]
         }
       ],
       "sankey": {
@@ -14413,6 +16148,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -14428,13 +16168,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -14471,11 +16211,11 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 142
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 336
           },
@@ -14491,16 +16231,16 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 282
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 49
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 162
           },
@@ -14512,12 +16252,12 @@ async function init() {
           {
             "source": "r_none",
             "target": "s_early",
-            "value": 49
+            "value": 102
           },
           {
             "source": "s_early",
             "target": "e_mid_die",
-            "value": 67
+            "value": 120
           },
           {
             "source": "w_low",
@@ -14526,7 +16266,7 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 166
           },
           {
@@ -14535,12 +16275,12 @@ async function init() {
             "value": 68
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 35
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 9
           },
@@ -14550,7 +16290,7 @@ async function init() {
             "value": 39
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 66
           },
@@ -14560,7 +16300,12 @@ async function init() {
             "value": 19
           },
           {
-            "source": "s_smooth",
+            "source": "w_none",
+            "target": "r_none",
+            "value": 53
+          },
+          {
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 23
           },
@@ -14570,13 +16315,13 @@ async function init() {
             "value": 15
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 15
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 35
           },
           {
@@ -14585,19 +16330,170 @@ async function init() {
             "value": 27
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 34
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 6
           },
           {
             "source": "r_heal",
             "target": "s_early",
             "value": 3
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "r_none",
+            "name": "未至火堆/其他",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 21
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 9
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 35
+          },
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 83
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 50
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 9
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 7
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 25
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 66
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 46
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 97
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 23
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 18
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 15
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 6
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 34
+          },
+          {
+            "source": "w_mid",
+            "target": "r_none",
+            "value": 1
+          },
+          {
+            "source": "r_none",
+            "target": "s_low",
+            "value": 1
           }
         ]
       }
@@ -17937,20 +19833,23 @@ async function init() {
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 36,
           "high_hp_wipes": 23,
-          "all_wipes": 36
+          "low_hp_wipes": 13
         },
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 21,
           "high_hp_wipes": 9,
-          "all_wipes": 21
+          "low_hp_wipes": 12
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 21,
           "high_hp_wipes": 7,
-          "all_wipes": 21
+          "low_hp_wipes": 14
         }
       ],
       "campfire_snowball": {
@@ -17967,90 +19866,472 @@ async function init() {
           "later_rests": 709
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 230,
           "picked": 8,
-          "pass_rate": 96.5
+          "pass_rate": 96.5,
+          "pass_ci": [
+            93.3,
+            98.2
+          ],
+          "pick_rate": 3.5,
+          "pick_ci": [
+            1.8,
+            6.7
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 205,
           "picked": 9,
-          "pass_rate": 95.6
+          "pass_rate": 95.6,
+          "pass_ci": [
+            91.9,
+            97.7
+          ],
+          "pick_rate": 4.4,
+          "pick_ci": [
+            2.3,
+            8.1
+          ]
         },
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 82,
           "picked": 4,
-          "pass_rate": 95.1
+          "pass_rate": 95.1,
+          "pass_ci": [
+            88.1,
+            98.1
+          ],
+          "pick_rate": 4.9,
+          "pick_ci": [
+            1.9,
+            11.9
+          ]
         },
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 82,
           "picked": 4,
-          "pass_rate": 95.1
+          "pass_rate": 95.1,
+          "pass_ci": [
+            88.1,
+            98.1
+          ],
+          "pick_rate": 4.9,
+          "pick_ci": [
+            1.9,
+            11.9
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 217,
           "picked": 17,
-          "pass_rate": 92.2
+          "pass_rate": 92.2,
+          "pass_ci": [
+            87.8,
+            95.1
+          ],
+          "pick_rate": 7.8,
+          "pick_ci": [
+            4.9,
+            12.2
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 210,
           "picked": 18,
-          "pass_rate": 91.4
+          "pass_rate": 91.4,
+          "pass_ci": [
+            86.9,
+            94.5
+          ],
+          "pick_rate": 8.6,
+          "pick_ci": [
+            5.5,
+            13.1
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 88,
           "picked": 8,
-          "pass_rate": 90.9
+          "pass_rate": 90.9,
+          "pass_ci": [
+            83.1,
+            95.3
+          ],
+          "pick_rate": 9.1,
+          "pick_ci": [
+            4.7,
+            16.9
+          ]
         },
         {
           "id": "DAGGER_SPRAY",
           "name": "匕首雨",
           "offered": 218,
           "picked": 28,
-          "pass_rate": 87.2
+          "pass_rate": 87.2,
+          "pass_ci": [
+            82.1,
+            91.0
+          ],
+          "pick_rate": 12.8,
+          "pick_ci": [
+            9.0,
+            17.9
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 201,
           "picked": 27,
-          "pass_rate": 86.6
+          "pass_rate": 86.6,
+          "pass_ci": [
+            81.2,
+            90.6
+          ],
+          "pick_rate": 13.4,
+          "pick_ci": [
+            9.4,
+            18.8
+          ]
         },
         {
           "id": "FLICK_FLACK",
           "name": "翻越撑击",
           "offered": 223,
           "picked": 31,
-          "pass_rate": 86.1
+          "pass_rate": 86.1,
+          "pass_ci": [
+            80.9,
+            90.0
+          ],
+          "pick_rate": 13.9,
+          "pick_ci": [
+            10.0,
+            19.1
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 104,
           "picked": 15,
-          "pass_rate": 85.6
+          "pass_rate": 85.6,
+          "pass_ci": [
+            77.6,
+            91.1
+          ],
+          "pick_rate": 14.4,
+          "pick_ci": [
+            8.9,
+            22.4
+          ]
         },
         {
           "id": "UNTOUCHABLE",
           "name": "触不可及",
           "offered": 211,
           "picked": 36,
-          "pass_rate": 82.9
+          "pass_rate": 82.9,
+          "pass_ci": [
+            77.3,
+            87.4
+          ],
+          "pick_rate": 17.1,
+          "pick_ci": [
+            12.6,
+            22.7
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 84,
+          "picked": 63,
+          "pass_rate": 25.0,
+          "pass_ci": [
+            17.0,
+            35.2
+          ],
+          "pick_rate": 75.0,
+          "pick_ci": [
+            64.8,
+            83.0
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 87,
+          "picked": 54,
+          "pass_rate": 37.9,
+          "pass_ci": [
+            28.5,
+            48.4
+          ],
+          "pick_rate": 62.1,
+          "pick_ci": [
+            51.6,
+            71.5
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 84,
+          "picked": 52,
+          "pass_rate": 38.1,
+          "pass_ci": [
+            28.4,
+            48.8
+          ],
+          "pick_rate": 61.9,
+          "pick_ci": [
+            51.2,
+            71.6
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 84,
+          "picked": 52,
+          "pass_rate": 38.1,
+          "pass_ci": [
+            28.4,
+            48.8
+          ],
+          "pick_rate": 61.9,
+          "pick_ci": [
+            51.2,
+            71.6
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 92,
+          "picked": 53,
+          "pass_rate": 42.4,
+          "pass_ci": [
+            32.8,
+            52.6
+          ],
+          "pick_rate": 57.6,
+          "pick_ci": [
+            47.4,
+            67.2
+          ]
+        },
+        {
+          "id": "ECHOING_SLASH",
+          "name": "回响斩击",
+          "offered": 94,
+          "picked": 47,
+          "pass_rate": 50.0,
+          "pass_ci": [
+            40.1,
+            59.9
+          ],
+          "pick_rate": 50.0,
+          "pick_ci": [
+            40.1,
+            59.9
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 103,
+          "picked": 47,
+          "pass_rate": 54.4,
+          "pass_ci": [
+            44.8,
+            63.7
+          ],
+          "pick_rate": 45.6,
+          "pick_ci": [
+            36.3,
+            55.2
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 79,
+          "picked": 36,
+          "pass_rate": 54.4,
+          "pass_ci": [
+            43.5,
+            65.0
+          ],
+          "pick_rate": 45.6,
+          "pick_ci": [
+            35.0,
+            56.5
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 79,
+          "picked": 36,
+          "pass_rate": 54.4,
+          "pass_ci": [
+            43.5,
+            65.0
+          ],
+          "pick_rate": 45.6,
+          "pick_ci": [
+            35.0,
+            56.5
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 95,
+          "picked": 42,
+          "pass_rate": 55.8,
+          "pass_ci": [
+            45.8,
+            65.4
+          ],
+          "pick_rate": 44.2,
+          "pick_ci": [
+            34.6,
+            54.2
+          ]
+        },
+        {
+          "id": "BACKSTAB",
+          "name": "背刺",
+          "offered": 68,
+          "picked": 30,
+          "pass_rate": 55.9,
+          "pass_ci": [
+            44.1,
+            67.1
+          ],
+          "pick_rate": 44.1,
+          "pick_ci": [
+            32.9,
+            55.9
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 234,
+          "picked": 98,
+          "pass_rate": 58.1,
+          "pass_ci": [
+            51.7,
+            64.3
+          ],
+          "pick_rate": 41.9,
+          "pick_ci": [
+            35.7,
+            48.3
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 732,
+          "skips": 17,
+          "skip_rate": 2.3,
+          "ci": [
+            1.5,
+            3.7
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 725,
+          "skips": 40,
+          "skip_rate": 5.5,
+          "ci": [
+            4.1,
+            7.4
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 714,
+          "skips": 64,
+          "skip_rate": 9.0,
+          "ci": [
+            7.1,
+            11.3
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 677,
+          "skips": 83,
+          "skip_rate": 12.3,
+          "ci": [
+            10.0,
+            14.9
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 614,
+          "skips": 88,
+          "skip_rate": 14.3,
+          "ci": [
+            11.8,
+            17.3
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 537,
+          "skips": 104,
+          "skip_rate": 19.4,
+          "ci": [
+            16.2,
+            22.9
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 707,
+          "skips": 153,
+          "skip_rate": 21.6,
+          "ci": [
+            18.8,
+            24.8
+          ]
         }
       ],
       "sankey": {
@@ -18071,6 +20352,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -18086,13 +20372,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -18123,17 +20409,32 @@ async function init() {
         ],
         "links": [
           {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 61
+          },
+          {
+            "source": "r_none",
+            "target": "s_early",
+            "value": 105
+          },
+          {
+            "source": "s_early",
+            "target": "e_mid_die",
+            "value": 123
+          },
+          {
             "source": "w_mid",
             "target": "r_heal",
             "value": 109
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 59
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 173
           },
@@ -18143,7 +20444,7 @@ async function init() {
             "value": 62
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 12
           },
@@ -18154,16 +20455,16 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 162
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 273
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 326
           },
@@ -18174,7 +20475,7 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 136
           },
           {
@@ -18184,26 +20485,26 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 12
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 35
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 64
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 12
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 27
           },
@@ -18218,12 +20519,12 @@ async function init() {
             "value": 38
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 27
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 36
           },
@@ -18238,16 +20539,6 @@ async function init() {
             "value": 27
           },
           {
-            "source": "r_none",
-            "target": "s_early",
-            "value": 44
-          },
-          {
-            "source": "s_early",
-            "target": "e_mid_die",
-            "value": 62
-          },
-          {
             "source": "r_heal",
             "target": "s_early",
             "value": 6
@@ -18256,6 +20547,142 @@ async function init() {
             "source": "r_smith",
             "target": "s_early",
             "value": 12
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 15
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 14
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 12
+          },
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 65
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 90
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 64
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 46
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 12
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 28
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 27
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 21
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 27
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 63
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 36
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 8
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 6
           }
         ]
       }
@@ -21547,20 +23974,23 @@ async function init() {
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 32,
           "high_hp_wipes": 21,
-          "all_wipes": 32
-        },
-        {
-          "id": "AEONGLASS_BOSS",
-          "name": "永世沙漏",
-          "high_hp_wipes": 9,
-          "all_wipes": 18
+          "low_hp_wipes": 11
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 19,
           "high_hp_wipes": 8,
-          "all_wipes": 19
+          "low_hp_wipes": 11
+        },
+        {
+          "id": "AEONGLASS_BOSS",
+          "name": "永世沙漏",
+          "all_wipes": 18,
+          "high_hp_wipes": 9,
+          "low_hp_wipes": 9
         }
       ],
       "campfire_snowball": {
@@ -21577,90 +24007,472 @@ async function init() {
           "later_rests": 545
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 78,
           "picked": 1,
-          "pass_rate": 98.7
+          "pass_rate": 98.7,
+          "pass_ci": [
+            93.1,
+            99.8
+          ],
+          "pick_rate": 1.3,
+          "pick_ci": [
+            0.2,
+            6.9
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 220,
           "picked": 10,
-          "pass_rate": 95.5
+          "pass_rate": 95.5,
+          "pass_ci": [
+            91.8,
+            97.5
+          ],
+          "pick_rate": 4.5,
+          "pick_ci": [
+            2.5,
+            8.2
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 199,
           "picked": 9,
-          "pass_rate": 95.5
+          "pass_rate": 95.5,
+          "pass_ci": [
+            91.6,
+            97.6
+          ],
+          "pick_rate": 4.5,
+          "pick_ci": [
+            2.4,
+            8.4
+          ]
         },
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 82,
           "picked": 4,
-          "pass_rate": 95.1
+          "pass_rate": 95.1,
+          "pass_ci": [
+            88.1,
+            98.1
+          ],
+          "pick_rate": 4.9,
+          "pick_ci": [
+            1.9,
+            11.9
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 209,
           "picked": 14,
-          "pass_rate": 93.3
+          "pass_rate": 93.3,
+          "pass_ci": [
+            89.1,
+            96.0
+          ],
+          "pick_rate": 6.7,
+          "pick_ci": [
+            4.0,
+            10.9
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 101,
           "picked": 7,
-          "pass_rate": 93.1
+          "pass_rate": 93.1,
+          "pass_ci": [
+            86.4,
+            96.6
+          ],
+          "pick_rate": 6.9,
+          "pick_ci": [
+            3.4,
+            13.6
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 82,
           "picked": 6,
-          "pass_rate": 92.7
+          "pass_rate": 92.7,
+          "pass_ci": [
+            84.9,
+            96.6
+          ],
+          "pick_rate": 7.3,
+          "pick_ci": [
+            3.4,
+            15.1
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 216,
           "picked": 16,
-          "pass_rate": 92.6
+          "pass_rate": 92.6,
+          "pass_ci": [
+            88.3,
+            95.4
+          ],
+          "pick_rate": 7.4,
+          "pick_ci": [
+            4.6,
+            11.7
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 200,
           "picked": 18,
-          "pass_rate": 91.0
+          "pass_rate": 91.0,
+          "pass_ci": [
+            86.2,
+            94.2
+          ],
+          "pick_rate": 9.0,
+          "pick_ci": [
+            5.8,
+            13.8
+          ]
         },
         {
           "id": "PINPOINT",
           "name": "精密瞄准",
           "offered": 68,
           "picked": 8,
-          "pass_rate": 88.2
+          "pass_rate": 88.2,
+          "pass_ci": [
+            78.5,
+            93.9
+          ],
+          "pick_rate": 11.8,
+          "pick_ci": [
+            6.1,
+            21.5
+          ]
         },
         {
           "id": "FLICK_FLACK",
           "name": "翻越撑击",
           "offered": 239,
           "picked": 29,
-          "pass_rate": 87.9
+          "pass_rate": 87.9,
+          "pass_ci": [
+            83.1,
+            91.4
+          ],
+          "pick_rate": 12.1,
+          "pick_ci": [
+            8.6,
+            16.9
+          ]
         },
         {
           "id": "DAGGER_SPRAY",
           "name": "匕首雨",
           "offered": 231,
           "picked": 28,
-          "pass_rate": 87.9
+          "pass_rate": 87.9,
+          "pass_ci": [
+            83.0,
+            91.5
+          ],
+          "pick_rate": 12.1,
+          "pick_ci": [
+            8.5,
+            17.0
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 70,
+          "picked": 57,
+          "pass_rate": 18.6,
+          "pass_ci": [
+            11.2,
+            29.2
+          ],
+          "pick_rate": 81.4,
+          "pick_ci": [
+            70.8,
+            88.8
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 61,
+          "picked": 41,
+          "pass_rate": 32.8,
+          "pass_ci": [
+            22.3,
+            45.3
+          ],
+          "pick_rate": 67.2,
+          "pick_ci": [
+            54.7,
+            77.7
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 92,
+          "picked": 57,
+          "pass_rate": 38.0,
+          "pass_ci": [
+            28.8,
+            48.3
+          ],
+          "pick_rate": 62.0,
+          "pick_ci": [
+            51.7,
+            71.2
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 90,
+          "picked": 53,
+          "pass_rate": 41.1,
+          "pass_ci": [
+            31.5,
+            51.4
+          ],
+          "pick_rate": 58.9,
+          "pick_ci": [
+            48.6,
+            68.5
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 96,
+          "picked": 53,
+          "pass_rate": 44.8,
+          "pass_ci": [
+            35.2,
+            54.7
+          ],
+          "pick_rate": 55.2,
+          "pick_ci": [
+            45.3,
+            64.8
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 85,
+          "picked": 45,
+          "pass_rate": 47.1,
+          "pass_ci": [
+            36.8,
+            57.6
+          ],
+          "pick_rate": 52.9,
+          "pick_ci": [
+            42.4,
+            63.2
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 69,
+          "picked": 34,
+          "pass_rate": 50.7,
+          "pass_ci": [
+            39.2,
+            62.2
+          ],
+          "pick_rate": 49.3,
+          "pick_ci": [
+            37.8,
+            60.8
+          ]
+        },
+        {
+          "id": "ECHOING_SLASH",
+          "name": "回响斩击",
+          "offered": 88,
+          "picked": 43,
+          "pass_rate": 51.1,
+          "pass_ci": [
+            40.9,
+            61.3
+          ],
+          "pick_rate": 48.9,
+          "pick_ci": [
+            38.7,
+            59.1
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 76,
+          "picked": 36,
+          "pass_rate": 52.6,
+          "pass_ci": [
+            41.6,
+            63.5
+          ],
+          "pick_rate": 47.4,
+          "pick_ci": [
+            36.5,
+            58.4
+          ]
+        },
+        {
+          "id": "SIDESTEP",
+          "name": "侧步",
+          "offered": 91,
+          "picked": 41,
+          "pass_rate": 54.9,
+          "pass_ci": [
+            44.7,
+            64.8
+          ],
+          "pick_rate": 45.1,
+          "pick_ci": [
+            35.2,
+            55.3
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 214,
+          "picked": 89,
+          "pass_rate": 58.4,
+          "pass_ci": [
+            51.7,
+            64.8
+          ],
+          "pick_rate": 41.6,
+          "pick_ci": [
+            35.2,
+            48.3
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 218,
+          "picked": 89,
+          "pass_rate": 59.2,
+          "pass_ci": [
+            52.5,
+            65.5
+          ],
+          "pick_rate": 40.8,
+          "pick_ci": [
+            34.5,
+            47.5
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 702,
+          "skips": 20,
+          "skip_rate": 2.8,
+          "ci": [
+            1.9,
+            4.4
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 692,
+          "skips": 30,
+          "skip_rate": 4.3,
+          "ci": [
+            3.1,
+            6.1
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 679,
+          "skips": 68,
+          "skip_rate": 10.0,
+          "ci": [
+            8.0,
+            12.5
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 641,
+          "skips": 95,
+          "skip_rate": 14.8,
+          "ci": [
+            12.3,
+            17.8
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 587,
+          "skips": 101,
+          "skip_rate": 17.2,
+          "ci": [
+            14.4,
+            20.5
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 514,
+          "skips": 105,
+          "skip_rate": 20.4,
+          "ci": [
+            17.2,
+            24.1
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 672,
+          "skips": 151,
+          "skip_rate": 22.5,
+          "ci": [
+            19.5,
+            25.8
+          ]
         }
       ],
       "sankey": {
@@ -21681,6 +24493,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -21696,13 +24513,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -21739,11 +24556,11 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 252
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 20
           },
@@ -21754,11 +24571,11 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 184
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 162
           },
@@ -21769,16 +24586,16 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 56
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 49
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 303
           },
@@ -21788,17 +24605,32 @@ async function init() {
             "value": 55
           },
           {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 82
+          },
+          {
+            "source": "r_none",
+            "target": "s_early",
+            "value": 141
+          },
+          {
+            "source": "s_early",
+            "target": "e_mid_die",
+            "value": 159
+          },
+          {
             "source": "w_high",
             "target": "r_heal",
             "value": 47
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 115
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 58
           },
@@ -21808,17 +24640,7 @@ async function init() {
             "value": 36
           },
           {
-            "source": "r_none",
-            "target": "s_early",
-            "value": 59
-          },
-          {
-            "source": "s_early",
-            "target": "e_mid_die",
-            "value": 77
-          },
-          {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 18
           },
@@ -21834,7 +24656,7 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 31
           },
           {
@@ -21848,24 +24670,160 @@ async function init() {
             "value": 15
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 14
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 17
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 3
           },
           {
             "source": "r_heal",
             "target": "s_early",
             "value": 3
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 63
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 71
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 20
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 17
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 8
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 49
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 7
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 24
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 58
+          },
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 63
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 73
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 18
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 14
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 8
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 17
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 18
           }
         ]
       }
@@ -25285,20 +28243,23 @@ async function init() {
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 32,
           "high_hp_wipes": 15,
-          "all_wipes": 32
+          "low_hp_wipes": 17
         },
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 27,
           "high_hp_wipes": 11,
-          "all_wipes": 27
+          "low_hp_wipes": 16
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 13,
           "high_hp_wipes": 9,
-          "all_wipes": 13
+          "low_hp_wipes": 4
         }
       ],
       "campfire_snowball": {
@@ -25315,90 +28276,472 @@ async function init() {
           "later_rests": 464
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 68,
           "picked": 3,
-          "pass_rate": 95.6
+          "pass_rate": 95.6,
+          "pass_ci": [
+            87.8,
+            98.5
+          ],
+          "pick_rate": 4.4,
+          "pick_ci": [
+            1.5,
+            12.2
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 178,
           "picked": 10,
-          "pass_rate": 94.4
+          "pass_rate": 94.4,
+          "pass_ci": [
+            90.0,
+            96.9
+          ],
+          "pick_rate": 5.6,
+          "pick_ci": [
+            3.1,
+            10.0
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 187,
           "picked": 11,
-          "pass_rate": 94.1
+          "pass_rate": 94.1,
+          "pass_ci": [
+            89.8,
+            96.7
+          ],
+          "pick_rate": 5.9,
+          "pick_ci": [
+            3.3,
+            10.2
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 64,
           "picked": 4,
-          "pass_rate": 93.8
+          "pass_rate": 93.8,
+          "pass_ci": [
+            85.0,
+            97.5
+          ],
+          "pick_rate": 6.2,
+          "pick_ci": [
+            2.5,
+            15.0
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 202,
           "picked": 13,
-          "pass_rate": 93.6
+          "pass_rate": 93.6,
+          "pass_ci": [
+            89.3,
+            96.2
+          ],
+          "pick_rate": 6.4,
+          "pick_ci": [
+            3.8,
+            10.7
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 88,
           "picked": 6,
-          "pass_rate": 93.2
+          "pass_rate": 93.2,
+          "pass_ci": [
+            85.9,
+            96.8
+          ],
+          "pick_rate": 6.8,
+          "pick_ci": [
+            3.2,
+            14.1
+          ]
         },
         {
           "id": "STRANGLE",
           "name": "紧勒",
           "offered": 82,
           "picked": 6,
-          "pass_rate": 92.7
+          "pass_rate": 92.7,
+          "pass_ci": [
+            84.9,
+            96.6
+          ],
+          "pick_rate": 7.3,
+          "pick_ci": [
+            3.4,
+            15.1
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 213,
           "picked": 16,
-          "pass_rate": 92.5
+          "pass_rate": 92.5,
+          "pass_ci": [
+            88.1,
+            95.3
+          ],
+          "pick_rate": 7.5,
+          "pick_ci": [
+            4.7,
+            11.9
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 201,
           "picked": 20,
-          "pass_rate": 90.0
+          "pass_rate": 90.0,
+          "pass_ci": [
+            85.1,
+            93.5
+          ],
+          "pick_rate": 10.0,
+          "pick_ci": [
+            6.5,
+            14.9
+          ]
         },
         {
           "id": "FINISHER",
           "name": "终结技",
           "offered": 70,
           "picked": 8,
-          "pass_rate": 88.6
+          "pass_rate": 88.6,
+          "pass_ci": [
+            79.0,
+            94.1
+          ],
+          "pick_rate": 11.4,
+          "pick_ci": [
+            5.9,
+            21.0
+          ]
         },
         {
           "id": "MEMENTO_MORI",
           "name": "铭记死亡",
           "offered": 59,
           "picked": 7,
-          "pass_rate": 88.1
+          "pass_rate": 88.1,
+          "pass_ci": [
+            77.5,
+            94.1
+          ],
+          "pick_rate": 11.9,
+          "pick_ci": [
+            5.9,
+            22.5
+          ]
         },
         {
           "id": "DAGGER_SPRAY",
           "name": "匕首雨",
           "offered": 207,
           "picked": 26,
-          "pass_rate": 87.4
+          "pass_rate": 87.4,
+          "pass_ci": [
+            82.2,
+            91.3
+          ],
+          "pick_rate": 12.6,
+          "pick_ci": [
+            8.7,
+            17.8
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 82,
+          "picked": 62,
+          "pass_rate": 24.4,
+          "pass_ci": [
+            16.4,
+            34.7
+          ],
+          "pick_rate": 75.6,
+          "pick_ci": [
+            65.3,
+            83.6
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 72,
+          "picked": 48,
+          "pass_rate": 33.3,
+          "pass_ci": [
+            23.5,
+            44.8
+          ],
+          "pick_rate": 66.7,
+          "pick_ci": [
+            55.2,
+            76.5
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 76,
+          "picked": 47,
+          "pass_rate": 38.2,
+          "pass_ci": [
+            28.1,
+            49.4
+          ],
+          "pick_rate": 61.8,
+          "pick_ci": [
+            50.6,
+            71.9
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 73,
+          "picked": 45,
+          "pass_rate": 38.4,
+          "pass_ci": [
+            28.1,
+            49.8
+          ],
+          "pick_rate": 61.6,
+          "pick_ci": [
+            50.2,
+            71.9
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 90,
+          "picked": 53,
+          "pass_rate": 41.1,
+          "pass_ci": [
+            31.5,
+            51.4
+          ],
+          "pick_rate": 58.9,
+          "pick_ci": [
+            48.6,
+            68.5
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 231,
+          "picked": 117,
+          "pass_rate": 49.4,
+          "pass_ci": [
+            43.0,
+            55.8
+          ],
+          "pick_rate": 50.6,
+          "pick_ci": [
+            44.2,
+            57.0
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 81,
+          "picked": 40,
+          "pass_rate": 50.6,
+          "pass_ci": [
+            40.0,
+            61.2
+          ],
+          "pick_rate": 49.4,
+          "pick_ci": [
+            38.8,
+            60.0
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 182,
+          "picked": 84,
+          "pass_rate": 53.8,
+          "pass_ci": [
+            46.6,
+            60.9
+          ],
+          "pick_rate": 46.2,
+          "pick_ci": [
+            39.1,
+            53.4
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 77,
+          "picked": 35,
+          "pass_rate": 54.5,
+          "pass_ci": [
+            43.5,
+            65.2
+          ],
+          "pick_rate": 45.5,
+          "pick_ci": [
+            34.8,
+            56.5
+          ]
+        },
+        {
+          "id": "PHANTOM_BLADES",
+          "name": "幻影之刃",
+          "offered": 87,
+          "picked": 39,
+          "pass_rate": 55.2,
+          "pass_ci": [
+            44.7,
+            65.2
+          ],
+          "pick_rate": 44.8,
+          "pick_ci": [
+            34.8,
+            55.3
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 86,
+          "picked": 38,
+          "pass_rate": 55.8,
+          "pass_ci": [
+            45.3,
+            65.8
+          ],
+          "pick_rate": 44.2,
+          "pick_ci": [
+            34.2,
+            54.7
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 91,
+          "picked": 39,
+          "pass_rate": 57.1,
+          "pass_ci": [
+            46.9,
+            66.8
+          ],
+          "pick_rate": 42.9,
+          "pick_ci": [
+            33.2,
+            53.1
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 717,
+          "skips": 33,
+          "skip_rate": 4.6,
+          "ci": [
+            3.3,
+            6.4
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 700,
+          "skips": 62,
+          "skip_rate": 8.9,
+          "ci": [
+            7.0,
+            11.2
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 673,
+          "skips": 83,
+          "skip_rate": 12.3,
+          "ci": [
+            10.1,
+            15.0
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 646,
+          "skips": 99,
+          "skip_rate": 15.3,
+          "ci": [
+            12.8,
+            18.3
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 573,
+          "skips": 105,
+          "skip_rate": 18.3,
+          "ci": [
+            15.4,
+            21.7
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 486,
+          "skips": 93,
+          "skip_rate": 19.1,
+          "ci": [
+            15.9,
+            22.9
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 570,
+          "skips": 130,
+          "skip_rate": 22.8,
+          "ci": [
+            19.6,
+            26.4
+          ]
         }
       ],
       "sankey": {
@@ -25419,6 +28762,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -25434,13 +28782,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -25477,26 +28825,41 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 301
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 295
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 68
           },
           {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 66
+          },
+          {
+            "source": "r_none",
+            "target": "s_early",
+            "value": 122
+          },
+          {
+            "source": "s_early",
+            "target": "e_mid_die",
+            "value": 154
+          },
+          {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 185
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 160
           },
@@ -25507,7 +28870,7 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 81
           },
           {
@@ -25516,7 +28879,7 @@ async function init() {
             "value": 170
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 51
           },
@@ -25527,18 +28890,13 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 49
           },
           {
             "source": "r_smith",
             "target": "s_early",
             "value": 25
-          },
-          {
-            "source": "s_early",
-            "target": "e_mid_die",
-            "value": 88
           },
           {
             "source": "w_high",
@@ -25551,18 +28909,13 @@ async function init() {
             "value": 35
           },
           {
-            "source": "r_none",
-            "target": "s_early",
-            "value": 56
-          },
-          {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 18
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 25
           },
           {
@@ -25571,7 +28924,7 @@ async function init() {
             "value": 32
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 25
           },
@@ -25581,18 +28934,18 @@ async function init() {
             "value": 31
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 19
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 10
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 5
           },
           {
@@ -25604,6 +28957,142 @@ async function init() {
             "source": "w_high",
             "target": "r_none",
             "value": 19
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 87
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 94
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 68
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 63
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 72
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 51
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 18
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 16
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 16
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 18
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 25
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 5
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 19
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 7
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 10
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 4
           }
         ]
       }
@@ -29311,20 +32800,23 @@ async function init() {
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 31,
           "high_hp_wipes": 13,
-          "all_wipes": 31
+          "low_hp_wipes": 18
         },
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 25,
           "high_hp_wipes": 13,
-          "all_wipes": 25
+          "low_hp_wipes": 12
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 15,
           "high_hp_wipes": 7,
-          "all_wipes": 15
+          "low_hp_wipes": 8
         }
       ],
       "campfire_snowball": {
@@ -29341,90 +32833,472 @@ async function init() {
           "later_rests": 537
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 187,
           "picked": 6,
-          "pass_rate": 96.8
+          "pass_rate": 96.8,
+          "pass_ci": [
+            93.2,
+            98.5
+          ],
+          "pick_rate": 3.2,
+          "pick_ci": [
+            1.5,
+            6.8
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 210,
           "picked": 7,
-          "pass_rate": 96.7
+          "pass_rate": 96.7,
+          "pass_ci": [
+            93.3,
+            98.4
+          ],
+          "pick_rate": 3.3,
+          "pick_ci": [
+            1.6,
+            6.7
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 184,
           "picked": 8,
-          "pass_rate": 95.7
+          "pass_rate": 95.7,
+          "pass_ci": [
+            91.7,
+            97.8
+          ],
+          "pick_rate": 4.3,
+          "pick_ci": [
+            2.2,
+            8.3
+          ]
         },
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 63,
           "picked": 3,
-          "pass_rate": 95.2
+          "pass_rate": 95.2,
+          "pass_ci": [
+            86.9,
+            98.4
+          ],
+          "pick_rate": 4.8,
+          "pick_ci": [
+            1.6,
+            13.1
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 193,
           "picked": 11,
-          "pass_rate": 94.3
+          "pass_rate": 94.3,
+          "pass_ci": [
+            90.1,
+            96.8
+          ],
+          "pick_rate": 5.7,
+          "pick_ci": [
+            3.2,
+            9.9
+          ]
         },
         {
           "id": "PINPOINT",
           "name": "精密瞄准",
           "offered": 60,
           "picked": 4,
-          "pass_rate": 93.3
+          "pass_rate": 93.3,
+          "pass_ci": [
+            84.1,
+            97.4
+          ],
+          "pick_rate": 6.7,
+          "pick_ci": [
+            2.6,
+            15.9
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 70,
           "picked": 5,
-          "pass_rate": 92.9
+          "pass_rate": 92.9,
+          "pass_ci": [
+            84.3,
+            96.9
+          ],
+          "pick_rate": 7.1,
+          "pick_ci": [
+            3.1,
+            15.7
+          ]
         },
         {
           "id": "FINISHER",
           "name": "终结技",
           "offered": 52,
           "picked": 4,
-          "pass_rate": 92.3
+          "pass_rate": 92.3,
+          "pass_ci": [
+            81.8,
+            97.0
+          ],
+          "pick_rate": 7.7,
+          "pick_ci": [
+            3.0,
+            18.2
+          ]
         },
         {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 170,
           "picked": 16,
-          "pass_rate": 90.6
+          "pass_rate": 90.6,
+          "pass_ci": [
+            85.3,
+            94.1
+          ],
+          "pick_rate": 9.4,
+          "pick_ci": [
+            5.9,
+            14.7
+          ]
         },
         {
           "id": "FLECHETTES",
           "name": "飞镖",
           "offered": 65,
           "picked": 7,
-          "pass_rate": 89.2
+          "pass_rate": 89.2,
+          "pass_ci": [
+            79.4,
+            94.7
+          ],
+          "pick_rate": 10.8,
+          "pick_ci": [
+            5.3,
+            20.6
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 65,
           "picked": 7,
-          "pass_rate": 89.2
+          "pass_rate": 89.2,
+          "pass_ci": [
+            79.4,
+            94.7
+          ],
+          "pick_rate": 10.8,
+          "pick_ci": [
+            5.3,
+            20.6
+          ]
         },
         {
           "id": "DAGGER_THROW",
           "name": "投掷匕首",
           "offered": 184,
           "picked": 21,
-          "pass_rate": 88.6
+          "pass_rate": 88.6,
+          "pass_ci": [
+            83.2,
+            92.4
+          ],
+          "pick_rate": 11.4,
+          "pick_ci": [
+            7.6,
+            16.8
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 60,
+          "picked": 52,
+          "pass_rate": 13.3,
+          "pass_ci": [
+            6.9,
+            24.2
+          ],
+          "pick_rate": 86.7,
+          "pick_ci": [
+            75.8,
+            93.1
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 55,
+          "picked": 37,
+          "pass_rate": 32.7,
+          "pass_ci": [
+            21.8,
+            45.9
+          ],
+          "pick_rate": 67.3,
+          "pick_ci": [
+            54.1,
+            78.2
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 80,
+          "picked": 52,
+          "pass_rate": 35.0,
+          "pass_ci": [
+            25.5,
+            45.9
+          ],
+          "pick_rate": 65.0,
+          "pick_ci": [
+            54.1,
+            74.5
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 71,
+          "picked": 41,
+          "pass_rate": 42.3,
+          "pass_ci": [
+            31.5,
+            53.8
+          ],
+          "pick_rate": 57.7,
+          "pick_ci": [
+            46.2,
+            68.5
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 62,
+          "picked": 34,
+          "pass_rate": 45.2,
+          "pass_ci": [
+            33.4,
+            57.5
+          ],
+          "pick_rate": 54.8,
+          "pick_ci": [
+            42.5,
+            66.6
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 171,
+          "picked": 86,
+          "pass_rate": 49.7,
+          "pass_ci": [
+            42.3,
+            57.1
+          ],
+          "pick_rate": 50.3,
+          "pick_ci": [
+            42.9,
+            57.7
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 81,
+          "picked": 39,
+          "pass_rate": 51.9,
+          "pass_ci": [
+            41.1,
+            62.4
+          ],
+          "pick_rate": 48.1,
+          "pick_ci": [
+            37.6,
+            58.9
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 178,
+          "picked": 79,
+          "pass_rate": 55.6,
+          "pass_ci": [
+            48.3,
+            62.7
+          ],
+          "pick_rate": 44.4,
+          "pick_ci": [
+            37.3,
+            51.7
+          ]
+        },
+        {
+          "id": "BOUNCING_FLASK",
+          "name": "弹跳药瓶",
+          "offered": 66,
+          "picked": 29,
+          "pass_rate": 56.1,
+          "pass_ci": [
+            44.1,
+            67.4
+          ],
+          "pick_rate": 43.9,
+          "pick_ci": [
+            32.6,
+            55.9
+          ]
+        },
+        {
+          "id": "EXPOSE",
+          "name": "暴露",
+          "offered": 72,
+          "picked": 31,
+          "pass_rate": 56.9,
+          "pass_ci": [
+            45.4,
+            67.7
+          ],
+          "pick_rate": 43.1,
+          "pick_ci": [
+            32.3,
+            54.6
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 65,
+          "picked": 28,
+          "pass_rate": 56.9,
+          "pass_ci": [
+            44.8,
+            68.2
+          ],
+          "pick_rate": 43.1,
+          "pick_ci": [
+            31.8,
+            55.2
+          ]
+        },
+        {
+          "id": "INFINITE_BLADES",
+          "name": "无尽刀刃",
+          "offered": 64,
+          "picked": 27,
+          "pass_rate": 57.8,
+          "pass_ci": [
+            45.6,
+            69.1
+          ],
+          "pick_rate": 42.2,
+          "pick_ci": [
+            30.9,
+            54.4
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 648,
+          "skips": 37,
+          "skip_rate": 5.7,
+          "ci": [
+            4.2,
+            7.8
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 640,
+          "skips": 55,
+          "skip_rate": 8.6,
+          "ci": [
+            6.7,
+            11.0
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 623,
+          "skips": 80,
+          "skip_rate": 12.8,
+          "ci": [
+            10.4,
+            15.7
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 575,
+          "skips": 79,
+          "skip_rate": 13.7,
+          "ci": [
+            11.2,
+            16.8
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 521,
+          "skips": 103,
+          "skip_rate": 19.8,
+          "ci": [
+            16.6,
+            23.4
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 444,
+          "skips": 92,
+          "skip_rate": 20.7,
+          "ci": [
+            17.2,
+            24.7
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 538,
+          "skips": 110,
+          "skip_rate": 20.4,
+          "ci": [
+            17.3,
+            24.1
+          ]
         }
       ],
       "sankey": {
@@ -29445,6 +33319,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -29460,13 +33339,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -29497,17 +33376,32 @@ async function init() {
         ],
         "links": [
           {
+            "source": "w_none",
+            "target": "r_none",
+            "value": 142
+          },
+          {
+            "source": "r_none",
+            "target": "s_early",
+            "value": 183
+          },
+          {
+            "source": "s_early",
+            "target": "e_mid_die",
+            "value": 223
+          },
+          {
             "source": "w_mid",
             "target": "r_smith",
             "value": 229
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 166
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 129
           },
@@ -29518,16 +33412,16 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 260
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 224
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_win",
             "value": 63
           },
@@ -29538,7 +33432,7 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 25
           },
           {
@@ -29552,12 +33446,7 @@ async function init() {
             "value": 33
           },
           {
-            "source": "s_early",
-            "target": "e_mid_die",
-            "value": 81
-          },
-          {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 25
           },
@@ -29567,17 +33456,12 @@ async function init() {
             "value": 20
           },
           {
-            "source": "r_none",
-            "target": "s_early",
-            "value": 41
-          },
-          {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 16
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 90
           },
@@ -29588,7 +33472,7 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 70
           },
           {
@@ -29598,7 +33482,7 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 51
           },
           {
@@ -29612,7 +33496,7 @@ async function init() {
             "value": 18
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 16
           },
@@ -29622,7 +33506,7 @@ async function init() {
             "value": 9
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 12
           },
@@ -29633,8 +33517,164 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 3
+          },
+          {
+            "source": "s_early",
+            "target": "e_high_wipe",
+            "value": 1
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_early",
+            "name": "未满3抓止步",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 75
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 71
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 63
+          },
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 88
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 18
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 108
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 25
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 16
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 90
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 28
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 23
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 16
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 20
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 10
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 5
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 12
+          },
+          {
+            "source": "r_smith",
+            "target": "s_early",
+            "value": 2
+          },
+          {
+            "source": "s_early",
+            "target": "e_low_wipe",
+            "value": 1
           },
           {
             "source": "s_early",
@@ -33419,20 +37459,23 @@ async function init() {
         {
           "id": "AEONGLASS_BOSS",
           "name": "永世沙漏",
+          "all_wipes": 32,
           "high_hp_wipes": 21,
-          "all_wipes": 32
+          "low_hp_wipes": 11
         },
         {
           "id": "TEST_SUBJECT_BOSS",
           "name": "实验体",
+          "all_wipes": 22,
           "high_hp_wipes": 13,
-          "all_wipes": 22
+          "low_hp_wipes": 9
         },
         {
           "id": "QUEEN_BOSS",
           "name": "女王",
+          "all_wipes": 22,
           "high_hp_wipes": 12,
-          "all_wipes": 22
+          "low_hp_wipes": 10
         }
       ],
       "campfire_snowball": {
@@ -33449,90 +37492,472 @@ async function init() {
           "later_rests": 542
         }
       },
+      "card_min_offer": 50,
       "top_skipped_cards": [
         {
           "id": "SKEWER",
           "name": "串刺",
           "offered": 68,
           "picked": 2,
-          "pass_rate": 97.1
+          "pass_rate": 97.1,
+          "pass_ci": [
+            89.9,
+            99.2
+          ],
+          "pick_rate": 2.9,
+          "pick_ci": [
+            0.8,
+            10.1
+          ]
         },
         {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 191,
           "picked": 6,
-          "pass_rate": 96.9
+          "pass_rate": 96.9,
+          "pass_ci": [
+            93.3,
+            98.6
+          ],
+          "pick_rate": 3.1,
+          "pick_ci": [
+            1.4,
+            6.7
+          ]
         },
         {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 232,
           "picked": 14,
-          "pass_rate": 94.0
+          "pass_rate": 94.0,
+          "pass_ci": [
+            90.1,
+            96.4
+          ],
+          "pick_rate": 6.0,
+          "pick_ci": [
+            3.6,
+            9.9
+          ]
         },
         {
           "id": "SLICE",
           "name": "切割",
           "offered": 220,
           "picked": 16,
-          "pass_rate": 92.7
+          "pass_rate": 92.7,
+          "pass_ci": [
+            88.5,
+            95.5
+          ],
+          "pick_rate": 7.3,
+          "pick_ci": [
+            4.5,
+            11.5
+          ]
         },
         {
           "id": "HAND_TRICK",
           "name": "手上技法",
           "offered": 80,
           "picked": 7,
-          "pass_rate": 91.2
+          "pass_rate": 91.2,
+          "pass_ci": [
+            83.0,
+            95.7
+          ],
+          "pick_rate": 8.8,
+          "pick_ci": [
+            4.3,
+            17.0
+          ]
         },
         {
           "id": "SUCKER_PUNCH",
           "name": "突然一拳",
           "offered": 207,
           "picked": 20,
-          "pass_rate": 90.3
+          "pass_rate": 90.3,
+          "pass_ci": [
+            85.5,
+            93.7
+          ],
+          "pick_rate": 9.7,
+          "pick_ci": [
+            6.3,
+            14.5
+          ]
         },
         {
           "id": "FLECHETTES",
           "name": "飞镖",
           "offered": 75,
           "picked": 8,
-          "pass_rate": 89.3
+          "pass_rate": 89.3,
+          "pass_ci": [
+            80.3,
+            94.5
+          ],
+          "pick_rate": 10.7,
+          "pick_ci": [
+            5.5,
+            19.7
+          ]
         },
         {
           "id": "PINPOINT",
           "name": "精密瞄准",
           "offered": 76,
           "picked": 9,
-          "pass_rate": 88.2
+          "pass_rate": 88.2,
+          "pass_ci": [
+            79.0,
+            93.6
+          ],
+          "pick_rate": 11.8,
+          "pick_ci": [
+            6.4,
+            21.0
+          ]
         },
         {
           "id": "DAGGER_THROW",
           "name": "投掷匕首",
           "offered": 197,
           "picked": 24,
-          "pass_rate": 87.8
+          "pass_rate": 87.8,
+          "pass_ci": [
+            82.5,
+            91.7
+          ],
+          "pick_rate": 12.2,
+          "pick_ci": [
+            8.3,
+            17.5
+          ]
         },
         {
           "id": "SPEEDSTER",
           "name": "速行者",
           "offered": 73,
           "picked": 9,
-          "pass_rate": 87.7
+          "pass_rate": 87.7,
+          "pass_ci": [
+            78.2,
+            93.4
+          ],
+          "pick_rate": 12.3,
+          "pick_ci": [
+            6.6,
+            21.8
+          ]
         },
         {
           "id": "RICOCHET",
           "name": "连续反弹",
           "offered": 193,
           "picked": 24,
-          "pass_rate": 87.6
+          "pass_rate": 87.6,
+          "pass_ci": [
+            82.2,
+            91.5
+          ],
+          "pick_rate": 12.4,
+          "pick_ci": [
+            8.5,
+            17.8
+          ]
         },
         {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 79,
           "picked": 10,
-          "pass_rate": 87.3
+          "pass_rate": 87.3,
+          "pass_ci": [
+            78.2,
+            93.0
+          ],
+          "pick_rate": 12.7,
+          "pick_ci": [
+            7.0,
+            21.8
+          ]
+        }
+      ],
+      "top_picked_cards": [
+        {
+          "id": "FOOTWORK",
+          "name": "灵动步法",
+          "offered": 83,
+          "picked": 63,
+          "pass_rate": 24.1,
+          "pass_ci": [
+            16.2,
+            34.3
+          ],
+          "pick_rate": 75.9,
+          "pick_ci": [
+            65.7,
+            83.8
+          ]
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "name": "毒雾",
+          "offered": 90,
+          "picked": 55,
+          "pass_rate": 38.9,
+          "pass_ci": [
+            29.5,
+            49.2
+          ],
+          "pick_rate": 61.1,
+          "pick_ci": [
+            50.8,
+            70.5
+          ]
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "name": "隐秘匕首",
+          "offered": 78,
+          "picked": 44,
+          "pass_rate": 43.6,
+          "pass_ci": [
+            33.1,
+            54.6
+          ],
+          "pick_rate": 56.4,
+          "pick_ci": [
+            45.4,
+            66.9
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 76,
+          "picked": 42,
+          "pass_rate": 44.7,
+          "pass_ci": [
+            34.1,
+            55.9
+          ],
+          "pick_rate": 55.3,
+          "pick_ci": [
+            44.1,
+            65.9
+          ]
+        },
+        {
+          "id": "BLUR",
+          "name": "残影",
+          "offered": 107,
+          "picked": 58,
+          "pass_rate": 45.8,
+          "pass_ci": [
+            36.7,
+            55.2
+          ],
+          "pick_rate": 54.2,
+          "pick_ci": [
+            44.8,
+            63.3
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 80,
+          "picked": 42,
+          "pass_rate": 47.5,
+          "pass_ci": [
+            36.9,
+            58.3
+          ],
+          "pick_rate": 52.5,
+          "pick_ci": [
+            41.7,
+            63.1
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 75,
+          "picked": 37,
+          "pass_rate": 50.7,
+          "pass_ci": [
+            39.6,
+            61.7
+          ],
+          "pick_rate": 49.3,
+          "pick_ci": [
+            38.3,
+            60.4
+          ]
+        },
+        {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 201,
+          "picked": 91,
+          "pass_rate": 54.7,
+          "pass_ci": [
+            47.8,
+            61.5
+          ],
+          "pick_rate": 45.3,
+          "pick_ci": [
+            38.5,
+            52.2
+          ]
+        },
+        {
+          "id": "ACROBATICS",
+          "name": "杂技",
+          "offered": 91,
+          "picked": 41,
+          "pass_rate": 54.9,
+          "pass_ci": [
+            44.7,
+            64.8
+          ],
+          "pick_rate": 45.1,
+          "pick_ci": [
+            35.2,
+            55.3
+          ]
+        },
+        {
+          "id": "ACCELERANT",
+          "name": "触媒",
+          "offered": 91,
+          "picked": 41,
+          "pass_rate": 54.9,
+          "pass_ci": [
+            44.7,
+            64.8
+          ],
+          "pick_rate": 45.1,
+          "pick_ci": [
+            35.2,
+            55.3
+          ]
+        },
+        {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 204,
+          "picked": 91,
+          "pass_rate": 55.4,
+          "pass_ci": [
+            48.5,
+            62.1
+          ],
+          "pick_rate": 44.6,
+          "pick_ci": [
+            37.9,
+            51.5
+          ]
+        },
+        {
+          "id": "PHANTOM_BLADES",
+          "name": "幻影之刃",
+          "offered": 85,
+          "picked": 36,
+          "pass_rate": 57.6,
+          "pass_ci": [
+            47.0,
+            67.6
+          ],
+          "pick_rate": 42.4,
+          "pick_ci": [
+            32.4,
+            53.0
+          ]
+        }
+      ],
+      "skip_by_pick_order": [
+        {
+          "key": "1",
+          "label": "第1抓",
+          "rewards": 733,
+          "skips": 26,
+          "skip_rate": 3.5,
+          "ci": [
+            2.4,
+            5.1
+          ]
+        },
+        {
+          "key": "2",
+          "label": "第2抓",
+          "rewards": 718,
+          "skips": 48,
+          "skip_rate": 6.7,
+          "ci": [
+            5.1,
+            8.8
+          ]
+        },
+        {
+          "key": "3",
+          "label": "第3抓",
+          "rewards": 684,
+          "skips": 69,
+          "skip_rate": 10.1,
+          "ci": [
+            8.0,
+            12.6
+          ]
+        },
+        {
+          "key": "4",
+          "label": "第4抓",
+          "rewards": 641,
+          "skips": 85,
+          "skip_rate": 13.3,
+          "ci": [
+            10.9,
+            16.1
+          ]
+        },
+        {
+          "key": "5",
+          "label": "第5抓",
+          "rewards": 595,
+          "skips": 90,
+          "skip_rate": 15.1,
+          "ci": [
+            12.5,
+            18.2
+          ]
+        },
+        {
+          "key": "6",
+          "label": "第6抓",
+          "rewards": 518,
+          "skips": 93,
+          "skip_rate": 18.0,
+          "ci": [
+            14.9,
+            21.5
+          ]
+        },
+        {
+          "key": "7+",
+          "label": "第7+抓",
+          "rewards": 624,
+          "skips": 127,
+          "skip_rate": 20.4,
+          "ci": [
+            17.4,
+            23.7
+          ]
         }
       ],
       "sankey": {
@@ -33553,6 +37978,11 @@ async function init() {
             "stage": 0
           },
           {
+            "id": "w_none",
+            "name": "未遇弱怪/开局弃局",
+            "stage": 0
+          },
+          {
             "id": "r_smith",
             "name": "首火堆锻造",
             "stage": 1
@@ -33568,13 +37998,13 @@ async function init() {
             "stage": 1
           },
           {
-            "id": "s_smooth",
-            "name": "选牌顺畅 (跳过<25%)",
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
             "stage": 2
           },
           {
-            "id": "s_clunky",
-            "name": "选牌卡手 (跳过≥25%)",
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
             "stage": 2
           },
           {
@@ -33611,11 +38041,11 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 178
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_mid_die",
             "value": 111
           },
@@ -33626,11 +38056,11 @@ async function init() {
           },
           {
             "source": "r_smith",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 303
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_mid_die",
             "value": 300
           },
@@ -33652,10 +38082,10 @@ async function init() {
           {
             "source": "s_early",
             "target": "e_mid_die",
-            "value": 111
+            "value": 159
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_win",
             "value": 86
           },
@@ -33666,16 +38096,16 @@ async function init() {
           },
           {
             "source": "r_heal",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 102
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_high_wipe",
             "value": 28
           },
           {
-            "source": "s_smooth",
+            "source": "s_low",
             "target": "e_low_wipe",
             "value": 14
           },
@@ -33685,12 +38115,22 @@ async function init() {
             "value": 45
           },
           {
-            "source": "s_clunky",
+            "source": "w_none",
+            "target": "r_none",
+            "value": 48
+          },
+          {
+            "source": "r_none",
+            "target": "s_early",
+            "value": 107
+          },
+          {
+            "source": "s_high",
             "target": "e_win",
             "value": 68
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_high_wipe",
             "value": 18
           },
@@ -33700,13 +38140,8 @@ async function init() {
             "value": 33
           },
           {
-            "source": "r_none",
-            "target": "s_early",
-            "value": 59
-          },
-          {
             "source": "r_heal",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 31
           },
           {
@@ -33716,11 +38151,11 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_smooth",
+            "target": "s_low",
             "value": 23
           },
           {
-            "source": "s_clunky",
+            "source": "s_high",
             "target": "e_low_wipe",
             "value": 16
           },
@@ -33731,13 +38166,169 @@ async function init() {
           },
           {
             "source": "r_none",
-            "target": "s_clunky",
+            "target": "s_high",
             "value": 4
           },
           {
             "source": "w_high",
             "target": "r_none",
             "value": 15
+          }
+        ]
+      },
+      "sankey_endgame": {
+        "nodes": [
+          {
+            "id": "w_low",
+            "name": "弱怪低损 (0~4血)",
+            "stage": 0
+          },
+          {
+            "id": "w_mid",
+            "name": "弱怪中损 (5~14血)",
+            "stage": 0
+          },
+          {
+            "id": "w_high",
+            "name": "弱怪高损 (≥15血)",
+            "stage": 0
+          },
+          {
+            "id": "r_smith",
+            "name": "首火堆锻造",
+            "stage": 1
+          },
+          {
+            "id": "r_heal",
+            "name": "首火堆休息",
+            "stage": 1
+          },
+          {
+            "id": "r_none",
+            "name": "未至火堆/其他",
+            "stage": 1
+          },
+          {
+            "id": "s_low",
+            "name": "低跳过 (<25%)",
+            "stage": 2
+          },
+          {
+            "id": "s_high",
+            "name": "高跳过 (≥25%)",
+            "stage": 2
+          },
+          {
+            "id": "e_win",
+            "name": "A10 通关",
+            "stage": 3
+          },
+          {
+            "id": "e_high_wipe",
+            "name": "高血三层Boss暴毙",
+            "stage": 3
+          },
+          {
+            "id": "e_low_wipe",
+            "name": "残血三层Boss战败",
+            "stage": 3
+          }
+        ],
+        "links": [
+          {
+            "source": "w_mid",
+            "target": "r_smith",
+            "value": 89
+          },
+          {
+            "source": "r_smith",
+            "target": "s_low",
+            "value": 104
+          },
+          {
+            "source": "s_low",
+            "target": "e_win",
+            "value": 86
+          },
+          {
+            "source": "w_low",
+            "target": "r_heal",
+            "value": 8
+          },
+          {
+            "source": "r_heal",
+            "target": "s_low",
+            "value": 21
+          },
+          {
+            "source": "s_low",
+            "target": "e_high_wipe",
+            "value": 28
+          },
+          {
+            "source": "w_high",
+            "target": "r_smith",
+            "value": 16
+          },
+          {
+            "source": "s_low",
+            "target": "e_low_wipe",
+            "value": 14
+          },
+          {
+            "source": "w_low",
+            "target": "r_smith",
+            "value": 90
+          },
+          {
+            "source": "r_smith",
+            "target": "s_high",
+            "value": 91
+          },
+          {
+            "source": "s_high",
+            "target": "e_win",
+            "value": 68
+          },
+          {
+            "source": "s_high",
+            "target": "e_high_wipe",
+            "value": 18
+          },
+          {
+            "source": "w_high",
+            "target": "r_heal",
+            "value": 10
+          },
+          {
+            "source": "r_heal",
+            "target": "s_high",
+            "value": 11
+          },
+          {
+            "source": "s_high",
+            "target": "e_low_wipe",
+            "value": 16
+          },
+          {
+            "source": "w_mid",
+            "target": "r_heal",
+            "value": 14
+          },
+          {
+            "source": "w_mid",
+            "target": "r_none",
+            "value": 2
+          },
+          {
+            "source": "r_none",
+            "target": "s_low",
+            "value": 3
+          },
+          {
+            "source": "w_high",
+            "target": "r_none",
+            "value": 1
           }
         ]
       }

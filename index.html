@@ -24,7 +24,7 @@
       --purple: #a78bfa;
       --red: #f87171;
       --slate: #64748b;
-      --sidebar-w: 266px;
+      --sidebar-w: 268px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +54,6 @@
     }
 
     .brand h1 { font-size: 1.04rem; font-weight: 800; color: var(--text); }
-
     .brand-meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
 
     .pill {
@@ -135,7 +134,6 @@
     }
 
     select.ver-select:focus { border-color: var(--green); }
-
     .ver-hint { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
 
     .control-box {
@@ -218,18 +216,31 @@
       border-top: 1px solid var(--border);
     }
 
-    /* ===== 右侧全屏主工作区 ===== */
+    /* ===== 右侧主工作区：空位自动水平+垂直居中，超出高度正常滚动 ===== */
     main.workspace {
       margin-left: var(--sidebar-w);
       width: calc(100vw - var(--sidebar-w));
       min-height: 100vh;
-      padding: 15px 18px 26px;
+      padding: 18px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel {
+      display: none;
+      width: 100%;
+      max-width: 1560px;
+      margin: auto 0;
+    }
+
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
 
     .row { display: grid; gap: 14px; margin-bottom: 14px; }
+    .row:last-child { margin-bottom: 0; }
     .row-2-eq { grid-template-columns: 1fr 1fr; }
     .row-2-wide-l { grid-template-columns: 1.18fr 1fr; }
     .row-2-wide-r { grid-template-columns: 1fr 1.32fr; }
@@ -242,6 +253,8 @@
       padding: 13px 16px;
       position: relative;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-head {
@@ -303,7 +316,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 320px;
+      width: 330px;
       background: rgba(11, 17, 24, 0.98);
       border: 1px solid #3a4f69;
       border-radius: 8px;
@@ -332,12 +345,12 @@
     .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     .legend-line { width: 16px; height: 2.5px; display: inline-block; border-radius: 2px; }
 
-    /* 总览底部左卡：花瓣图 + 线性子分条 + 公式 */
     .rose-formula-grid {
       display: grid;
       grid-template-columns: 1fr 1.08fr;
       gap: 12px;
       align-items: center;
+      margin: auto 0;
     }
 
     .formula-box {
@@ -380,12 +393,12 @@
       line-height: 1.55;
     }
 
-    /* 2x2 紧凑下钻 KPI 卡片 */
     .kpi-grid-2x2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      height: calc(100% - 34px);
+      flex: 1;
+      align-content: center;
     }
 
     .kpi-tile {
@@ -426,10 +439,18 @@
     }
 
     .stat-strip-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    .stat-strip-val { font-size: 1.24rem; font-weight: 800; margin: 3px 0; font-variant-numeric: tabular-nums; }
+    .stat-strip-val { font-size: 1.22rem; font-weight: 800; margin: 3px 0; font-variant-numeric: tabular-nums; }
     .stat-strip-sub { font-size: 0.73rem; color: #b7c5d6; line-height: 1.45; }
 
-    .chart-wrap { width: 100%; position: relative; }
+    .chart-wrap {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
     svg { display: block; width: 100%; overflow: visible; }
     .axis path, .axis line { stroke: #2f4056; }
     .axis text { fill: #9fb0c6; font-size: 11.5px; }
@@ -448,7 +469,7 @@
       font-size: 0.77rem;
       color: var(--text);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      max-width: 300px;
+      max-width: 310px;
       transition: opacity 0.08s ease;
     }
 
@@ -470,7 +491,7 @@
       color: #fecaca;
       padding: 18px 20px;
       border-radius: 10px;
-      margin: 24px auto;
+      margin: auto;
       max-width: 680px;
       font-size: 0.9rem;
     }
@@ -480,7 +501,8 @@
       aside.sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
       .nav-list { flex-direction: row; flex-wrap: wrap; }
       .nav-btn { width: auto; }
-      main.workspace { margin-left: 0; width: 100%; }
+      main.workspace { margin-left: 0; width: 100%; min-height: auto; }
+      .tab-panel { margin: 0; }
       .row-2-eq, .row-2-wide-l, .row-2-wide-r, .row-3, .rose-formula-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -563,7 +585,7 @@
       </div>
 
       <div class="reset-row">
-        <span style="font-size:0.7rem;color:var(--green);">自动归一化 · 权重合计 100%</span>
+        <span style="font-size:0.7rem;color:var(--green);" id="weightSumHint">自动归一化 · 合计 100%</span>
         <button class="btn-xs" id="resetWeightsBtn">重置等权</button>
       </div>
     </div>
@@ -585,14 +607,14 @@
               A10 通关率（上轨）与综合舒适度 0～100 堆叠拆解（下轨）
               <span class="scope-tag">8版本对比</span>
             </div>
-            <div class="card-sub">上下双轨共享版本横轴，彻底消除双 Y 轴刻度误导与折线遮挡；上轨阴影带为 95% 置信区间，点击任意版本切换下方联动视图</div>
+            <div class="card-sub">上下双轨共享版本横轴，彻底消除双 Y 轴刻度误导与折线遮挡；上轨浅带为 95% 置信区间，点击任意版本切换下方联动视图</div>
           </div>
           <div class="card-actions">
             <span class="info-trigger" tabindex="0">ⓘ 标尺与公式说明
               <div class="info-popover">
                 <strong>固定机制标尺（默认）：</strong><br/>
                 弱怪均伤 [1.5, 5.5]血、高血暴毙 [0%, 60%]、一层锻造 [35%, 75%]、第4抓起跳过 [5%, 30%]。<br/><br/>
-                避免 8 版本弱怪均伤仅波动 0.22 血却被纯极差标尺放大成 73 分跳变；同时权重滑块实时自动归一化（合计恒为 100%）。
+                避免 8 版本弱怪均伤仅波动 0.22 血却被纯极差标尺放大成 73 分跳变；权重拖动后自动归一化，保证合计恒为 100%。
               </div>
             </span>
           </div>
@@ -615,7 +637,7 @@
                 四维舒适度画像与公式实时拆解
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">左图直观感知四维形态（含径向刻度与 8 版本均值虚线环），右图提供精确线性子分条与公式代入</div>
+              <div class="card-sub">左图直观感知四维轮廓（标出 25/50/75/100 刻度与 8 版本均值虚线环），右图提供精确线性子分条与公式代入</div>
             </div>
           </div>
           <div class="rose-formula-grid">
@@ -631,7 +653,7 @@
                 四维原始指标速览与起止走势
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">迷你折线标注 v0.103.x → v0.115.0 起止数值，点击任意卡片进入对应微观板块</div>
+              <div class="card-sub">迷你折线标出 v0.103.x → v0.115.0 起止数值，点击任意卡片进入对应微观板块</div>
             </div>
           </div>
           <div class="kpi-grid-2x2" id="kpiGrid"></div>
@@ -645,20 +667,20 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              单局路径流向桑基图：<span id="sankeyScopeTitle">全量 6,400 局（严格流量守恒）</span>
+              单局路径流向桑基图：<span id="sankeyScopeTitle">全量汇总 · 6,400 局（严格流量守恒）</span>
             </div>
-            <div class="card-sub">按单局时间轴串联四阶段状态（观察性关联路径，非严格因果推断）；默认灰带防混色，悬停或点击聚焦按钮高亮目标路径</div>
+            <div class="card-sub">按单局时间轴串联四阶段状态（观察性关联路径）；默认高亮“高损开局”以防灰带难辨，悬停任意节点/流带可切换高亮</div>
           </div>
           <div class="card-actions">
             <button class="btn-xs active" id="btnSankeyAll">全量 6,400 局</button>
             <button class="btn-xs" id="btnSankeyVer">仅当前版本 (<span class="cur-ver"></span>)</button>
             <button class="btn-xs" id="btnSankeyEndgame">仅看三层决战局</button>
-            <button class="btn-xs" id="btnSankeyHiWeak">高亮：高损开局</button>
+            <button class="btn-xs active" id="btnSankeyHiWeak">高亮：高损开局</button>
             <span class="info-trigger" tabindex="0">ⓘ 口径说明
               <div class="info-popover">
                 <strong>流量守恒说明：</strong>纳入全部 6,400 局（含 492 局“未遇弱怪/开局弃局”），四列节点加总严格等于总样本量。<br/><br/>
-                <strong>为何提供“仅看三层决战局”？</strong><br/>
-                全量视图中“止步道中/前两层”占比超过 70%，一键过滤后可清晰聚焦通关与三层 Boss 暴毙的细分流向。
+                <strong>为何默认高亮“高损开局”？</strong><br/>
+                静态浏览或演示时无需悬停即可直观追踪弱怪 ≥15 血对首火堆休息与后续走向的传导；再次点击该按钮可恢复全灰中立态。
               </div>
             </span>
           </div>
@@ -675,10 +697,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层弱怪池单战均伤：猎人 vs 老4角色同口径基准带
+                一层弱怪池单战均伤：猎人 vs 老4角色加权基准带
                 <span class="scope-tag">8版本对比</span>
               </div>
-              <div class="card-sub">浅灰带为铁甲战士/故障机器人/亡灵契约师/储君四角色的均伤极值范围，验证猎人始终处于低战损区间</div>
+              <div class="card-sub">老4角色基线为铁甲/机器人/亡灵/储君按 A10 遭遇场次加权计算（非四角色等权简单平均），灰带为其 min~max 波动范围</div>
             </div>
             <div class="card-actions">
               <button class="btn-xs" id="btnToggleFool">叠加“愚者”对照</button>
@@ -692,17 +714,17 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                单局弱怪池累计掉血蜂群分布
+                单局弱怪池累计掉血分轨蜂群图（通关 vs 战败）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="beeswarmSub">分层等距抽样映射 800 局形态，定位 ≥15 血鬼抽长尾</div>
+              <div class="card-sub" id="beeswarmSub">按结局上下分轨排布消除绿红重叠，独立标出两组中位数与共用 15 血高压线</div>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>通关</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>战败</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>上轨：通关对局</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>下轨：战败对局</span>
             <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>15血高压线</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--blue)"></span>中位数</span>
+            <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>各组中位数</span>
           </div>
           <div class="chart-wrap" id="chart-weak-beeswarm"></div>
         </div>
@@ -716,7 +738,7 @@
                 全角色同口径弱怪战损排行
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">A10 单人标准局一层弱怪池单战平均掉血对比（含愚者独立对照）</div>
+              <div class="card-sub">A10 单人标准局各角色一层弱怪单战均伤（铁甲等高场次角色权重高于亡灵，故加权均值高于简单平均）</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-weak-chars"></div>
@@ -729,7 +751,7 @@
                 分弱怪单战平均掉血排行（附单场极值）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">横轴专注单战均伤对比（避免被极值压缩刻度），右侧同步标注单场最高掉血与遭遇场次</div>
+              <div class="card-sub">横轴专注单战均伤对比；右侧“极值”为 800 局中单场遭遇累计最高掉血（含鬼抽/多怪同场情形）</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-weak-encounters"></div>
@@ -747,8 +769,13 @@
                 ≥80% 高血量进三层 Boss 暴毙率（含 95% Wilson CI）
                 <span class="scope-tag">8版本对比</span>
               </div>
-              <div class="card-sub">分母为当版本 ≥80% 血量进三层 Boss 的局数 n（见横轴第二行），剔除冗余点大小编码</div>
+              <div class="card-sub">分母为当版本 ≥80% 血量进三层 Boss 的对局数 n（见横轴第二行），统一等大圆点消除冗余编码</div>
             </div>
+          </div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>高血暴毙率</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>95% Wilson 置信区间</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red);border:2px solid #fff;"></span>白边 = 当前聚焦版本</span>
           </div>
           <div class="chart-wrap" id="chart-wipe-trend"></div>
         </div>
@@ -757,10 +784,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                进三层 Boss 前血量分布（箱线图 + 半透明抖动点）
+                进三层 Boss 前血量分布（完整箱线图 + 半透明散点）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">冷灰蓝底区为 ≥80% 高血区间，白色竖线为中位数、半透明箱体为四分位距 (IQR)，解决高血区过绘制</div>
+              <div class="card-sub">包含 Q1~Q3 箱体、中位线与 1.5×IQR 须线，冷灰蓝区标出 ≥80% 高血门槛，降低散点透明度防遮挡</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-wipe-entries"></div>
@@ -774,7 +801,7 @@
               三层 Boss 战败结构堆叠对比：高血暴毙 vs 残血战败
               <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
             </div>
-            <div class="card-sub">右侧标注“高血暴毙局数 / 该 Boss 总战败局数 (占比)”，清晰区分于左上方“占高血进 Boss 局数”的暴毙率口径</div>
+            <div class="card-sub">右侧标注“高血暴毙 / 该 Boss 总战败局数 (占比)”，分母为三层 Boss 总战败数（区别于上方以高血进场数为分母的暴毙率）</div>
           </div>
         </div>
         <div class="legend-bar">
@@ -795,7 +822,7 @@
                 一层火堆决策结构演变：锻造 vs 休息（100% 堆叠）
                 <span class="scope-tag">8版本对比</span>
               </div>
-              <div class="card-sub">虚线为 50% 分水岭；自 v0.110.x（56.2%）起连续四个版本稳步抬升至 v0.115.0（62.4%）</div>
+              <div class="card-sub">虚线为 50% 分水岭；自 v0.110.x 起连续 4 次版本迭代稳步抬升（56.2% → 62.4%）</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-smith-trend"></div>
@@ -833,17 +860,17 @@
       </div>
     </section>
 
-    <!-- ===== 板块 5：一层第4抓起跳过率（上下满屏双行 4 图） ===== -->
+    <!-- ===== 板块 5：一层第4抓起跳过率 ===== -->
     <section id="tab-skip" class="tab-panel">
       <div class="row row-2-eq">
         <div class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                A10 胜率（上轨）与一层第4抓起跳过率（下轨 · 含 95% CI）
+                A10 胜率（上轨）与一层第4抓起跳过率（下轨 · 等比同刻度）
                 <span class="scope-tag">8版本对比</span>
               </div>
-              <div class="card-sub">上下双轨分离消除折线遮挡误差棒；并置胜率以识别“卡池卡手”与“玩家熟练控牌库”的双重作用</div>
+              <div class="card-sub">上下双轨统一采用完全一致的百分比刻度与高度，杜绝遮挡与视觉比例失真</div>
             </div>
           </div>
           <div class="legend-bar">
@@ -857,10 +884,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层第4抓起最常拒抓 Top 12 卡牌（含 95% CI）
+                一层第4抓起最常拒抓 Top 12 卡牌（按 Wilson 下界排序）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="skipCardSub">拒抓率 = 1 - 抓取率，横线须为 95% Wilson 置信区间，防止小样本噪声支配排名</div>
+              <div class="card-sub" id="skipCardSub">按 95% Wilson 置信区间下界排序，压制极小分母噪声；白须为 95% 置信区间</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-skip-cards"></div>
@@ -872,16 +899,16 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                口径依据：一层按选牌顺位（第1抓 → 第7+抓）跳过率曲线
+                口径说明：一层按选牌顺位（第1抓 → 第7+抓）跳过率曲线
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">实证前 3 抓为刚需过渡期（跳过率极低），自第 4 抓起跳过率显著抬升，支撑本指标截断点定义</div>
+              <div class="card-sub">跳过率随抓牌推进呈平滑递增（无陡崖拐点）；按游戏一层前 3 场弱怪池补牌节奏，本报告约定以第 4 抓起作为截断口径</div>
             </div>
           </div>
           <div class="legend-bar">
             <span class="legend-item"><span class="legend-line" style="background:var(--purple)"></span>当前版本 (<span class="cur-ver"></span>)</span>
             <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>8版本全量均值 (6,400局)</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>第4抓统计截断线</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>约定口径截断线 (第4抓起)</span>
           </div>
           <div class="chart-wrap" id="chart-skip-order"></div>
         </div>
@@ -890,10 +917,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层第4抓起最受青睐 Top 12 必抓卡牌（含 95% CI）
+                一层第4抓起最受青睐 Top 12 必抓卡牌（按 Wilson 下界排序）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="pickCardSub">与上方“最常拒抓榜”镜像对照，直观呈现猎人一层核心强牌与卡池两极分化</div>
+              <div class="card-sub" id="pickCardSub">与上方拒抓榜镜像对照，直观呈现猎人一层核心强牌与卡池两极分化</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-pick-cards"></div>
@@ -926,9 +953,9 @@ const AppState = {
   activeTab: "overview",
   selectedBuild: null,
   scaleMode: "fixed",
-  sankeyScope: "all",     // "all" | "version"
-  sankeyEndgame: false,   // false = 全量守恒 | true = 仅看三层决战局
-  sankeyFocusNode: null,  // null | "w_high"
+  sankeyScope: "all",
+  sankeyEndgame: false,
+  sankeyFocusNode: "w_high", // 默认高亮高损开局，静态图和初见即可追踪关键路径
   showFool: false,
   weights: { weak: 1, wipe: 1, smith: 1, skip: 1 }
 };
@@ -962,6 +989,18 @@ function getNormWeights() {
   const sum = w.weak + w.wipe + w.smith + w.skip;
   if (sum <= 0) return { weak: 0.25, wipe: 0.25, smith: 0.25, skip: 0.25 };
   return { weak: w.weak / sum, wipe: w.wipe / sum, smith: w.smith / sum, skip: w.skip / sum };
+}
+
+// 最大余数法取整，确保界面显示的四个权重整数之和恒等于 100%
+function getDisplayWeightPcts() {
+  const nw = getNormWeights();
+  const rows = DIM_META.map(dm => {
+    const exact = nw[dm.key] * 100;
+    return { key: dm.key, val: Math.floor(exact), rem: exact - Math.floor(exact) };
+  });
+  let left = 100 - d3.sum(rows, d => d.val);
+  [...rows].sort((a, b) => b.rem - a.rem).slice(0, left).forEach(d => { d.val += 1; });
+  return Object.fromEntries(rows.map(d => [d.key, d.val]));
 }
 
 function getSubScores(row) {
@@ -998,14 +1037,14 @@ function computeBreakdown(row) {
     contrib[dm.key] = Math.round(c * 10) / 10;
     total += c;
   });
-  return { scores: sc, contrib, total: Math.round(total * 10) / 10, nw };
+  return { scores: sc, contrib, total: Math.round(total * 10) / 10, nw, pcts: getDisplayWeightPcts() };
 }
 
 function updateWeightUI() {
-  const nw = getNormWeights();
-  DIM_META.forEach(dm => {
-    d3.select(`#pct-${dm.key}`).text(`${Math.round(nw[dm.key] * 100)}%`);
-  });
+  const pcts = getDisplayWeightPcts();
+  DIM_META.forEach(dm => { d3.select(`#pct-${dm.key}`).text(`${pcts[dm.key]}%`); });
+  const sum = Object.values(pcts).reduce((a, b) => a + b, 0);
+  d3.select("#weightSumHint").text(`自动归一化 · 合计 ${sum}%`);
 }
 
 function selectBuild(ver) {
@@ -1038,7 +1077,7 @@ function renderCurrentTab() {
 }
 
 /* ============================================================
-   总览页：上下双轨主图（物理隔离零遮挡） + 花瓣与线性子分条 + KPI
+   总览页：上下双轨主图 + 清晰刻度花瓣图 + 线性子分条 + KPI
 ============================================================ */
 function renderOverview() {
   renderOverviewMain();
@@ -1051,9 +1090,7 @@ function renderOverviewMain() {
   const rows = summary.map(d => ({ ...d, bd: computeBreakdown(d) }));
 
   const W = getWidth("#chart-overview-main", 620);
-  const topH = 132;
-  const gapH = 26;
-  const botH = 228;
+  const topH = 132, gapH = 26, botH = 228;
   const m = { top: 22, right: 24, bottom: 32, left: 52 };
   const H = m.top + topH + gapH + botH + m.bottom;
   const iw = W - m.left - m.right;
@@ -1064,7 +1101,6 @@ function renderOverviewMain() {
 
   const x = d3.scaleBand().domain(rows.map(d => d.build_id)).range([0, iw]).padding(0.34);
 
-  // 贯穿上下两轨的淡色对齐竖线
   rows.forEach(d => {
     const cx = x(d.build_id) + x.bandwidth() / 2;
     g.append("line")
@@ -1073,7 +1109,7 @@ function renderOverviewMain() {
       .attr("stroke-dasharray", d.build_id === AppState.selectedBuild ? "none" : "3,3");
   });
 
-  // ===== 上轨：A10 通关率折线 + 95% CI 阴影带 =====
+  // 上轨：A10 通关率
   const maxWin = Math.max(25, Math.ceil((d3.max(rows, d => d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate) + 3) / 5) * 5);
   const yTop = d3.scaleLinear().domain([0, maxWin]).range([topH, 0]);
   const gTop = g.append("g");
@@ -1082,15 +1118,13 @@ function renderOverviewMain() {
   gTop.append("g").attr("class", "axis").call(d3.axisLeft(yTop).ticks(4).tickFormat(d => `${d}%`));
   gTop.append("line").attr("x1", 0).attr("x2", iw).attr("y1", topH).attr("y2", topH).attr("stroke", "#2f4056");
 
-  // 95% CI 阴影带
-  const ciArea = d3.area()
-    .x(d => x(d.build_id) + x.bandwidth() / 2)
-    .y0(d => yTop(d.win_rate_ci ? d.win_rate_ci[0] : d.win_rate))
-    .y1(d => yTop(d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate));
-  gTop.append("path").datum(rows).attr("fill", "rgba(255, 255, 255, 0.12)").attr("d", ciArea);
+  gTop.append("path").datum(rows).attr("fill", "rgba(255, 255, 255, 0.12)")
+    .attr("d", d3.area().x(d => x(d.build_id) + x.bandwidth() / 2)
+      .y0(d => yTop(d.win_rate_ci ? d.win_rate_ci[0] : d.win_rate))
+      .y1(d => yTop(d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate)));
 
-  const winLine = d3.line().x(d => x(d.build_id) + x.bandwidth() / 2).y(d => yTop(d.win_rate));
-  gTop.append("path").datum(rows).attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-width", 2.4).attr("d", winLine);
+  gTop.append("path").datum(rows).attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-width", 2.4)
+    .attr("d", d3.line().x(d => x(d.build_id) + x.bandwidth() / 2).y(d => yTop(d.win_rate)));
 
   gTop.selectAll("circle.wdot").data(rows).join("circle")
     .attr("cx", d => x(d.build_id) + x.bandwidth() / 2).attr("cy", d => yTop(d.win_rate))
@@ -1111,12 +1145,11 @@ function renderOverviewMain() {
     .on("click", (_, d) => selectBuild(d.build_id));
 
   gTop.selectAll("text.wlbl").data(rows).join("text")
-    .attr("x", d => x(d.build_id) + x.bandwidth() / 2)
-    .attr("y", d => yTop(d.win_rate) - 10)
+    .attr("x", d => x(d.build_id) + x.bandwidth() / 2).attr("y", d => yTop(d.win_rate) - 10)
     .attr("text-anchor", "middle").attr("fill", "#f8fafc").attr("font-size", 11).attr("font-weight", 700)
     .text(d => `${fmt1(d.win_rate)}%`);
 
-  // ===== 下轨：0~100 堆叠舒适度柱状图 =====
+  // 下轨：0~100 堆叠舒适度柱状图
   const yBot = d3.scaleLinear().domain([0, 100]).range([botH, 0]);
   const gBot = g.append("g").attr("transform", `translate(0,${topH + gapH})`);
 
@@ -1180,26 +1213,20 @@ function renderOverviewRoseAndFormula() {
   DIM_META.forEach(dm => { avgScores[dm.key] = d3.mean(summary, r => getSubScores(r)[dm.key]); });
 
   const W = getWidth("#chart-overview-rose", 250);
-  const H = 258;
+  const H = 264;
   const cx = W / 2, cy = H / 2 - 6;
-  const R = Math.min(W, H - 22) / 2 - 38;
+  const R = Math.min(W, H - 24) / 2 - 38;
 
   const box = d3.select("#chart-overview-rose").html("");
   const svg = box.append("svg").attr("width", W).attr("height", H);
   const g = svg.append("g").attr("transform", `translate(${cx},${cy})`);
 
-  // 同心网格环 + 径向刻度标注
+  // 同心网格环 + 完整清晰的 25/50/75/100 刻度
   [25, 50, 75, 100].forEach(lvl => {
     const rr = (lvl / 100) * R;
     g.append("circle").attr("r", rr).attr("fill", "none")
-      .attr("stroke", lvl === 50 ? "#3b5068" : "#1f2c3c")
+      .attr("stroke", lvl === 50 ? "#465e7a" : "#223244")
       .attr("stroke-dasharray", lvl === 100 ? "none" : "3,3");
-    if (lvl === 50 || lvl === 100) {
-      g.append("text").attr("x", 3).attr("y", -rr + 10)
-        .attr("fill", "#8a9cb2").attr("font-size", 9.5)
-        .style("paint-order", "stroke").style("stroke", "#141e2b").style("stroke-width", "3px")
-        .text(lvl);
-    }
   });
 
   g.append("line").attr("x1", -R).attr("x2", R).attr("y1", 0).attr("y2", 0).attr("stroke", "#253447");
@@ -1227,16 +1254,24 @@ function renderOverviewRoseAndFormula() {
       .text(dm.label);
   });
 
+  // 放在花瓣之上的清晰径向刻度文字（25/50/75/100）
+  [25, 50, 75, 100].forEach(lvl => {
+    const rr = (lvl / 100) * R;
+    if (rr < 24) return;
+    g.append("text").attr("x", 0).attr("y", -rr + 3).attr("text-anchor", "middle")
+      .attr("fill", "#cbd5e1").attr("font-size", 9.5).attr("font-weight", 700)
+      .style("paint-order", "stroke").style("stroke", "#141e2b").style("stroke-width", "3.5px")
+      .text(lvl);
+  });
+
   g.append("circle").attr("r", 21).attr("fill", "#0b1118").attr("stroke", "#34d399").attr("stroke-width", 1.8);
   g.append("text").attr("y", 4).attr("text-anchor", "middle").attr("fill", "#fff").attr("font-size", 12).attr("font-weight", 800)
     .text(fmt1(bd.total));
 
-  // 花瓣图内置底图例
   svg.append("text").attr("x", W / 2).attr("y", H - 4).attr("text-anchor", "middle")
     .attr("fill", "#8a9cb2").attr("font-size", 10)
     .text("彩色扇形 = 当前版本子分  |  白色虚线弧 = 8版本均值");
 
-  // 右侧精确线性子分条 + 实时公式代入
   const scaleTag = AppState.scaleMode === "fixed" ? "固定机制标尺" : "相对极差标尺";
   const barsHtml = DIM_META.map(dm => {
     const s = bd.scores[dm.key];
@@ -1252,7 +1287,7 @@ function renderOverviewRoseAndFormula() {
       </div>`;
   }).join("");
 
-  const eqParts = DIM_META.map(dm => `<span style="color:${dm.color}">${Math.round(bd.nw[dm.key] * 100)}%×${fmt1(bd.scores[dm.key])}</span>`);
+  const eqParts = DIM_META.map(dm => `<span style="color:${dm.color}">${bd.pcts[dm.key]}%×${fmt1(bd.scores[dm.key])}</span>`);
   d3.select("#formulaPanel").html(`
     <div class="formula-score-big">
       <span class="num">${fmt1(bd.total)}</span>
@@ -1275,7 +1310,7 @@ function renderKpiTiles() {
     {
       tab: "weak", label: "1. 弱怪单战均伤", color: "#34d399", field: "sample_weak_dmg", unit: "血",
       val: `${cur.sample_weak_dmg} 血`,
-      meta: `老4角基准 ${cur.other4_weak_dmg} 血 | ≥15血占 ${fmt1(cur.weak_15plus_rate)}%`
+      meta: `老4角加权均值 ${cur.other4_weak_dmg} 血 | ≥15血占 ${fmt1(cur.weak_15plus_rate)}%`
     },
     {
       tab: "wipe", label: "2. 三层高血暴毙", color: "#fbbf24", field: "act3_high_hp_wipe_rate", unit: "%",
@@ -1304,7 +1339,6 @@ function renderKpiTiles() {
     tile.append("div").attr("class", "kpi-val").style("color", c.color).text(c.val);
     tile.append("div").attr("class", "kpi-meta").text(c.meta);
 
-    // 带起止数值标注的清晰迷你走势图
     const sw = 220, sh = 46;
     const svg = tile.append("svg").attr("viewBox", `0 0 ${sw} ${sh}`).style("height", "46px");
     const sx = d3.scalePoint().domain(summary.map(d => d.build_id)).range([34, sw - 36]);
@@ -1325,7 +1359,7 @@ function renderKpiTiles() {
 }
 
 /* ============================================================
-   板块 1：单局路径流向桑基图（全量守恒 + 中性标签 + 清爽灰带按需高亮）
+   板块 1：单局路径流向桑基图（全量守恒 + 默认高亮核心路径 + 双口径卡片）
 ============================================================ */
 function renderSankeyTab() {
   let payload;
@@ -1349,12 +1383,12 @@ function renderSankeyTab() {
   nodes.forEach(n => { n.value = Math.max(d3.sum(n.inLinks, l => l.value), d3.sum(n.outLinks, l => l.value)); });
 
   const totalFlow = d3.sum(nodes.filter(n => n.stage === 0), n => n.value) || 1;
-  const scopeLabel = AppState.sankeyScope === "all" ? "全量汇总" : AppState.selectedBuild;
+  const scopeLabel = AppState.sankeyScope === "all" ? "全 8 版本汇总" : `${AppState.selectedBuild} 单版本`;
   const modeLabel = AppState.sankeyEndgame ? `三层决战局筛选 (${totalFlow.toLocaleString()} 局)` : `全量守恒 (${totalFlow.toLocaleString()} 局)`;
   d3.select("#sankeyScopeTitle").text(`${scopeLabel} · ${modeLabel}`);
 
   const W = getWidth("#chart-sankey", 720);
-  const H = Math.max(460, Math.min(560, Math.round(window.innerHeight * 0.60)));
+  const H = Math.max(460, Math.min(560, Math.round(window.innerHeight * 0.58)));
   const m = { top: 34, right: 178, bottom: 18, left: 178 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
@@ -1415,7 +1449,6 @@ function renderSankeyTab() {
     return `M${x0},${l.sy0} C${xm},${l.sy0} ${xm},${l.ty0} ${x1},${l.ty0} L${x1},${l.ty1} C${xm},${l.ty1} ${xm},${l.sy1} ${x0},${l.sy1} Z`;
   }
 
-  // 默认采用中性清透灰蓝带，避免彩色交叉产生浑浊混色；仅高亮目标路径时赋予节点亮色
   function applyRibbonStyle(focusId = null, focusLink = null) {
     linkSel
       .attr("fill", l => {
@@ -1424,8 +1457,8 @@ function renderSankeyTab() {
         return "#64748b";
       })
       .attr("opacity", l => {
-        if (focusLink) return l === focusLink ? 0.8 : 0.07;
-        if (focusId) return (l.source.id === focusId || l.target.id === focusId) ? 0.72 : 0.07;
+        if (focusLink) return l === focusLink ? 0.8 : 0.08;
+        if (focusId) return (l.source.id === focusId || l.target.id === focusId) ? 0.68 : 0.1;
         return 0.24;
       });
   }
@@ -1494,47 +1527,53 @@ function renderSankeyTab() {
     }
   });
 
-  // 底部 3 张严谨口径的关联洞察卡片（使用全量/单版本完整流向计算，不受 endgame 滤镜扭曲）
-  const baseP = AppState.sankeyScope === "all" ? AppState.data.overall_sankey : AppState.data.details[AppState.selectedBuild]?.sankey;
-  const bLinks = baseP?.links || [];
-  const bNodeSum = id => d3.sum(bLinks.filter(l => l.source === id), l => l.value) || d3.sum(bLinks.filter(l => l.target === id), l => l.value) || 0;
-  const bLinkVal = (s, t) => bLinks.find(l => l.source === s && l.target === t)?.value || 0;
+  // 同时计算全量与当前聚焦版本的 Boss 战败高血占比，杜绝与板块 2 数字打架的错觉
+  const calcStats = p => {
+    const ls = p?.links || [];
+    const nSum = id => d3.sum(ls.filter(l => l.source === id), l => l.value) || d3.sum(ls.filter(l => l.target === id), l => l.value) || 0;
+    const lVal = (s, t) => ls.find(l => l.source === s && l.target === t)?.value || 0;
+    const hiW = nSum("e_high_wipe"), dead = hiW + nSum("e_low_wipe");
+    return {
+      highHeal: nSum("w_high") ? (lVal("w_high", "r_heal") / nSum("w_high") * 100).toFixed(1) : "-",
+      lowHeal:  nSum("w_low")  ? (lVal("w_low", "r_heal")  / nSum("w_low")  * 100).toFixed(1) : "-",
+      lowSkipWin:  nSum("s_low")  ? (lVal("s_low", "e_win")  / nSum("s_low")  * 100).toFixed(1) : "-",
+      highSkipWin: nSum("s_high") ? (lVal("s_high", "e_win") / nSum("s_high") * 100).toFixed(1) : "-",
+      hiW, dead, share: dead ? (hiW / dead * 100).toFixed(1) : "-"
+    };
+  };
 
-  const highHeal = bNodeSum("w_high") ? (bLinkVal("w_high", "r_heal") / bNodeSum("w_high") * 100).toFixed(1) : "-";
-  const lowHeal = bNodeSum("w_low") ? (bLinkVal("w_low", "r_heal") / bNodeSum("w_low") * 100).toFixed(1) : "-";
-
-  const lowSkipWin = bNodeSum("s_low") ? (bLinkVal("s_low", "e_win") / bNodeSum("s_low") * 100).toFixed(1) : "-";
-  const highSkipWin = bNodeSum("s_high") ? (bLinkVal("s_high", "e_win") / bNodeSum("s_high") * 100).toFixed(1) : "-";
-
-  const hiWipeN = bNodeSum("e_high_wipe");
-  const bossDeadN = hiWipeN + bNodeSum("e_low_wipe");
-  const hiWipeShare = bossDeadN ? (hiWipeN / bossDeadN * 100).toFixed(1) : "-";
+  const allSt = calcStats(AppState.data.overall_sankey);
+  const verSt = calcStats(AppState.data.details[AppState.selectedBuild]?.sankey);
+  const activeSt = AppState.sankeyScope === "all" ? allSt : verSt;
+  const otherHint = AppState.sankeyScope === "all"
+    ? `当前聚焦版本 ${AppState.selectedBuild} 为 ${verSt.share}% (${verSt.hiW}/${verSt.dead} 局)`
+    : `全 8 版本汇总为 ${allSt.share}% (${allSt.hiW}/${allSt.dead} 局)`;
 
   d3.select("#sankeyInsights").html(`
     <div class="stat-strip-card">
-      <div class="stat-strip-label">关联路径 ①：弱怪高损组 vs 低损组首火堆休息率</div>
-      <div class="stat-strip-val" style="color:var(--red);">${highHeal}% <span style="font-size:0.84rem;color:var(--muted);">vs 低损组 ${lowHeal}%</span></div>
-      <div class="stat-strip-sub">${scopeLabel}内，弱怪掉血 ≥15 血的对局在首火堆被迫选择休息的比例显著偏高。</div>
+      <div class="stat-strip-label">关联路径 ①：弱怪高损组 vs 低损组首火堆休息率（${scopeLabel}）</div>
+      <div class="stat-strip-val" style="color:var(--red);">${activeSt.highHeal}% <span style="font-size:0.84rem;color:var(--muted);">vs 低损组 ${activeSt.lowHeal}%</span></div>
+      <div class="stat-strip-sub">弱怪掉血 ≥15 血的对局在首火堆被迫选择休息的比例显著偏高（图中红带即对应此路径）。</div>
     </div>
     <div class="stat-strip-card">
-      <div class="stat-strip-label">反直觉发现 ②：第4抓起高跳过组 vs 低跳过组通关率</div>
-      <div class="stat-strip-val" style="color:var(--purple);">${highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳过组 ${lowSkipWin}%</span></div>
-      <div class="stat-strip-sub">高跳过组胜率反而更高，揭示了“牌组已成型/高手主动控牌库厚度”的强混杂效应，不能简单等同于卡手。</div>
+      <div class="stat-strip-label">反直觉发现 ②：第4抓起高跳过组 vs 低跳过组通关率（${scopeLabel}）</div>
+      <div class="stat-strip-val" style="color:var(--purple);">${activeSt.highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳过组 ${activeSt.lowSkipWin}%</span></div>
+      <div class="stat-strip-sub">高跳过组胜率反而更高，揭示了“卡组已成型/高手主动控牌库厚度”的强混杂效应，不能直接等同于卡手。</div>
     </div>
     <div class="stat-strip-card">
-      <div class="stat-strip-label">终局结构 ③：三层 Boss 战败中“≥80% 高血翻车”占比</div>
-      <div class="stat-strip-val" style="color:var(--amber);">${hiWipeShare}% <span style="font-size:0.84rem;color:var(--muted);">(${hiWipeN}/${bossDeadN} 局)</span></div>
-      <div class="stat-strip-sub">分母为 ${scopeLabel} 的三层 Boss 总战败局数（区别于板块 2 以“高血进 Boss 局数”为分母的暴毙率）。</div>
+      <div class="stat-strip-label">终局结构 ③：三层 Boss 战败中“≥80% 高血翻车”占比（${scopeLabel}）</div>
+      <div class="stat-strip-val" style="color:var(--amber);">${activeSt.share}% <span style="font-size:0.84rem;color:var(--muted);">(${activeSt.hiW}/${activeSt.dead} 局)</span></div>
+      <div class="stat-strip-sub">${otherHint}；分母为三层 Boss 总战败局数，区别于板块 2 的高血进场分母。</div>
     </div>
   `);
 }
 
 /* ============================================================
-   板块 2：弱怪池战损（含老4角色极值带 + 纯均伤弱怪排行）
+   板块 2：弱怪池战损（加权均值标注 + 通关/战败分轨蜂群 + 纯均伤弱怪）
 ============================================================ */
 function renderWeakTab() {
   renderWeakTrend();
-  renderWeakBeeswarm();
+  renderWeakBeeswarmSplit();
   renderWeakChars();
   renderWeakEncounters();
 }
@@ -1542,14 +1581,14 @@ function renderWeakTab() {
 function renderWeakTrend() {
   const summary = AppState.data.summary;
   const W = getWidth("#chart-weak-trend", 440);
-  const H = 310;
+  const H = 316;
   const m = { top: 24, right: 64, bottom: 32, left: 46 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
   const leg = d3.select("#weakTrendLegend").html("");
   leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:var(--green)"></span>猎人 (A10)`);
-  leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:#94a3b8"></span>老4角色均值（灰带为 4 角色极值范围）`);
+  leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:#94a3b8"></span>老4角色按场次加权均值（灰带为 4 角色极值范围）`);
   if (AppState.showFool) {
     leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:var(--amber);border-top:2px dashed var(--amber);height:0;"></span>愚者 (FOOL)`);
   }
@@ -1566,11 +1605,9 @@ function renderWeakTrend() {
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(5).tickFormat(d => `${d}血`));
 
-  // 老4角色 min~max 波动范围带
   const bandData = summary.filter(d => d.other4_min_dmg != null && d.other4_max_dmg != null);
   if (bandData.length) {
-    g.append("path").datum(bandData)
-      .attr("fill", "rgba(148, 163, 184, 0.16)")
+    g.append("path").datum(bandData).attr("fill", "rgba(148, 163, 184, 0.16)")
       .attr("d", d3.area().x(d => x(d.build_id)).y0(d => y(d.other4_min_dmg)).y1(d => y(d.other4_max_dmg)));
   }
 
@@ -1610,7 +1647,7 @@ function renderWeakTrend() {
         showTip(`
           <div class="tt-title">${d.build_id} · A10 弱怪单战均伤</div>
           <div class="tt-row"><span class="tt-k">猎人均伤</span><span class="tt-v" style="color:var(--green)">${d.sample_weak_dmg} 血</span></div>
-          <div class="tt-row"><span class="tt-k">老4角色均值</span><span class="tt-v">${d.other4_weak_dmg} 血</span></div>
+          <div class="tt-row"><span class="tt-k">老4角色加权均值</span><span class="tt-v">${d.other4_weak_dmg} 血 (${d.other4_weak_fights}场)</span></div>
           <div class="tt-row"><span class="tt-k">老4角色极值范围</span><span class="tt-v">${d.other4_min_dmg} ~ ${d.other4_max_dmg} 血</span></div>
           ${d.fool_weak_dmg != null ? `<div class="tt-row"><span class="tt-k">愚者 (FOOL)</span><span class="tt-v" style="color:var(--amber)">${d.fool_weak_dmg} 血</span></div>` : ""}
         `, event);
@@ -1624,15 +1661,16 @@ function renderWeakTrend() {
   });
 }
 
-function renderWeakBeeswarm() {
+// 通关 vs 战败上下分轨蜂群图：消除绿红混叠与 0~10 血过度拥挤
+function renderWeakBeeswarmSplit() {
   const detail = AppState.data.details[AppState.selectedBuild];
   const runs = (detail?.weak_pool_runs || []).map(d => ({ ...d }));
   const curRow = AppState.data.summary.find(d => d.build_id === AppState.selectedBuild);
-  d3.select("#beeswarmSub").text(`分层抽样 ${runs.length} 点映射 ${detail?.weak_pool_total_n || runs.length} 局 · ≥15血高压局占 ${fmt1(curRow?.weak_15plus_rate)}%`);
+  d3.select("#beeswarmSub").text(`按结局上下分轨映射 ${detail?.weak_pool_total_n || runs.length} 局形态 · ≥15血高压局占 ${fmt1(curRow?.weak_15plus_rate)}%`);
 
   const W = getWidth("#chart-weak-beeswarm", 400);
-  const H = 310;
-  const m = { top: 26, right: 18, bottom: 36, left: 16 };
+  const H = 316;
+  const m = { top: 24, right: 18, bottom: 36, left: 56 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1642,43 +1680,68 @@ function renderWeakBeeswarm() {
 
   const xMax = Math.max(30, d3.max(runs, d => d.total_dmg) || 30);
   const x = d3.scaleLinear().domain([0, xMax]).range([0, iw]);
-  const med = d3.median(runs, d => d.total_dmg) || 0;
+
+  const winRuns = runs.filter(d => d.win);
+  const lossRuns = runs.filter(d => !d.win);
+  const midY = ih * 0.44; // 战败局通常更多，下轨给 56% 空间
 
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(8));
   svg.append("text").attr("x", m.left + iw / 2).attr("y", H - 4).attr("text-anchor", "middle")
     .attr("fill", "#8a9cb2").attr("font-size", 11).text("单局一层弱怪池累计掉血量（HP）");
 
-  g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", 0).attr("y2", ih)
-    .attr("stroke", "#60a5fa").attr("stroke-dasharray", "4,3").attr("stroke-width", 1.5);
-  g.append("text").attr("x", x(med) - 4).attr("y", -8).attr("text-anchor", "end")
-    .attr("fill", "#60a5fa").attr("font-size", 10.5).attr("font-weight", 700).text(`中位数 ${med}血`);
+  // 上下分轨分隔线与左侧轨标签
+  g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", midY).attr("y2", midY)
+    .attr("stroke", "#253447").attr("stroke-dasharray", "3,3");
+  g.append("text").attr("x", -8).attr("y", midY * 0.5 + 4).attr("text-anchor", "end")
+    .attr("fill", "#34d399").attr("font-size", 11).attr("font-weight", 700).text("通关组");
+  g.append("text").attr("x", -8).attr("y", midY + (ih - midY) * 0.5 + 4).attr("text-anchor", "end")
+    .attr("fill", "#f87171").attr("font-size", 11).attr("font-weight", 700).text("战败组");
 
+  // 共用 15 血高压线
   g.append("line").attr("x1", x(15)).attr("x2", x(15)).attr("y1", 0).attr("y2", ih)
-    .attr("stroke", "#fbbf24").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.6);
-  g.append("text").attr("x", x(15) + 5).attr("y", -8).attr("text-anchor", "start")
+    .attr("stroke", "#fbbf24").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.5);
+  g.append("text").attr("x", x(15) + 5).attr("y", -7).attr("text-anchor", "start")
     .attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700).text(`≥15血 (${fmt1(curRow?.weak_15plus_rate)}%)`);
 
-  const sim = d3.forceSimulation(runs)
-    .force("x", d3.forceX(d => x(d.total_dmg)).strength(0.96))
-    .force("y", d3.forceY(ih / 2 + 5).strength(0.14))
-    .force("collide", d3.forceCollide(4.3)).stop();
-  for (let i = 0; i < 120; i++) sim.tick();
+  function layoutLane(subset, yMin, yMax, color) {
+    if (!subset.length) return;
+    const centerY = (yMin + yMax) / 2;
+    const sim = d3.forceSimulation(subset)
+      .force("x", d3.forceX(d => x(d.total_dmg)).strength(0.95))
+      .force("y", d3.forceY(centerY).strength(0.08))
+      .force("collide", d3.forceCollide(3.9))
+      .stop();
+    for (let i = 0; i < 110; i++) sim.tick();
 
-  g.selectAll("circle").data(runs).join("circle")
-    .attr("cx", d => Math.max(4, Math.min(iw - 4, d.x)))
-    .attr("cy", d => Math.max(10, Math.min(ih - 8, d.y)))
-    .attr("r", 3.5).attr("fill", d => d.win ? "#34d399" : "#f87171").attr("opacity", 0.82)
-    .attr("stroke", "#0b1118").attr("stroke-width", 0.6)
-    .on("mouseenter", (event, d) => {
-      showTip(`
-        <div class="tt-title">单局 #${d.id}（${d.win ? "通关" : "战败"}）</div>
-        <div class="tt-row"><span class="tt-k">弱怪累计掉血</span><span class="tt-v">${d.total_dmg} HP</span></div>
-        <div class="tt-row"><span class="tt-k">单场最高掉血</span><span class="tt-v">${d.max_single_dmg} HP</span></div>
-        <div class="tt-row"><span class="tt-k">最终结局</span><span class="tt-v">${d.killed_by}</span></div>
-      `, event);
-    })
-    .on("mousemove", event => showTip(tooltip.html(), event))
-    .on("mouseleave", hideTip);
+    g.selectAll(null).data(subset).join("circle")
+      .attr("cx", d => Math.max(4, Math.min(iw - 4, d.x)))
+      .attr("cy", d => Math.max(yMin, Math.min(yMax, d.y)))
+      .attr("r", 3.1).attr("fill", color).attr("opacity", 0.72)
+      .attr("stroke", "#0b1118").attr("stroke-width", 0.5)
+      .on("mouseenter", (event, d) => {
+        showTip(`
+          <div class="tt-title">单局 #${d.id}（${d.win ? "通关" : "战败"}）</div>
+          <div class="tt-row"><span class="tt-k">弱怪累计掉血</span><span class="tt-v">${d.total_dmg} HP</span></div>
+          <div class="tt-row"><span class="tt-k">单场最高掉血</span><span class="tt-v">${d.max_single_dmg} HP</span></div>
+          <div class="tt-row"><span class="tt-k">最终结局</span><span class="tt-v">${d.killed_by}</span></div>
+        `, event);
+      })
+      .on("mousemove", event => showTip(tooltip.html(), event))
+      .on("mouseleave", hideTip);
+
+    const med = d3.median(subset, d => d.total_dmg);
+    if (med != null) {
+      g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", yMin - 3).attr("y2", yMax + 3)
+        .attr("stroke", "#ffffff").attr("stroke-width", 2).attr("opacity", 0.9);
+      g.append("text").attr("x", x(med) + 5).attr("y", yMin + 8)
+        .attr("fill", "#f8fafc").attr("font-size", 9.8).attr("font-weight", 700)
+        .style("paint-order", "stroke").style("stroke", "#141e2b").style("stroke-width", "3px")
+        .text(`中位 ${med}血`);
+    }
+  }
+
+  layoutLane(winRuns, 10, midY - 10, "#34d399");
+  layoutLane(lossRuns, midY + 10, ih - 8, "#f87171");
 }
 
 function renderWeakChars() {
@@ -1688,7 +1751,7 @@ function renderWeakChars() {
 
   const W = getWidth("#chart-weak-chars", 320);
   const H = Math.max(250, chars.length * 42 + 42);
-  const m = { top: 8, right: 62, bottom: 28, left: 86 };
+  const m = { top: 8, right: 64, bottom: 28, left: 86 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1730,7 +1793,7 @@ function renderWeakEncounters() {
   const maxChars = d3.max(encs, d => d.name.length) || 6;
   const W = getWidth("#chart-weak-encounters", 420);
   const H = Math.max(250, encs.length * 32 + 42);
-  const m = { top: 8, right: 168, bottom: 28, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
+  const m = { top: 8, right: 175, bottom: 28, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1738,7 +1801,6 @@ function renderWeakEncounters() {
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(encs.map(d => d.name)).range([0, ih]).padding(0.3);
-  // 专注单战均伤刻度，彻底解决被单场极值压扁的问题
   const x = d3.scaleLinear().domain([0, Math.max(5, d3.max(encs, d => d.avg_dmg) * 1.18)]).range([0, iw]);
 
   g.append("g").attr("class", "grid").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickSize(-ih).tickFormat(""));
@@ -1751,8 +1813,8 @@ function renderWeakEncounters() {
     .on("mouseenter", (event, d) => {
       showTip(`
         <div class="tt-title">${d.name}</div>
-        <div class="tt-row"><span class="tt-k">单战平均掉血</span><span class="tt-v" style="color:var(--red)">${d.avg_dmg} 血</span></div>
-        <div class="tt-row"><span class="tt-k">单场最高掉血</span><span class="tt-v" style="color:var(--amber)">${d.max_dmg} 血</span></div>
+        <div class="tt-row"><span class="tt-k">单战平均掉血</span><span class="tt-v" style="color:var(--red)">${d.avg_dmg.toFixed(2)} 血</span></div>
+        <div class="tt-row"><span class="tt-k">单场累计极值</span><span class="tt-v" style="color:var(--amber)">${d.max_dmg} 血 (含鬼抽/多怪)</span></div>
         <div class="tt-row"><span class="tt-k">抽样遭遇场次</span><span class="tt-v">${d.fights} 场</span></div>
       `, event);
     })
@@ -1762,11 +1824,11 @@ function renderWeakEncounters() {
   g.selectAll("text.v").data(encs).join("text")
     .attr("x", d => x(d.avg_dmg) + 8).attr("y", d => y(d.name) + y.bandwidth() / 2 + 4)
     .attr("fill", "#e2e8f0").attr("font-size", 11)
-    .text(d => `${d.avg_dmg.toFixed(2)}血  (极值${d.max_dmg} · ${d.fights}场)`);
+    .text(d => `${d.avg_dmg.toFixed(2)}血  (单场极值${d.max_dmg} · ${d.fights}场)`);
 }
 
 /* ============================================================
-   板块 3：三层高血暴毙（等大圆点CI + 箱线叠加抖动 + Boss水平堆叠）
+   板块 3：三层高血暴毙（带图例CI + 完整1.5×IQR箱线图 + Boss堆叠）
 ============================================================ */
 function renderWipeTab() {
   renderWipeTrend();
@@ -1777,8 +1839,8 @@ function renderWipeTab() {
 function renderWipeTrend() {
   const summary = AppState.data.summary;
   const W = getWidth("#chart-wipe-trend", 440);
-  const H = 330;
-  const m = { top: 26, right: 22, bottom: 48, left: 46 };
+  const H = 315;
+  const m = { top: 24, right: 22, bottom: 48, left: 46 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1814,13 +1876,12 @@ function renderWipeTrend() {
     }
   });
 
-  // 取消冗余的半径编码，统一使用清晰等大圆点
   g.selectAll("circle").data(summary).join("circle")
     .attr("cx", d => x(d.build_id)).attr("cy", d => y(d.act3_high_hp_wipe_rate ?? 0))
-    .attr("r", d => d.build_id === AppState.selectedBuild ? 8 : 6.2)
+    .attr("r", 6.5)
     .attr("fill", "#f87171")
     .attr("stroke", d => d.build_id === AppState.selectedBuild ? "#ffffff" : "#0b1118")
-    .attr("stroke-width", d => d.build_id === AppState.selectedBuild ? 2.4 : 1.5)
+    .attr("stroke-width", d => d.build_id === AppState.selectedBuild ? 2.6 : 1.5)
     .style("cursor", "pointer")
     .on("mouseenter", (event, d) => {
       const ci = d.act3_high_hp_wipe_ci ? `${fmt1(d.act3_high_hp_wipe_ci[0])}% ~ ${fmt1(d.act3_high_hp_wipe_ci[1])}%` : "-";
@@ -1844,11 +1905,12 @@ function renderWipeTrend() {
     .text(d => `${fmt1(d.act3_high_hp_wipe_rate)}%`);
 }
 
+// 补齐 1.5×IQR 完整须线与端帽的真箱线图
 function renderWipeEntries() {
   const entries = AppState.data.details[AppState.selectedBuild]?.act3_entry_points || [];
   const W = getWidth("#chart-wipe-entries", 400);
-  const H = 330;
-  const m = { top: 26, right: 18, bottom: 36, left: 94 };
+  const H = 335;
+  const m = { top: 26, right: 20, bottom: 36, left: 94 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1861,11 +1923,10 @@ function renderWipeEntries() {
   const getCat = d => d.win ? "通关" : (d.died_at_boss ? "三层Boss战败" : "其他结局");
 
   const x = d3.scaleLinear().domain([0, 104]).range([0, iw]);
-  const y = d3.scaleBand().domain(cats).range([0, ih]).padding(0.24);
+  const y = d3.scaleBand().domain(cats).range([0, ih]).padding(0.26);
 
-  // 冷灰蓝底色，彻底避免与红色战败点撞色
   g.append("rect").attr("x", x(80)).attr("y", 0).attr("width", x(104) - x(80)).attr("height", ih)
-    .attr("fill", "rgba(96, 165, 250, 0.11)");
+    .attr("fill", "rgba(96, 165, 250, 0.1)");
   g.append("line").attr("x1", x(80)).attr("x2", x(80)).attr("y1", 0).attr("y2", ih)
     .attr("stroke", "#60a5fa").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.5);
   g.append("text").attr("x", x(80) + 4).attr("y", -8).attr("fill", "#60a5fa").attr("font-size", 10.5).attr("font-weight", 700)
@@ -1874,13 +1935,13 @@ function renderWipeEntries() {
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickFormat(d => `${d}%`));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y));
 
-  // 半透明抖动散点（缩小半径并降透明，解决过绘制）
+  // 背景散点降至低透明，退居次要层次不抢箱线主视觉
   g.selectAll("circle").data(entries).join("circle")
     .attr("cx", d => x(Math.min(100, d.hp_pct)))
     .attr("cy", (d, i) => y(getCat(d)) + 10 + (((i * 41) % 100) / 100) * (y.bandwidth() - 20))
-    .attr("r", 2.9)
+    .attr("r", 2.5)
     .attr("fill", d => catColors[getCat(d)])
-    .attr("opacity", 0.48)
+    .attr("opacity", 0.32)
     .on("mouseenter", (event, d) => {
       showTip(`
         <div class="tt-title">单局 #${d.id}</div>
@@ -1891,19 +1952,37 @@ function renderWipeEntries() {
     .on("mousemove", event => showTip(tooltip.html(), event))
     .on("mouseleave", hideTip);
 
-  // 叠加四分位箱线图（IQR 箱 + 白色中位线）看清真实密度分布
+  // 完整箱线图（1.5×IQR 须线 + 端帽 + Q1~Q3 箱体 + 白色中位线）
   cats.forEach(cat => {
     const vals = entries.filter(d => getCat(d) === cat).map(d => Math.min(100, d.hp_pct)).sort(d3.ascending);
     if (vals.length < 3) return;
     const q1 = d3.quantile(vals, 0.25), med = d3.quantile(vals, 0.5), q3 = d3.quantile(vals, 0.75);
-    const by = y(cat), bh = y.bandwidth();
+    const iqr = q3 - q1;
+    const loW = d3.min(vals.filter(v => v >= q1 - 1.5 * iqr)) ?? q1;
+    const hiW = d3.max(vals.filter(v => v <= q3 + 1.5 * iqr)) ?? q3;
+
+    const by = y(cat), bh = y.bandwidth(), cy = by + bh / 2;
+    const col = catColors[cat];
+
+    // 左右须线与端帽
+    g.append("line").attr("x1", x(loW)).attr("x2", x(q1)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 1.8).style("pointer-events", "none");
+    g.append("line").attr("x1", x(q3)).attr("x2", x(hiW)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 1.8).style("pointer-events", "none");
+    [loW, hiW].forEach(wv => {
+      g.append("line").attr("x1", x(wv)).attr("x2", x(wv)).attr("y1", by + bh * 0.34).attr("y2", by + bh * 0.66)
+        .attr("stroke", col).attr("stroke-width", 1.8).style("pointer-events", "none");
+    });
+
+    // IQR 箱体
     g.append("rect").attr("x", x(q1)).attr("y", by + bh * 0.22)
       .attr("width", Math.max(2, x(q3) - x(q1))).attr("height", bh * 0.56)
-      .attr("fill", "rgba(11, 17, 24, 0.42)").attr("stroke", catColors[cat]).attr("stroke-width", 1.8).attr("rx", 3)
+      .attr("fill", "rgba(11, 17, 24, 0.62)").attr("stroke", col).attr("stroke-width", 2).attr("rx", 3)
       .style("pointer-events", "none");
-    g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", by + bh * 0.16).attr("y2", by + bh * 0.84)
+
+    // 白色中位线 + 标签
+    g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", by + bh * 0.17).attr("y2", by + bh * 0.83)
       .attr("stroke", "#ffffff").attr("stroke-width", 2.4).style("pointer-events", "none");
-    g.append("text").attr("x", x(med)).attr("y", by + bh * 0.14 - 2).attr("text-anchor", "middle")
+
+    g.append("text").attr("x", Math.min(iw - 28, x(med))).attr("y", by + bh * 0.14 - 2).attr("text-anchor", "middle")
       .attr("fill", "#f8fafc").attr("font-size", 9.8).attr("font-weight", 700)
       .style("paint-order", "stroke").style("stroke", "#141e2b").style("stroke-width", "3px")
       .text(`中位 ${fmt1(med)}%`);
@@ -1932,16 +2011,13 @@ function renderWipeBosses() {
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(6).tickFormat(d => `${d}局`));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y));
 
-  // 水平堆叠条：左绯红（≥80%高血暴毙） + 右灰蓝（残血战败）
   bosses.forEach(d => {
     const by = y(d.name), bh = y.bandwidth();
     const lowW = d.low_hp_wipes ?? Math.max(0, d.all_wipes - d.high_hp_wipes);
     const pct = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(1) : "0.0";
 
-    g.append("rect").attr("x", 0).attr("y", by).attr("width", x(d.high_hp_wipes)).attr("height", bh)
-      .attr("fill", "#f87171").attr("rx", 2);
-    g.append("rect").attr("x", x(d.high_hp_wipes)).attr("y", by).attr("width", x(lowW)).attr("height", bh)
-      .attr("fill", "#475569").attr("rx", 2);
+    g.append("rect").attr("x", 0).attr("y", by).attr("width", x(d.high_hp_wipes)).attr("height", bh).attr("fill", "#f87171").attr("rx", 2);
+    g.append("rect").attr("x", x(d.high_hp_wipes)).attr("y", by).attr("width", x(lowW)).attr("height", bh).attr("fill", "#475569").attr("rx", 2);
 
     g.append("text").attr("x", x(d.all_wipes) + 8).attr("y", by + bh / 2 + 4)
       .attr("fill", "#e2e8f0").attr("font-size", 11.2)
@@ -1950,7 +2026,7 @@ function renderWipeBosses() {
 }
 
 /* ============================================================
-   板块 4：一层火堆锻造（100% 堆叠 + 分组对照 + 方向明确哑铃图）
+   板块 4：一层火堆锻造
 ============================================================ */
 function renderSmithTab() {
   renderSmithTrend();
@@ -2105,7 +2181,7 @@ function renderSmithDumbbell() {
 }
 
 /* ============================================================
-   板块 5：一层第4抓起跳过率（上下双轨 + 拒抓Top12 + 顺位曲线 + 必抓Top12）
+   板块 5：一层第4抓起跳过率（上下 1:1 统一刻度双轨 + Wilson下界卡牌榜）
 ============================================================ */
 function renderSkipTab() {
   renderSkipTrendDualTrack();
@@ -2117,9 +2193,10 @@ function renderSkipTab() {
 function renderSkipTrendDualTrack() {
   const summary = AppState.data.summary;
   const W = getWidth("#chart-skip-trend", 420);
-  const topH = 122, gapH = 26, botH = 186;
+  // 上下轨道高度与数值刻度完全 1:1 统一，杜绝比例失真
+  const trackH = 152, gapH = 26;
   const m = { top: 22, right: 18, bottom: 32, left: 46 };
-  const H = m.top + topH + gapH + botH + m.bottom;
+  const H = m.top + trackH * 2 + gapH + m.bottom;
   const iw = W - m.left - m.right;
 
   const box = d3.select("#chart-skip-trend").html("");
@@ -2128,13 +2205,18 @@ function renderSkipTrendDualTrack() {
 
   const x = d3.scaleBand().domain(summary.map(d => d.build_id)).range([0, iw]).padding(0.34);
 
+  const rawMax = d3.max(summary, d => Math.max(
+    d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate,
+    d.act1_late_skip_ci ? d.act1_late_skip_ci[1] : d.act1_late_skip_rate
+  )) || 22;
+  const sharedMax = Math.max(25, Math.ceil((rawMax + 4) / 5) * 5);
+
   // 上轨：A10 胜率
-  const maxW = Math.max(25, Math.ceil((d3.max(summary, d => d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate) + 3) / 5) * 5);
-  const yTop = d3.scaleLinear().domain([0, maxW]).range([topH, 0]);
+  const yTop = d3.scaleLinear().domain([0, sharedMax]).range([trackH, 0]);
   const gTop = g.append("g");
   gTop.append("g").attr("class", "grid").call(d3.axisLeft(yTop).ticks(4).tickSize(-iw).tickFormat(""));
   gTop.append("g").attr("class", "axis").call(d3.axisLeft(yTop).ticks(4).tickFormat(d => `${d}%`));
-  gTop.append("line").attr("x1", 0).attr("x2", iw).attr("y1", topH).attr("y2", topH).attr("stroke", "#2f4056");
+  gTop.append("line").attr("x1", 0).attr("x2", iw).attr("y1", trackH).attr("y2", trackH).attr("stroke", "#2f4056");
 
   gTop.append("path").datum(summary).attr("fill", "rgba(52, 211, 153, 0.14)")
     .attr("d", d3.area().x(d => x(d.build_id) + x.bandwidth() / 2)
@@ -2152,13 +2234,12 @@ function renderSkipTrendDualTrack() {
     .attr("text-anchor", "middle").attr("fill", "#34d399").attr("font-size", 10.5).attr("font-weight", 700)
     .text(d => `${fmt1(d.win_rate)}%`);
 
-  // 下轨：一层第4抓起跳过率柱状图 + 95% CI 误差棒（数值稳稳放在误差棒上方）
-  const maxS = Math.max(24, Math.ceil((d3.max(summary, d => d.act1_late_skip_ci ? d.act1_late_skip_ci[1] : d.act1_late_skip_rate) + 4) / 4) * 4);
-  const yBot = d3.scaleLinear().domain([0, maxS]).range([botH, 0]);
-  const gBot = g.append("g").attr("transform", `translate(0,${topH + gapH})`);
+  // 下轨：一层第4抓起跳过率（与上轨共享完全一致的 [0, sharedMax] 标尺）
+  const yBot = d3.scaleLinear().domain([0, sharedMax]).range([trackH, 0]);
+  const gBot = g.append("g").attr("transform", `translate(0,${trackH + gapH})`);
 
   gBot.append("g").attr("class", "grid").call(d3.axisLeft(yBot).ticks(4).tickSize(-iw).tickFormat(""));
-  gBot.append("g").attr("class", "axis").attr("transform", `translate(0,${botH})`).call(d3.axisBottom(x));
+  gBot.append("g").attr("class", "axis").attr("transform", `translate(0,${trackH})`).call(d3.axisBottom(x));
   gBot.append("g").attr("class", "axis").call(d3.axisLeft(yBot).ticks(4).tickFormat(d => `${d}%`));
 
   summary.forEach(d => {
@@ -2166,7 +2247,7 @@ function renderSkipTrendDualTrack() {
     const rate = d.act1_late_skip_rate || 0;
     const isSel = d.build_id === AppState.selectedBuild;
 
-    gBot.append("rect").attr("x", bx).attr("y", yBot(rate)).attr("width", bw).attr("height", botH - yBot(rate))
+    gBot.append("rect").attr("x", bx).attr("y", yBot(rate)).attr("width", bw).attr("height", trackH - yBot(rate))
       .attr("rx", 4).attr("fill", "#a78bfa").attr("opacity", isSel ? 0.94 : 0.65)
       .attr("stroke", isSel ? "#fff" : "none").attr("stroke-width", 2)
       .style("cursor", "pointer")
@@ -2204,9 +2285,9 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
   const cards = detail?.[listKey] || [];
   const minOffer = detail?.card_min_offer || 50;
   if (listKey === "top_skipped_cards") {
-    d3.select("#skipCardSub").text(`基于一层第4抓起出现 ≥${minOffer} 次的卡牌 · 横线须为 95% Wilson 置信区间`);
+    d3.select("#skipCardSub").text(`出现 ≥${minOffer} 次 · 按 95% Wilson 置信下界排序（压制小样本噪声）`);
   } else {
-    d3.select("#pickCardSub").text(`基于一层第4抓起出现 ≥${minOffer} 次的卡牌 · 按抓取率降序（含 95% Wilson CI）`);
+    d3.select("#pickCardSub").text(`出现 ≥${minOffer} 次 · 按 95% Wilson 置信下界排序（与上方拒抓榜镜像对照）`);
   }
 
   const box = d3.select(selector).html("");
@@ -2214,7 +2295,7 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
 
   const maxChars = d3.max(cards, d => d.name.length) || 5;
   const W = getWidth(selector, 400);
-  const H = 388;
+  const H = 384;
   const m = { top: 8, right: 118, bottom: 28, left: Math.min(148, Math.max(84, maxChars * 13 + 20)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
@@ -2275,7 +2356,7 @@ function renderSkipByOrder() {
   if (!curOrder.length) { box.append("div").style("color", "var(--muted)").text("暂无顺位数据"); return; }
 
   const W = getWidth("#chart-skip-order", 420);
-  const H = 388;
+  const H = 384;
   const m = { top: 24, right: 24, bottom: 36, left: 46 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
@@ -2287,27 +2368,24 @@ function renderSkipByOrder() {
   const maxY = Math.max(30, Math.ceil((d3.max([...curOrder, ...allOrder], d => d.ci ? d.ci[1] : (d.skip_rate || 0)) + 5) / 5) * 5);
   const y = d3.scaleLinear().domain([0, maxY]).range([ih, 0]);
 
-  // 前3抓过渡区底色 + 第3~4抓之间截断虚线
   const cutX = (x("第3抓") + x("第4抓")) / 2;
   g.append("rect").attr("x", 0).attr("y", 0).attr("width", cutX).attr("height", ih)
     .attr("fill", "rgba(148, 163, 184, 0.08)");
   g.append("line").attr("x1", cutX).attr("x2", cutX).attr("y1", 0).attr("y2", ih)
     .attr("stroke", "#fbbf24").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.6);
   g.append("text").attr("x", cutX + 6).attr("y", 14).attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700)
-    .text("第4抓起纳入主指标 →");
+    .text("约定口径：第4抓起统计 →");
 
   g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(""));
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(5).tickFormat(d => `${d}%`));
 
-  // 8版本全量均值虚线
   if (allOrder.length) {
     g.append("path").datum(allOrder.filter(d => d.skip_rate != null))
       .attr("fill", "none").attr("stroke", "#94a3b8").attr("stroke-width", 2).attr("stroke-dasharray", "5,4")
       .attr("d", d3.line().x(d => x(d.label)).y(d => y(d.skip_rate)));
   }
 
-  // 当前版本置信区间阴影带 + 紫实线
   const validCur = curOrder.filter(d => d.skip_rate != null);
   g.append("path").datum(validCur).attr("fill", "rgba(167, 139, 250, 0.16)")
     .attr("d", d3.area().x(d => x(d.label)).y0(d => y(d.ci ? d.ci[0] : d.skip_rate)).y1(d => y(d.ci ? d.ci[1] : d.skip_rate)));
@@ -7147,38 +7225,6 @@ async function init() {
           ]
         },
         {
-          "id": "EXPERTISE",
-          "name": "独门技术",
-          "offered": 98,
-          "picked": 8,
-          "pass_rate": 91.8,
-          "pass_ci": [
-            84.7,
-            95.8
-          ],
-          "pick_rate": 8.2,
-          "pick_ci": [
-            4.2,
-            15.3
-          ]
-        },
-        {
-          "id": "MEMENTO_MORI",
-          "name": "铭记死亡",
-          "offered": 97,
-          "picked": 8,
-          "pass_rate": 91.8,
-          "pass_ci": [
-            84.6,
-            95.8
-          ],
-          "pick_rate": 8.2,
-          "pick_ci": [
-            4.2,
-            15.4
-          ]
-        },
-        {
           "id": "FOLLOW_THROUGH",
           "name": "FOLLOW THROUGH",
           "offered": 238,
@@ -7208,6 +7254,54 @@ async function init() {
           "pick_ci": [
             5.8,
             13.3
+          ]
+        },
+        {
+          "id": "SUCKER_PUNCH",
+          "name": "突然一拳",
+          "offered": 245,
+          "picked": 26,
+          "pass_rate": 89.4,
+          "pass_ci": [
+            84.9,
+            92.7
+          ],
+          "pick_rate": 10.6,
+          "pick_ci": [
+            7.3,
+            15.1
+          ]
+        },
+        {
+          "id": "EXPERTISE",
+          "name": "独门技术",
+          "offered": 98,
+          "picked": 8,
+          "pass_rate": 91.8,
+          "pass_ci": [
+            84.7,
+            95.8
+          ],
+          "pick_rate": 8.2,
+          "pick_ci": [
+            4.2,
+            15.3
+          ]
+        },
+        {
+          "id": "MEMENTO_MORI",
+          "name": "铭记死亡",
+          "offered": 97,
+          "picked": 8,
+          "pass_rate": 91.8,
+          "pass_ci": [
+            84.6,
+            95.8
+          ],
+          "pick_rate": 8.2,
+          "pick_ci": [
+            4.2,
+            15.4
           ]
         },
         {
@@ -7259,38 +7353,6 @@ async function init() {
           ]
         },
         {
-          "id": "SUCKER_PUNCH",
-          "name": "突然一拳",
-          "offered": 245,
-          "picked": 26,
-          "pass_rate": 89.4,
-          "pass_ci": [
-            84.9,
-            92.7
-          ],
-          "pick_rate": 10.6,
-          "pick_ci": [
-            7.3,
-            15.1
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 91,
-          "picked": 12,
-          "pass_rate": 86.8,
-          "pass_ci": [
-            78.4,
-            92.3
-          ],
-          "pick_rate": 13.2,
-          "pick_ci": [
-            7.7,
-            21.6
-          ]
-        },
-        {
           "id": "DODGE_AND_ROLL",
           "name": "闪躲翻滚",
           "offered": 242,
@@ -7304,6 +7366,22 @@ async function init() {
           "pick_ci": [
             10.6,
             19.4
+          ]
+        },
+        {
+          "id": "ANTICIPATE",
+          "name": "预判",
+          "offered": 278,
+          "picked": 45,
+          "pass_rate": 83.8,
+          "pass_ci": [
+            79.0,
+            87.7
+          ],
+          "pick_rate": 16.2,
+          "pick_ci": [
+            12.3,
+            21.0
           ]
         }
       ],
@@ -7389,6 +7467,22 @@ async function init() {
           ]
         },
         {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 248,
+          "picked": 129,
+          "pass_rate": 48.0,
+          "pass_ci": [
+            41.8,
+            54.2
+          ],
+          "pick_rate": 52.0,
+          "pick_ci": [
+            45.8,
+            58.2
+          ]
+        },
+        {
           "id": "WELL_LAID_PLANS",
           "name": "计划妥当",
           "offered": 88,
@@ -7421,22 +7515,6 @@ async function init() {
           ]
         },
         {
-          "id": "PREPARED",
-          "name": "早有准备",
-          "offered": 248,
-          "picked": 129,
-          "pass_rate": 48.0,
-          "pass_ci": [
-            41.8,
-            54.2
-          ],
-          "pick_rate": 52.0,
-          "pick_ci": [
-            45.8,
-            58.2
-          ]
-        },
-        {
           "id": "BLUR",
           "name": "残影",
           "offered": 105,
@@ -7453,22 +7531,6 @@ async function init() {
           ]
         },
         {
-          "id": "ESCAPE_PLAN",
-          "name": "逃脱计划",
-          "offered": 84,
-          "picked": 41,
-          "pass_rate": 51.2,
-          "pass_ci": [
-            40.7,
-            61.6
-          ],
-          "pick_rate": 48.8,
-          "pick_ci": [
-            38.4,
-            59.3
-          ]
-        },
-        {
           "id": "REFLEX",
           "name": "本能反应",
           "offered": 95,
@@ -7482,6 +7544,22 @@ async function init() {
           "pick_ci": [
             38.6,
             58.3
+          ]
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "name": "逃脱计划",
+          "offered": 84,
+          "picked": 41,
+          "pass_rate": 51.2,
+          "pass_ci": [
+            40.7,
+            61.6
+          ],
+          "pick_rate": 48.8,
+          "pick_ci": [
+            38.4,
+            59.3
           ]
         },
         {
@@ -11412,22 +11490,6 @@ async function init() {
       "card_min_offer": 50,
       "top_skipped_cards": [
         {
-          "id": "MEMENTO_MORI",
-          "name": "铭记死亡",
-          "offered": 84,
-          "picked": 5,
-          "pass_rate": 94.0,
-          "pass_ci": [
-            86.8,
-            97.4
-          ],
-          "pick_rate": 6.0,
-          "pick_ci": [
-            2.6,
-            13.2
-          ]
-        },
-        {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 244,
@@ -11444,35 +11506,19 @@ async function init() {
           ]
         },
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 85,
-          "picked": 6,
-          "pass_rate": 92.9,
+          "id": "MEMENTO_MORI",
+          "name": "铭记死亡",
+          "offered": 84,
+          "picked": 5,
+          "pass_rate": 94.0,
           "pass_ci": [
-            85.4,
-            96.7
+            86.8,
+            97.4
           ],
-          "pick_rate": 7.1,
+          "pick_rate": 6.0,
           "pick_ci": [
-            3.3,
-            14.6
-          ]
-        },
-        {
-          "id": "EXPERTISE",
-          "name": "独门技术",
-          "offered": 88,
-          "picked": 8,
-          "pass_rate": 90.9,
-          "pass_ci": [
-            83.1,
-            95.3
-          ],
-          "pick_rate": 9.1,
-          "pick_ci": [
-            4.7,
-            16.9
+            2.6,
+            13.2
           ]
         },
         {
@@ -11492,19 +11538,19 @@ async function init() {
           ]
         },
         {
-          "id": "OUTBREAK",
-          "name": "毒性爆发",
-          "offered": 91,
-          "picked": 10,
-          "pass_rate": 89.0,
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 85,
+          "picked": 6,
+          "pass_rate": 92.9,
           "pass_ci": [
-            80.9,
-            93.9
+            85.4,
+            96.7
           ],
-          "pick_rate": 11.0,
+          "pick_rate": 7.1,
           "pick_ci": [
-            6.1,
-            19.1
+            3.3,
+            14.6
           ]
         },
         {
@@ -11521,22 +11567,6 @@ async function init() {
           "pick_ci": [
             8.0,
             16.0
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 96,
-          "picked": 11,
-          "pass_rate": 88.5,
-          "pass_ci": [
-            80.6,
-            93.5
-          ],
-          "pick_rate": 11.5,
-          "pick_ci": [
-            6.5,
-            19.4
           ]
         },
         {
@@ -11572,19 +11602,19 @@ async function init() {
           ]
         },
         {
-          "id": "PRECISE_CUT",
-          "name": "精确切击",
-          "offered": 87,
-          "picked": 11,
-          "pass_rate": 87.4,
+          "id": "EXPERTISE",
+          "name": "独门技术",
+          "offered": 88,
+          "picked": 8,
+          "pass_rate": 90.9,
           "pass_ci": [
-            78.8,
-            92.8
+            83.1,
+            95.3
           ],
-          "pick_rate": 12.6,
+          "pick_rate": 9.1,
           "pick_ci": [
-            7.2,
-            21.2
+            4.7,
+            16.9
           ]
         },
         {
@@ -11601,6 +11631,54 @@ async function init() {
           "pick_ci": [
             9.3,
             17.6
+          ]
+        },
+        {
+          "id": "OUTBREAK",
+          "name": "毒性爆发",
+          "offered": 91,
+          "picked": 10,
+          "pass_rate": 89.0,
+          "pass_ci": [
+            80.9,
+            93.9
+          ],
+          "pick_rate": 11.0,
+          "pick_ci": [
+            6.1,
+            19.1
+          ]
+        },
+        {
+          "id": "SPEEDSTER",
+          "name": "速行者",
+          "offered": 96,
+          "picked": 11,
+          "pass_rate": 88.5,
+          "pass_ci": [
+            80.6,
+            93.5
+          ],
+          "pick_rate": 11.5,
+          "pick_ci": [
+            6.5,
+            19.4
+          ]
+        },
+        {
+          "id": "DAGGER_SPRAY",
+          "name": "匕首雨",
+          "offered": 237,
+          "picked": 35,
+          "pass_rate": 85.2,
+          "pass_ci": [
+            80.2,
+            89.2
+          ],
+          "pick_rate": 14.8,
+          "pick_ci": [
+            10.8,
+            19.8
           ]
         }
       ],
@@ -11670,6 +11748,22 @@ async function init() {
           ]
         },
         {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 223,
+          "picked": 122,
+          "pass_rate": 45.3,
+          "pass_ci": [
+            38.9,
+            51.8
+          ],
+          "pick_rate": 54.7,
+          "pick_ci": [
+            48.2,
+            61.1
+          ]
+        },
+        {
           "id": "NOXIOUS_FUMES",
           "name": "毒雾",
           "offered": 91,
@@ -11683,22 +11777,6 @@ async function init() {
           "pick_ci": [
             48.0,
             67.8
-          ]
-        },
-        {
-          "id": "WELL_LAID_PLANS",
-          "name": "计划妥当",
-          "offered": 93,
-          "picked": 52,
-          "pass_rate": 44.1,
-          "pass_ci": [
-            34.4,
-            54.2
-          ],
-          "pick_rate": 55.9,
-          "pick_ci": [
-            45.8,
-            65.6
           ]
         },
         {
@@ -11718,19 +11796,19 @@ async function init() {
           ]
         },
         {
-          "id": "PREPARED",
-          "name": "早有准备",
-          "offered": 223,
-          "picked": 122,
-          "pass_rate": 45.3,
+          "id": "WELL_LAID_PLANS",
+          "name": "计划妥当",
+          "offered": 93,
+          "picked": 52,
+          "pass_rate": 44.1,
           "pass_ci": [
-            38.9,
-            51.8
+            34.4,
+            54.2
           ],
-          "pick_rate": 54.7,
+          "pick_rate": 55.9,
           "pick_ci": [
-            48.2,
-            61.1
+            45.8,
+            65.6
           ]
         },
         {
@@ -11766,6 +11844,22 @@ async function init() {
           ]
         },
         {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 223,
+          "picked": 92,
+          "pass_rate": 58.7,
+          "pass_ci": [
+            52.2,
+            65.0
+          ],
+          "pick_rate": 41.3,
+          "pick_ci": [
+            35.0,
+            47.8
+          ]
+        },
+        {
           "id": "CALCULATED_GAMBLE",
           "name": "计算下注",
           "offered": 78,
@@ -11779,22 +11873,6 @@ async function init() {
           "pick_ci": [
             34.3,
             55.9
-          ]
-        },
-        {
-          "id": "REFLEX",
-          "name": "本能反应",
-          "offered": 75,
-          "picked": 33,
-          "pass_rate": 56.0,
-          "pass_ci": [
-            44.7,
-            66.7
-          ],
-          "pick_rate": 44.0,
-          "pick_ci": [
-            33.3,
-            55.3
           ]
         }
       ],
@@ -15700,22 +15778,6 @@ async function init() {
       "card_min_offer": 50,
       "top_skipped_cards": [
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 96,
-          "picked": 3,
-          "pass_rate": 96.9,
-          "pass_ci": [
-            91.2,
-            98.9
-          ],
-          "pick_rate": 3.1,
-          "pick_ci": [
-            1.1,
-            8.8
-          ]
-        },
-        {
           "id": "SLICE",
           "name": "切割",
           "offered": 208,
@@ -15732,6 +15794,22 @@ async function init() {
           ]
         },
         {
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 96,
+          "picked": 3,
+          "pass_rate": 96.9,
+          "pass_ci": [
+            91.2,
+            98.9
+          ],
+          "pick_rate": 3.1,
+          "pick_ci": [
+            1.1,
+            8.8
+          ]
+        },
+        {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 260,
@@ -15745,22 +15823,6 @@ async function init() {
           "pick_ci": [
             3.2,
             8.8
-          ]
-        },
-        {
-          "id": "MEMENTO_MORI",
-          "name": "铭记死亡",
-          "offered": 82,
-          "picked": 5,
-          "pass_rate": 93.9,
-          "pass_ci": [
-            86.5,
-            97.4
-          ],
-          "pick_rate": 6.1,
-          "pick_ci": [
-            2.6,
-            13.5
           ]
         },
         {
@@ -15796,19 +15858,19 @@ async function init() {
           ]
         },
         {
-          "id": "STRANGLE",
-          "name": "紧勒",
-          "offered": 75,
-          "picked": 7,
-          "pass_rate": 90.7,
+          "id": "MEMENTO_MORI",
+          "name": "铭记死亡",
+          "offered": 82,
+          "picked": 5,
+          "pass_rate": 93.9,
           "pass_ci": [
-            82.0,
-            95.4
+            86.5,
+            97.4
           ],
-          "pick_rate": 9.3,
+          "pick_rate": 6.1,
           "pick_ci": [
-            4.6,
-            18.0
+            2.6,
+            13.5
           ]
         },
         {
@@ -15828,35 +15890,19 @@ async function init() {
           ]
         },
         {
-          "id": "FINISHER",
-          "name": "终结技",
-          "offered": 67,
-          "picked": 8,
-          "pass_rate": 88.1,
+          "id": "STRANGLE",
+          "name": "紧勒",
+          "offered": 75,
+          "picked": 7,
+          "pass_rate": 90.7,
           "pass_ci": [
-            78.2,
-            93.8
+            82.0,
+            95.4
           ],
-          "pick_rate": 11.9,
+          "pick_rate": 9.3,
           "pick_ci": [
-            6.2,
-            21.8
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 74,
-          "picked": 9,
-          "pass_rate": 87.8,
-          "pass_ci": [
-            78.5,
-            93.5
-          ],
-          "pick_rate": 12.2,
-          "pick_ci": [
-            6.5,
-            21.5
+            4.6,
+            18.0
           ]
         },
         {
@@ -15889,6 +15935,38 @@ async function init() {
           "pick_ci": [
             10.4,
             19.8
+          ]
+        },
+        {
+          "id": "SPEEDSTER",
+          "name": "速行者",
+          "offered": 74,
+          "picked": 9,
+          "pass_rate": 87.8,
+          "pass_ci": [
+            78.5,
+            93.5
+          ],
+          "pick_rate": 12.2,
+          "pick_ci": [
+            6.5,
+            21.5
+          ]
+        },
+        {
+          "id": "FINISHER",
+          "name": "终结技",
+          "offered": 67,
+          "picked": 8,
+          "pass_rate": 88.1,
+          "pass_ci": [
+            78.2,
+            93.8
+          ],
+          "pick_rate": 11.9,
+          "pick_ci": [
+            6.2,
+            21.8
           ]
         }
       ],
@@ -16022,22 +16100,6 @@ async function init() {
           ]
         },
         {
-          "id": "INFINITE_BLADES",
-          "name": "无尽刀刃",
-          "offered": 86,
-          "picked": 39,
-          "pass_rate": 54.7,
-          "pass_ci": [
-            44.2,
-            64.7
-          ],
-          "pick_rate": 45.3,
-          "pick_ci": [
-            35.3,
-            55.8
-          ]
-        },
-        {
           "id": "PREPARED",
           "name": "早有准备",
           "offered": 215,
@@ -16067,6 +16129,22 @@ async function init() {
           "pick_ci": [
             38.0,
             50.5
+          ]
+        },
+        {
+          "id": "INFINITE_BLADES",
+          "name": "无尽刀刃",
+          "offered": 86,
+          "picked": 39,
+          "pass_rate": 54.7,
+          "pass_ci": [
+            44.2,
+            64.7
+          ],
+          "pick_rate": 45.3,
+          "pick_ci": [
+            35.3,
+            55.8
           ]
         },
         {
@@ -20064,6 +20142,22 @@ async function init() {
           ]
         },
         {
+          "id": "DAGGER_THROW",
+          "name": "投掷匕首",
+          "offered": 256,
+          "picked": 44,
+          "pass_rate": 82.8,
+          "pass_ci": [
+            77.7,
+            86.9
+          ],
+          "pick_rate": 17.2,
+          "pick_ci": [
+            13.1,
+            22.3
+          ]
+        },
+        {
           "id": "PRECISE_CUT",
           "name": "精确切击",
           "offered": 104,
@@ -20077,22 +20171,6 @@ async function init() {
           "pick_ci": [
             8.9,
             22.4
-          ]
-        },
-        {
-          "id": "UNTOUCHABLE",
-          "name": "触不可及",
-          "offered": 211,
-          "picked": 36,
-          "pass_rate": 82.9,
-          "pass_ci": [
-            77.3,
-            87.4
-          ],
-          "pick_rate": 17.1,
-          "pick_ci": [
-            12.6,
-            22.7
           ]
         }
       ],
@@ -20210,6 +20288,22 @@ async function init() {
           ]
         },
         {
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 234,
+          "picked": 98,
+          "pass_rate": 58.1,
+          "pass_ci": [
+            51.7,
+            64.3
+          ],
+          "pick_rate": 41.9,
+          "pick_ci": [
+            35.7,
+            48.3
+          ]
+        },
+        {
           "id": "CALCULATED_GAMBLE",
           "name": "计算下注",
           "offered": 79,
@@ -20258,35 +20352,19 @@ async function init() {
           ]
         },
         {
-          "id": "BACKSTAB",
-          "name": "背刺",
-          "offered": 68,
-          "picked": 30,
-          "pass_rate": 55.9,
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 220,
+          "picked": 88,
+          "pass_rate": 60.0,
           "pass_ci": [
-            44.1,
-            67.1
+            53.4,
+            66.2
           ],
-          "pick_rate": 44.1,
+          "pick_rate": 40.0,
           "pick_ci": [
-            32.9,
-            55.9
-          ]
-        },
-        {
-          "id": "BACKFLIP",
-          "name": "后空翻",
-          "offered": 234,
-          "picked": 98,
-          "pass_rate": 58.1,
-          "pass_ci": [
-            51.7,
-            64.3
-          ],
-          "pick_rate": 41.9,
-          "pick_ci": [
-            35.7,
-            48.3
+            33.8,
+            46.6
           ]
         }
       ],
@@ -24093,22 +24171,6 @@ async function init() {
           ]
         },
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 82,
-          "picked": 4,
-          "pass_rate": 95.1,
-          "pass_ci": [
-            88.1,
-            98.1
-          ],
-          "pick_rate": 4.9,
-          "pick_ci": [
-            1.9,
-            11.9
-          ]
-        },
-        {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 209,
@@ -24122,38 +24184,6 @@ async function init() {
           "pick_ci": [
             4.0,
             10.9
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 101,
-          "picked": 7,
-          "pass_rate": 93.1,
-          "pass_ci": [
-            86.4,
-            96.6
-          ],
-          "pick_rate": 6.9,
-          "pick_ci": [
-            3.4,
-            13.6
-          ]
-        },
-        {
-          "id": "PRECISE_CUT",
-          "name": "精确切击",
-          "offered": 82,
-          "picked": 6,
-          "pass_rate": 92.7,
-          "pass_ci": [
-            84.9,
-            96.6
-          ],
-          "pick_rate": 7.3,
-          "pick_ci": [
-            3.4,
-            15.1
           ]
         },
         {
@@ -24173,6 +24203,38 @@ async function init() {
           ]
         },
         {
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 82,
+          "picked": 4,
+          "pass_rate": 95.1,
+          "pass_ci": [
+            88.1,
+            98.1
+          ],
+          "pick_rate": 4.9,
+          "pick_ci": [
+            1.9,
+            11.9
+          ]
+        },
+        {
+          "id": "SPEEDSTER",
+          "name": "速行者",
+          "offered": 101,
+          "picked": 7,
+          "pass_rate": 93.1,
+          "pass_ci": [
+            86.4,
+            96.6
+          ],
+          "pick_rate": 6.9,
+          "pick_ci": [
+            3.4,
+            13.6
+          ]
+        },
+        {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 200,
@@ -24189,19 +24251,19 @@ async function init() {
           ]
         },
         {
-          "id": "PINPOINT",
-          "name": "精密瞄准",
-          "offered": 68,
-          "picked": 8,
-          "pass_rate": 88.2,
+          "id": "PRECISE_CUT",
+          "name": "精确切击",
+          "offered": 82,
+          "picked": 6,
+          "pass_rate": 92.7,
           "pass_ci": [
-            78.5,
-            93.9
+            84.9,
+            96.6
           ],
-          "pick_rate": 11.8,
+          "pick_rate": 7.3,
           "pick_ci": [
-            6.1,
-            21.5
+            3.4,
+            15.1
           ]
         },
         {
@@ -24234,6 +24296,22 @@ async function init() {
           "pick_ci": [
             8.5,
             17.0
+          ]
+        },
+        {
+          "id": "PINPOINT",
+          "name": "精密瞄准",
+          "offered": 68,
+          "picked": 8,
+          "pass_rate": 88.2,
+          "pass_ci": [
+            78.5,
+            93.9
+          ],
+          "pick_rate": 11.8,
+          "pick_ci": [
+            6.1,
+            21.5
           ]
         }
       ],
@@ -24335,22 +24413,6 @@ async function init() {
           ]
         },
         {
-          "id": "CALCULATED_GAMBLE",
-          "name": "计算下注",
-          "offered": 69,
-          "picked": 34,
-          "pass_rate": 50.7,
-          "pass_ci": [
-            39.2,
-            62.2
-          ],
-          "pick_rate": 49.3,
-          "pick_ci": [
-            37.8,
-            60.8
-          ]
-        },
-        {
           "id": "ECHOING_SLASH",
           "name": "回响斩击",
           "offered": 88,
@@ -24364,6 +24426,22 @@ async function init() {
           "pick_ci": [
             38.7,
             59.1
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 69,
+          "picked": 34,
+          "pass_rate": 50.7,
+          "pass_ci": [
+            39.2,
+            62.2
+          ],
+          "pick_rate": 49.3,
+          "pick_ci": [
+            37.8,
+            60.8
           ]
         },
         {
@@ -28314,22 +28392,6 @@ async function init() {
       "card_min_offer": 50,
       "top_skipped_cards": [
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 68,
-          "picked": 3,
-          "pass_rate": 95.6,
-          "pass_ci": [
-            87.8,
-            98.5
-          ],
-          "pick_rate": 4.4,
-          "pick_ci": [
-            1.5,
-            12.2
-          ]
-        },
-        {
           "id": "SLICE",
           "name": "切割",
           "offered": 178,
@@ -28362,22 +28424,6 @@ async function init() {
           ]
         },
         {
-          "id": "PRECISE_CUT",
-          "name": "精确切击",
-          "offered": 64,
-          "picked": 4,
-          "pass_rate": 93.8,
-          "pass_ci": [
-            85.0,
-            97.5
-          ],
-          "pick_rate": 6.2,
-          "pick_ci": [
-            2.5,
-            15.0
-          ]
-        },
-        {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 202,
@@ -28391,38 +28437,6 @@ async function init() {
           "pick_ci": [
             3.8,
             10.7
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 88,
-          "picked": 6,
-          "pass_rate": 93.2,
-          "pass_ci": [
-            85.9,
-            96.8
-          ],
-          "pick_rate": 6.8,
-          "pick_ci": [
-            3.2,
-            14.1
-          ]
-        },
-        {
-          "id": "STRANGLE",
-          "name": "紧勒",
-          "offered": 82,
-          "picked": 6,
-          "pass_rate": 92.7,
-          "pass_ci": [
-            84.9,
-            96.6
-          ],
-          "pick_rate": 7.3,
-          "pick_ci": [
-            3.4,
-            15.1
           ]
         },
         {
@@ -28442,6 +28456,38 @@ async function init() {
           ]
         },
         {
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 68,
+          "picked": 3,
+          "pass_rate": 95.6,
+          "pass_ci": [
+            87.8,
+            98.5
+          ],
+          "pick_rate": 4.4,
+          "pick_ci": [
+            1.5,
+            12.2
+          ]
+        },
+        {
+          "id": "SPEEDSTER",
+          "name": "速行者",
+          "offered": 88,
+          "picked": 6,
+          "pass_rate": 93.2,
+          "pass_ci": [
+            85.9,
+            96.8
+          ],
+          "pick_rate": 6.8,
+          "pick_ci": [
+            3.2,
+            14.1
+          ]
+        },
+        {
           "id": "POISONED_STAB",
           "name": "带毒刺击",
           "offered": 201,
@@ -28458,35 +28504,35 @@ async function init() {
           ]
         },
         {
-          "id": "FINISHER",
-          "name": "终结技",
-          "offered": 70,
-          "picked": 8,
-          "pass_rate": 88.6,
+          "id": "PRECISE_CUT",
+          "name": "精确切击",
+          "offered": 64,
+          "picked": 4,
+          "pass_rate": 93.8,
           "pass_ci": [
-            79.0,
-            94.1
+            85.0,
+            97.5
           ],
-          "pick_rate": 11.4,
+          "pick_rate": 6.2,
           "pick_ci": [
-            5.9,
-            21.0
+            2.5,
+            15.0
           ]
         },
         {
-          "id": "MEMENTO_MORI",
-          "name": "铭记死亡",
-          "offered": 59,
-          "picked": 7,
-          "pass_rate": 88.1,
+          "id": "STRANGLE",
+          "name": "紧勒",
+          "offered": 82,
+          "picked": 6,
+          "pass_rate": 92.7,
           "pass_ci": [
-            77.5,
-            94.1
+            84.9,
+            96.6
           ],
-          "pick_rate": 11.9,
+          "pick_rate": 7.3,
           "pick_ci": [
-            5.9,
-            22.5
+            3.4,
+            15.1
           ]
         },
         {
@@ -28503,6 +28549,38 @@ async function init() {
           "pick_ci": [
             8.7,
             17.8
+          ]
+        },
+        {
+          "id": "FLICK_FLACK",
+          "name": "翻越撑击",
+          "offered": 204,
+          "picked": 26,
+          "pass_rate": 87.3,
+          "pass_ci": [
+            82.0,
+            91.2
+          ],
+          "pick_rate": 12.7,
+          "pick_ci": [
+            8.8,
+            18.0
+          ]
+        },
+        {
+          "id": "RICOCHET",
+          "name": "连续反弹",
+          "offered": 187,
+          "picked": 25,
+          "pass_rate": 86.6,
+          "pass_ci": [
+            81.0,
+            90.8
+          ],
+          "pick_rate": 13.4,
+          "pick_ci": [
+            9.2,
+            19.0
           ]
         }
       ],
@@ -28604,22 +28682,6 @@ async function init() {
           ]
         },
         {
-          "id": "ACCURACY",
-          "name": "精准",
-          "offered": 81,
-          "picked": 40,
-          "pass_rate": 50.6,
-          "pass_ci": [
-            40.0,
-            61.2
-          ],
-          "pick_rate": 49.4,
-          "pick_ci": [
-            38.8,
-            60.0
-          ]
-        },
-        {
           "id": "PREPARED",
           "name": "早有准备",
           "offered": 182,
@@ -28633,6 +28695,22 @@ async function init() {
           "pick_ci": [
             39.1,
             53.4
+          ]
+        },
+        {
+          "id": "ACCURACY",
+          "name": "精准",
+          "offered": 81,
+          "picked": 40,
+          "pass_rate": 50.6,
+          "pass_ci": [
+            40.0,
+            61.2
+          ],
+          "pick_rate": 49.4,
+          "pick_ci": [
+            38.8,
+            60.0
           ]
         },
         {
@@ -32871,22 +32949,6 @@ async function init() {
       "card_min_offer": 50,
       "top_skipped_cards": [
         {
-          "id": "SUCKER_PUNCH",
-          "name": "突然一拳",
-          "offered": 187,
-          "picked": 6,
-          "pass_rate": 96.8,
-          "pass_ci": [
-            93.2,
-            98.5
-          ],
-          "pick_rate": 3.2,
-          "pick_ci": [
-            1.5,
-            6.8
-          ]
-        },
-        {
           "id": "SLICE",
           "name": "切割",
           "offered": 210,
@@ -32900,6 +32962,22 @@ async function init() {
           "pick_ci": [
             1.6,
             6.7
+          ]
+        },
+        {
+          "id": "SUCKER_PUNCH",
+          "name": "突然一拳",
+          "offered": 187,
+          "picked": 6,
+          "pass_rate": 96.8,
+          "pass_ci": [
+            93.2,
+            98.5
+          ],
+          "pick_rate": 3.2,
+          "pick_ci": [
+            1.5,
+            6.8
           ]
         },
         {
@@ -32919,22 +32997,6 @@ async function init() {
           ]
         },
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 63,
-          "picked": 3,
-          "pass_rate": 95.2,
-          "pass_ci": [
-            86.9,
-            98.4
-          ],
-          "pick_rate": 4.8,
-          "pick_ci": [
-            1.6,
-            13.1
-          ]
-        },
-        {
           "id": "PREDATOR",
           "name": "猎杀者",
           "offered": 193,
@@ -32951,51 +33013,19 @@ async function init() {
           ]
         },
         {
-          "id": "PINPOINT",
-          "name": "精密瞄准",
-          "offered": 60,
-          "picked": 4,
-          "pass_rate": 93.3,
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 63,
+          "picked": 3,
+          "pass_rate": 95.2,
           "pass_ci": [
-            84.1,
-            97.4
+            86.9,
+            98.4
           ],
-          "pick_rate": 6.7,
+          "pick_rate": 4.8,
           "pick_ci": [
-            2.6,
-            15.9
-          ]
-        },
-        {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 70,
-          "picked": 5,
-          "pass_rate": 92.9,
-          "pass_ci": [
-            84.3,
-            96.9
-          ],
-          "pick_rate": 7.1,
-          "pick_ci": [
-            3.1,
-            15.7
-          ]
-        },
-        {
-          "id": "FINISHER",
-          "name": "终结技",
-          "offered": 52,
-          "picked": 4,
-          "pass_rate": 92.3,
-          "pass_ci": [
-            81.8,
-            97.0
-          ],
-          "pick_rate": 7.7,
-          "pick_ci": [
-            3.0,
-            18.2
+            1.6,
+            13.1
           ]
         },
         {
@@ -33015,35 +33045,51 @@ async function init() {
           ]
         },
         {
-          "id": "FLECHETTES",
-          "name": "飞镖",
-          "offered": 65,
-          "picked": 7,
-          "pass_rate": 89.2,
+          "id": "SPEEDSTER",
+          "name": "速行者",
+          "offered": 70,
+          "picked": 5,
+          "pass_rate": 92.9,
           "pass_ci": [
-            79.4,
-            94.7
+            84.3,
+            96.9
           ],
-          "pick_rate": 10.8,
+          "pick_rate": 7.1,
           "pick_ci": [
-            5.3,
-            20.6
+            3.1,
+            15.7
           ]
         },
         {
-          "id": "PRECISE_CUT",
-          "name": "精确切击",
-          "offered": 65,
-          "picked": 7,
-          "pass_rate": 89.2,
+          "id": "PINPOINT",
+          "name": "精密瞄准",
+          "offered": 60,
+          "picked": 4,
+          "pass_rate": 93.3,
           "pass_ci": [
-            79.4,
-            94.7
+            84.1,
+            97.4
           ],
-          "pick_rate": 10.8,
+          "pick_rate": 6.7,
           "pick_ci": [
-            5.3,
-            20.6
+            2.6,
+            15.9
+          ]
+        },
+        {
+          "id": "RICOCHET",
+          "name": "连续反弹",
+          "offered": 199,
+          "picked": 23,
+          "pass_rate": 88.4,
+          "pass_ci": [
+            83.3,
+            92.2
+          ],
+          "pick_rate": 11.6,
+          "pick_ci": [
+            7.8,
+            16.7
           ]
         },
         {
@@ -33060,6 +33106,38 @@ async function init() {
           "pick_ci": [
             7.6,
             16.8
+          ]
+        },
+        {
+          "id": "FINISHER",
+          "name": "终结技",
+          "offered": 52,
+          "picked": 4,
+          "pass_rate": 92.3,
+          "pass_ci": [
+            81.8,
+            97.0
+          ],
+          "pick_rate": 7.7,
+          "pick_ci": [
+            3.0,
+            18.2
+          ]
+        },
+        {
+          "id": "FLICK_FLACK",
+          "name": "翻越撑击",
+          "offered": 193,
+          "picked": 26,
+          "pass_rate": 86.5,
+          "pass_ci": [
+            81.0,
+            90.6
+          ],
+          "pick_rate": 13.5,
+          "pick_ci": [
+            9.4,
+            19.0
           ]
         }
       ],
@@ -33129,22 +33207,6 @@ async function init() {
           ]
         },
         {
-          "id": "CALCULATED_GAMBLE",
-          "name": "计算下注",
-          "offered": 62,
-          "picked": 34,
-          "pass_rate": 45.2,
-          "pass_ci": [
-            33.4,
-            57.5
-          ],
-          "pick_rate": 54.8,
-          "pick_ci": [
-            42.5,
-            66.6
-          ]
-        },
-        {
           "id": "BACKFLIP",
           "name": "后空翻",
           "offered": 171,
@@ -33158,6 +33220,22 @@ async function init() {
           "pick_ci": [
             42.9,
             57.7
+          ]
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "name": "计算下注",
+          "offered": 62,
+          "picked": 34,
+          "pass_rate": 45.2,
+          "pass_ci": [
+            33.4,
+            57.5
+          ],
+          "pick_rate": 54.8,
+          "pick_ci": [
+            42.5,
+            66.6
           ]
         },
         {
@@ -33193,6 +33271,22 @@ async function init() {
           ]
         },
         {
+          "id": "PIERCING_WAIL",
+          "name": "尖啸",
+          "offered": 197,
+          "picked": 82,
+          "pass_rate": 58.4,
+          "pass_ci": [
+            51.4,
+            65.0
+          ],
+          "pick_rate": 41.6,
+          "pick_ci": [
+            35.0,
+            48.6
+          ]
+        },
+        {
           "id": "BOUNCING_FLASK",
           "name": "弹跳药瓶",
           "offered": 66,
@@ -33225,35 +33319,19 @@ async function init() {
           ]
         },
         {
-          "id": "ACCURACY",
-          "name": "精准",
-          "offered": 65,
-          "picked": 28,
-          "pass_rate": 56.9,
+          "id": "LEADING_STRIKE",
+          "name": "先制打击",
+          "offered": 177,
+          "picked": 69,
+          "pass_rate": 61.0,
           "pass_ci": [
-            44.8,
-            68.2
+            53.7,
+            67.9
           ],
-          "pick_rate": 43.1,
+          "pick_rate": 39.0,
           "pick_ci": [
-            31.8,
-            55.2
-          ]
-        },
-        {
-          "id": "INFINITE_BLADES",
-          "name": "无尽刀刃",
-          "offered": 64,
-          "picked": 27,
-          "pass_rate": 57.8,
-          "pass_ci": [
-            45.6,
-            69.1
-          ],
-          "pick_rate": 42.2,
-          "pick_ci": [
-            30.9,
-            54.4
+            32.1,
+            46.3
           ]
         }
       ],
@@ -37530,22 +37608,6 @@ async function init() {
       "card_min_offer": 50,
       "top_skipped_cards": [
         {
-          "id": "SKEWER",
-          "name": "串刺",
-          "offered": 68,
-          "picked": 2,
-          "pass_rate": 97.1,
-          "pass_ci": [
-            89.9,
-            99.2
-          ],
-          "pick_rate": 2.9,
-          "pick_ci": [
-            0.8,
-            10.1
-          ]
-        },
-        {
           "id": "ANTICIPATE",
           "name": "预判",
           "offered": 191,
@@ -37578,6 +37640,22 @@ async function init() {
           ]
         },
         {
+          "id": "SKEWER",
+          "name": "串刺",
+          "offered": 68,
+          "picked": 2,
+          "pass_rate": 97.1,
+          "pass_ci": [
+            89.9,
+            99.2
+          ],
+          "pick_rate": 2.9,
+          "pick_ci": [
+            0.8,
+            10.1
+          ]
+        },
+        {
           "id": "SLICE",
           "name": "切割",
           "offered": 220,
@@ -37591,22 +37669,6 @@ async function init() {
           "pick_ci": [
             4.5,
             11.5
-          ]
-        },
-        {
-          "id": "HAND_TRICK",
-          "name": "手上技法",
-          "offered": 80,
-          "picked": 7,
-          "pass_rate": 91.2,
-          "pass_ci": [
-            83.0,
-            95.7
-          ],
-          "pick_rate": 8.8,
-          "pick_ci": [
-            4.3,
-            17.0
           ]
         },
         {
@@ -37626,35 +37688,19 @@ async function init() {
           ]
         },
         {
-          "id": "FLECHETTES",
-          "name": "飞镖",
-          "offered": 75,
-          "picked": 8,
-          "pass_rate": 89.3,
+          "id": "HAND_TRICK",
+          "name": "手上技法",
+          "offered": 80,
+          "picked": 7,
+          "pass_rate": 91.2,
           "pass_ci": [
-            80.3,
-            94.5
+            83.0,
+            95.7
           ],
-          "pick_rate": 10.7,
+          "pick_rate": 8.8,
           "pick_ci": [
-            5.5,
-            19.7
-          ]
-        },
-        {
-          "id": "PINPOINT",
-          "name": "精密瞄准",
-          "offered": 76,
-          "picked": 9,
-          "pass_rate": 88.2,
-          "pass_ci": [
-            79.0,
-            93.6
-          ],
-          "pick_rate": 11.8,
-          "pick_ci": [
-            6.4,
-            21.0
+            4.3,
+            17.0
           ]
         },
         {
@@ -37674,22 +37720,6 @@ async function init() {
           ]
         },
         {
-          "id": "SPEEDSTER",
-          "name": "速行者",
-          "offered": 73,
-          "picked": 9,
-          "pass_rate": 87.7,
-          "pass_ci": [
-            78.2,
-            93.4
-          ],
-          "pick_rate": 12.3,
-          "pick_ci": [
-            6.6,
-            21.8
-          ]
-        },
-        {
           "id": "RICOCHET",
           "name": "连续反弹",
           "offered": 193,
@@ -37706,19 +37736,67 @@ async function init() {
           ]
         },
         {
-          "id": "PRECISE_CUT",
-          "name": "精确切击",
-          "offered": 79,
-          "picked": 10,
-          "pass_rate": 87.3,
+          "id": "FLICK_FLACK",
+          "name": "翻越撑击",
+          "offered": 226,
+          "picked": 30,
+          "pass_rate": 86.7,
           "pass_ci": [
-            78.2,
-            93.0
+            81.7,
+            90.5
           ],
-          "pick_rate": 12.7,
+          "pick_rate": 13.3,
           "pick_ci": [
-            7.0,
-            21.8
+            9.5,
+            18.3
+          ]
+        },
+        {
+          "id": "FLECHETTES",
+          "name": "飞镖",
+          "offered": 75,
+          "picked": 8,
+          "pass_rate": 89.3,
+          "pass_ci": [
+            80.3,
+            94.5
+          ],
+          "pick_rate": 10.7,
+          "pick_ci": [
+            5.5,
+            19.7
+          ]
+        },
+        {
+          "id": "POISONED_STAB",
+          "name": "带毒刺击",
+          "offered": 204,
+          "picked": 29,
+          "pass_rate": 85.8,
+          "pass_ci": [
+            80.3,
+            89.9
+          ],
+          "pick_rate": 14.2,
+          "pick_ci": [
+            10.1,
+            19.7
+          ]
+        },
+        {
+          "id": "PINPOINT",
+          "name": "精密瞄准",
+          "offered": 76,
+          "picked": 9,
+          "pass_rate": 88.2,
+          "pass_ci": [
+            79.0,
+            93.6
+          ],
+          "pick_rate": 11.8,
+          "pick_ci": [
+            6.4,
+            21.0
           ]
         }
       ],
@@ -37772,22 +37850,6 @@ async function init() {
           ]
         },
         {
-          "id": "LEG_SWEEP",
-          "name": "扫腿",
-          "offered": 76,
-          "picked": 42,
-          "pass_rate": 44.7,
-          "pass_ci": [
-            34.1,
-            55.9
-          ],
-          "pick_rate": 55.3,
-          "pick_ci": [
-            44.1,
-            65.9
-          ]
-        },
-        {
           "id": "BLUR",
           "name": "残影",
           "offered": 107,
@@ -37801,6 +37863,22 @@ async function init() {
           "pick_ci": [
             44.8,
             63.3
+          ]
+        },
+        {
+          "id": "LEG_SWEEP",
+          "name": "扫腿",
+          "offered": 76,
+          "picked": 42,
+          "pass_rate": 44.7,
+          "pass_ci": [
+            34.1,
+            55.9
+          ],
+          "pick_rate": 55.3,
+          "pick_ci": [
+            44.1,
+            65.9
           ]
         },
         {
@@ -37820,6 +37898,22 @@ async function init() {
           ]
         },
         {
+          "id": "PREPARED",
+          "name": "早有准备",
+          "offered": 201,
+          "picked": 91,
+          "pass_rate": 54.7,
+          "pass_ci": [
+            47.8,
+            61.5
+          ],
+          "pick_rate": 45.3,
+          "pick_ci": [
+            38.5,
+            52.2
+          ]
+        },
+        {
           "id": "CALCULATED_GAMBLE",
           "name": "计算下注",
           "offered": 75,
@@ -37836,19 +37930,19 @@ async function init() {
           ]
         },
         {
-          "id": "PREPARED",
-          "name": "早有准备",
-          "offered": 201,
+          "id": "BACKFLIP",
+          "name": "后空翻",
+          "offered": 204,
           "picked": 91,
-          "pass_rate": 54.7,
+          "pass_rate": 55.4,
           "pass_ci": [
-            47.8,
-            61.5
+            48.5,
+            62.1
           ],
-          "pick_rate": 45.3,
+          "pick_rate": 44.6,
           "pick_ci": [
-            38.5,
-            52.2
+            37.9,
+            51.5
           ]
         },
         {
@@ -37881,22 +37975,6 @@ async function init() {
           "pick_ci": [
             35.2,
             55.3
-          ]
-        },
-        {
-          "id": "BACKFLIP",
-          "name": "后空翻",
-          "offered": 204,
-          "picked": 91,
-          "pass_rate": 55.4,
-          "pass_ci": [
-            48.5,
-            62.1
-          ],
-          "pick_rate": 44.6,
-          "pick_ci": [
-            37.9,
-            51.5
           ]
         },
         {

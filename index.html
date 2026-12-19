@@ -512,7 +512,8 @@
       width: 100%;
     }
 
-    svg { display: block; width: 100%; overflow: visible; }
+    /* 配合 viewBox 实现窄视口无损等比缩放、不向右溢出 */
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
     .axis path, .axis line { stroke: #2f4056; }
     .axis text { fill: #9fb0c6; font-size: 11.2px; }
     .grid line { stroke: #1d2938; stroke-dasharray: 3, 3; }
@@ -903,10 +904,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                首火堆决策分组对照：后续休息率与通关率
+                一层首火堆决策分组对照：后续休息率与通关率
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">观察性分组对比（含前期血量与牌运差异），呈现首火堆抉择与后续滚雪球走势的关联</div>
+              <div class="card-sub">观察性分组对比（含前期血量与牌运差异），呈现一层首火堆抉择与后续滚雪球走势的关联</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-smith-snowball"></div>
@@ -917,15 +918,15 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              跨版本分组对照：首火堆锻造组 vs 休息组通关率哑铃图
+              跨版本分组对照：一层首火堆锻造组 vs 休息组通关率哑铃图
               <span class="scope-tag dyn-ver-scope">跨版本对比</span>
             </div>
             <div class="card-sub">差值按方向着色（绿 = 锻造组占优，红 = 休息组占优），统一按“锻造 vs 休息”顺序标注</div>
           </div>
         </div>
         <div class="legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>首火堆锻造组胜率</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>首火堆休息组胜率</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>一层首火堆锻造组胜率</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>一层首火堆休息组胜率</span>
         </div>
         <div class="chart-wrap" id="chart-smith-dumbbell"></div>
       </div>
@@ -1057,6 +1058,13 @@ function fmt1(v) { return v == null || Number.isNaN(Number(v)) ? "-" : Number(v)
 function getWidth(selector, minW = 320) {
   const el = document.querySelector(selector);
   return Math.max(minW, Math.floor(el ? el.clientWidth : minW));
+}
+
+function createSvg(box, W, H) {
+  return box.append("svg")
+    .attr("viewBox", `0 0 ${W} ${H}`)
+    .attr("width", W)
+    .attr("height", H);
 }
 
 function drawVersionXAxis(parentG, xScale, iw, count, yPos) {
@@ -1279,7 +1287,7 @@ function renderOverviewMain() {
   const iw = W - m.left - m.right;
 
   const box = d3.select("#chart-overview-main").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scaleBand().domain(rows.map(d => d.build_id)).range([0, iw]).padding(0.34);
@@ -1398,12 +1406,11 @@ function renderOverviewRoseAndFormula() {
   const H = 278;
   const cx = W / 2, cy = H / 2 - 7;
   const rIn = 22;
-  // 留足左右标签边距，防止窄视口下外圈文字贴边溢出
   const R = Math.max(58, Math.min(W, H - 28) / 2 - 48);
   const scoreToR = s => Math.sqrt(rIn * rIn + (Math.max(0, Math.min(100, s)) / 100) * (R * R - rIn * rIn));
 
   const box = d3.select("#chart-overview-rose").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${cx},${cy})`);
 
   [25, 50, 75, 100].forEach(lvl => {
@@ -1564,7 +1571,7 @@ function renderKpiTiles() {
 }
 
 /* ============================================================
-   板块 1：单局路径流向桑基图（全局等厚 + 节点点击锁定高亮 + 卡片同步）
+   板块 1：单局路径流向桑基图（锁定校验 + 防胶囊压柱 + 动态卡片）
 ============================================================ */
 function renderSankeyTab() {
   const box = d3.select("#chart-sankey").html("");
@@ -1584,6 +1591,13 @@ function renderSankeyTab() {
 
   const nodes = payload.nodes.map(n => ({ ...n, inLinks: [], outLinks: [], value: 0 }));
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
+
+  // 防止切换“三层决战局”或版本后，已锁定的节点在当前子图中不存在导致整图变灰
+  if (AppState.sankeyFocusNode && !nodeMap.has(AppState.sankeyFocusNode)) {
+    AppState.sankeyFocusNode = null;
+    d3.select("#btnSankeyHiWeak").classed("active", false);
+  }
+
   const links = payload.links.map(l => {
     const s = nodeMap.get(l.source), t = nodeMap.get(l.target);
     if (!s || !t) return null;
@@ -1603,13 +1617,15 @@ function renderSankeyTab() {
     : `全量对局 (${totalFlow.toLocaleString()} 局)`;
   d3.select("#sankeyScopeTitle").text(`${scopeLabel} · ${modeLabel}`);
 
-  const W = getWidth("#chart-sankey", 680);
+  // 提高最小坐标宽并按比例收紧左右边距，中等视口下胶囊不会压到下一列节点柱
+  const W = getWidth("#chart-sankey", 840);
   const H = Math.max(460, Math.min(560, Math.round(window.innerHeight * 0.58)));
-  const m = { top: 34, right: 184, bottom: 18, left: 184 };
+  const sideM = Math.min(176, Math.max(150, Math.round(W * 0.16)));
+  const m = { top: 34, right: sideM, bottom: 18, left: sideM };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const stageTitles = ["① 一层弱怪战损", "② 一层首火堆抉择", "③ 一层第4抓起跳过", "④ 最终结局"];
@@ -1815,6 +1831,15 @@ function renderSankeyTab() {
     ? `当前聚焦版本 ${AppState.selectedBuild} 为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`
     : `全 ${vCnt} 版本汇总为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`;
 
+  const highSkipHigher = activeSt.highSkipWin === "-" || activeSt.lowSkipWin === "-"
+    || Number(activeSt.highSkipWin) >= Number(activeSt.lowSkipWin);
+  const skipCardTitle = highSkipHigher
+    ? `反直觉发现 ②：第4抓起高跳过组 vs 低跳过组通关率（${filterBadge}）`
+    : `分组对照 ②：第4抓起高跳过组 vs 低跳过组通关率（${filterBadge}）`;
+  const skipCardSub = highSkipHigher
+    ? "高跳过组胜率反而更高，提示“卡组已成型/高手主动控牌库厚度”的强混杂效应，不能直接等同于卡手。"
+    : "该子集下低跳过组胜率略高，但受卡组前期补牌与成型度混杂影响，仍不能将跳过率简单等同于卡手。";
+
   d3.select("#sankeyInsights").html(`
     <div class="stat-strip-card">
       <div class="stat-strip-label">关联路径 ①：弱怪高损组 vs 低损组首火堆休息率（${filterBadge}）</div>
@@ -1822,9 +1847,9 @@ function renderSankeyTab() {
       <div class="stat-strip-sub">与当前上方桑基图完全同步；弱怪掉血 ≥15 血的对局在首火堆选择休息的比例显著偏高。</div>
     </div>
     <div class="stat-strip-card">
-      <div class="stat-strip-label">反直觉发现 ②：第4抓起高跳过组 vs 低跳过组通关率（${filterBadge}）</div>
+      <div class="stat-strip-label">${skipCardTitle}</div>
       <div class="stat-strip-val" style="color:var(--purple);">${activeSt.highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳过组 ${activeSt.lowSkipWin}%</span></div>
-      <div class="stat-strip-sub">高跳过组胜率反而更高，提示“卡组已成型/高手主动控牌库厚度”的强混杂效应，不能直接等同于卡手。</div>
+      <div class="stat-strip-sub">${skipCardSub}</div>
     </div>
     <div class="stat-strip-card">
       <div class="stat-strip-label">终局结构 ③：三层 Boss 战败中“≥80% 高血翻车”占比（${filterBadge}）</div>
@@ -1866,7 +1891,7 @@ function renderWeakTrend() {
   }
 
   const box = d3.select("#chart-weak-trend").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scalePoint().domain(summary.map(d => d.build_id)).range([16, iw - 16]);
@@ -1897,7 +1922,6 @@ function renderWeakTrend() {
   g.append("path").datum(summary).attr("fill", "none").attr("stroke", "#34d399").attr("stroke-width", 2.8)
     .attr("d", d3.line().x(d => x(d.build_id)).y(d => y(d.sample_weak_dmg)));
 
-  // 先画老4角色与猎人点，再把空心琥珀菱形的“愚者”叠加在最顶层防止重合被压住
   summary.forEach(d => {
     const cx = x(d.build_id);
     const isSel = d.build_id === AppState.selectedBuild;
@@ -1994,7 +2018,7 @@ function renderWeakMirroredDots() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const xMax = Math.max(30, Math.ceil((d3.max(runs, d => d.total_dmg) || 30) / 5) * 5);
@@ -2026,7 +2050,6 @@ function renderWeakMirroredDots() {
     .attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700).text(`≥15血 (${fmt1(curRow?.weak_15plus_rate)}%)`);
 
   const binW = Math.max(4, iw / (xMax + 1) - 1);
-  // 上下两轨共享统一垂直步长与半径，并修正 min/max 嵌套顺序防高密度重叠
   const sharedStep = Math.max(0.9, Math.min(6.4, (midY - 18) / maxW, (ih - midY - 18) / maxL));
   const sharedR = Math.max(1.4, Math.min(2.7, sharedStep * 0.44, binW * 0.42));
 
@@ -2097,7 +2120,7 @@ function renderWeakChars() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(chars.map(d => d.name)).range([0, ih]).padding(0.32);
@@ -2140,7 +2163,7 @@ function renderWeakEncounters() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(encs.map(d => d.name)).range([0, ih]).padding(0.3);
@@ -2189,7 +2212,7 @@ function renderWipeTrend() {
   const ih = H - m.top - m.bottom;
 
   const box = d3.select("#chart-wipe-trend").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scalePoint().domain(summary.map(d => d.build_id)).range([26, iw - 26]);
@@ -2267,7 +2290,7 @@ function renderWipeEntries() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scaleLinear().domain([0, 104]).range([0, iw]);
@@ -2360,7 +2383,7 @@ function renderWipeBosses() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(bosses.map(d => d.name)).range([0, ih]).padding(0.32);
@@ -2398,7 +2421,7 @@ function renderWipeBosses() {
 }
 
 /* ============================================================
-   板块 4：一层火堆锻造（整柱高亮外框）
+   板块 4：一层火堆锻造（整柱高亮外框 + 哑铃图宽屏保底）
 ============================================================ */
 function renderSmithTab() {
   renderSmithTrend();
@@ -2415,7 +2438,7 @@ function renderSmithTrend() {
   const ih = H - m.top - m.bottom;
 
   const box = d3.select("#chart-smith-trend").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scaleBand().domain(summary.map(d => d.build_id)).range([0, iw]).padding(0.32);
@@ -2455,7 +2478,6 @@ function renderSmithTrend() {
       .attr("fill", "#fecaca").attr("font-size", 10.4).attr("font-weight", 600).style("pointer-events", "none").text(`${fmt1(heal)}%`);
   });
 
-  // 独立白色空心框包住整根 0~100% 选中柱
   const selX = x(AppState.selectedBuild);
   if (selX != null) {
     g.append("rect")
@@ -2487,7 +2509,7 @@ function renderSmithSnowball() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x0 = d3.scaleBand().domain(groups.map(d => d.metric)).range([0, iw]).padding(0.28);
@@ -2509,7 +2531,7 @@ function renderSmithSnowball() {
         .style("cursor", "default")
         .on("mouseenter", event => {
           showTip(`
-            <div class="tt-title">${AppState.selectedBuild} · ${isSmith ? "首火堆锻造组" : "首火堆休息组"}</div>
+            <div class="tt-title">${AppState.selectedBuild} · ${isSmith ? "一层首火堆锻造组" : "一层首火堆休息组"}</div>
             <div class="tt-row"><span class="tt-k">${grp.metric}</span><span class="tt-v" style="color:${isSmith ? "var(--green)" : "var(--red)"}">${fmt1(v)}%</span></div>
             <div class="tt-row"><span class="tt-k">组内对局数</span><span class="tt-v">${src.runs} 局</span></div>
             <div class="tt-row"><span class="tt-k">后续总火堆次</span><span class="tt-v">${src.later_rests ?? "-"} 次</span></div>
@@ -2542,14 +2564,15 @@ function renderSmithDumbbell() {
     };
   });
 
-  const W = getWidth("#chart-smith-dumbbell", 480);
+  // 配合 viewBox 将保底宽度提至 620，窄屏下坐标轴仍保留充裕跨度
+  const W = getWidth("#chart-smith-dumbbell", 620);
   const H = Math.max(240, rows.length * 34 + 42);
   const m = { top: 10, right: 238, bottom: 28, left: 78 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
   const box = d3.select("#chart-smith-dumbbell").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(rows.map(d => d.build_id)).range([0, ih]).padding(0.32);
@@ -2565,7 +2588,7 @@ function renderSmithDumbbell() {
     const dirColor = d.gap >= 0 ? "#34d399" : "#f87171";
     const onHover = event => {
       showTip(`
-        <div class="tt-title">${d.build_id} · 首火堆胜率差</div>
+        <div class="tt-title">${d.build_id} · 一层首火堆胜率差</div>
         <div class="tt-row"><span class="tt-k">首火堆锻造组</span><span class="tt-v" style="color:var(--green)">${fmt1(d.smithWin)}% (n=${d.smithN})</span></div>
         <div class="tt-row"><span class="tt-k">首火堆休息组</span><span class="tt-v" style="color:var(--red)">${fmt1(d.healWin)}% (n=${d.healN})</span></div>
         <div class="tt-row"><span class="tt-k">胜率差 (锻造 - 休息)</span><span class="tt-v" style="color:${dirColor}">${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)} pp</span></div>
@@ -2596,7 +2619,7 @@ function renderSmithDumbbell() {
 }
 
 /* ============================================================
-   板块 5：一层第4抓起跳过率
+   板块 5：一层第4抓起跳过率（卡牌榜整行热区）
 ============================================================ */
 function renderSkipTab() {
   renderSkipTrendDualTrack();
@@ -2614,7 +2637,7 @@ function renderSkipTrendDualTrack() {
   const iw = W - m.left - m.right;
 
   const box = d3.select("#chart-skip-trend").html("");
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scaleBand().domain(summary.map(d => d.build_id)).range([0, iw]).padding(0.34);
@@ -2730,7 +2753,7 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand().domain(cards.map(d => d.name)).range([0, ih]).padding(0.32);
@@ -2747,22 +2770,41 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
     const unpicked = Math.max(0, d.offered - d.picked);
     const numTag = isSkipRank ? `拒${unpicked}/${d.offered}` : `抓${d.picked}/${d.offered}`;
 
-    g.append("line").attr("x1", 0).attr("x2", x(r)).attr("y1", cy).attr("y2", cy)
-      .attr("stroke", stemColor).attr("stroke-width", 2.4).attr("opacity", 0.65);
+    const rowG = g.append("g").style("cursor", "default");
+    const hitBg = rowG.append("rect")
+      .attr("x", -m.left + 4)
+      .attr("y", y(d.name) - 3)
+      .attr("width", W - 8)
+      .attr("height", y.bandwidth() + 6)
+      .attr("rx", 4)
+      .attr("fill", "transparent");
+
+    rowG.append("line").attr("x1", 0).attr("x2", x(r)).attr("y1", cy).attr("y2", cy)
+      .attr("stroke", stemColor).attr("stroke-width", 2.4).attr("opacity", 0.65).style("pointer-events", "none");
 
     if (ci) {
-      g.append("line").attr("x1", x(ci[0])).attr("x2", x(ci[1])).attr("y1", cy).attr("y2", cy)
-        .attr("stroke", "#f8fafc").attr("stroke-width", 1.8).attr("opacity", 0.85);
+      rowG.append("line").attr("x1", x(ci[0])).attr("x2", x(ci[1])).attr("y1", cy).attr("y2", cy)
+        .attr("stroke", "#f8fafc").attr("stroke-width", 1.8).attr("opacity", 0.85).style("pointer-events", "none");
       [ci[0], ci[1]].forEach(v => {
-        g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", cy - 4).attr("y2", cy + 4)
-          .attr("stroke", "#f8fafc").attr("stroke-width", 1.6);
+        rowG.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", cy - 4).attr("y2", cy + 4)
+          .attr("stroke", "#f8fafc").attr("stroke-width", 1.6).style("pointer-events", "none");
       });
     }
 
-    g.append("circle").attr("cx", x(r)).attr("cy", cy).attr("r", 5)
+    rowG.append("circle").attr("cx", x(r)).attr("cy", cy).attr("r", 5)
       .attr("fill", dotColor).attr("stroke", "#0b1118").attr("stroke-width", 1.4)
-      .style("cursor", "default")
+      .style("pointer-events", "none");
+
+    const anchorX = Math.max(x(r), ci ? x(ci[1]) : x(r)) + 7;
+    rowG.append("text").attr("x", anchorX).attr("y", cy + 4)
+      .attr("fill", "#cbd5e1").attr("font-size", 10.4)
+      .style("pointer-events", "none")
+      .text(`${fmt1(r)}% (${numTag})`);
+
+    // 整行覆盖悬停热区（卡牌名、杆、白须、圆点、右侧文字皆可顺滑触发）
+    rowG
       .on("mouseenter", event => {
+        hitBg.attr("fill", "rgba(255, 255, 255, 0.05)");
         const ciStr = ci ? `${fmt1(ci[0])}% ~ ${fmt1(ci[1])}%` : "-";
         showTip(`
           <div class="tt-title">${d.name}</div>
@@ -2772,12 +2814,10 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
         `, event);
       })
       .on("mousemove", moveTip)
-      .on("mouseleave", hideTip);
-
-    const anchorX = Math.max(x(r), ci ? x(ci[1]) : x(r)) + 7;
-    g.append("text").attr("x", anchorX).attr("y", cy + 4)
-      .attr("fill", "#cbd5e1").attr("font-size", 10.4)
-      .text(`${fmt1(r)}% (${numTag})`);
+      .on("mouseleave", () => {
+        hitBg.attr("fill", "transparent");
+        hideTip();
+      });
   });
 }
 
@@ -2793,7 +2833,7 @@ function renderSkipByOrder() {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const svg = box.append("svg").attr("width", W).attr("height", H);
+  const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
   const x = d3.scalePoint().domain(curOrder.map(d => d.label)).range([20, iw - 20]);
@@ -7896,10 +7936,10 @@ async function init() {
       ],
       "campfire_snowball": {
         "first_smith": {
-          "runs": 466,
+          "runs": 465,
           "win_rate": 24.5,
-          "later_heal_rate": 42.7,
-          "later_rests": 2222
+          "later_heal_rate": 42.6,
+          "later_rests": 2218
         },
         "first_heal": {
           "runs": 245,
@@ -16859,10 +16899,10 @@ async function init() {
           "later_rests": 2111
         },
         "first_heal": {
-          "runs": 195,
-          "win_rate": 8.7,
-          "later_heal_rate": 57.7,
-          "later_rests": 690
+          "runs": 194,
+          "win_rate": 8.8,
+          "later_heal_rate": 58.0,
+          "later_rests": 683
         }
       },
       "card_min_offer": 50,
@@ -21237,10 +21277,10 @@ async function init() {
           "later_rests": 1977
         },
         "first_heal": {
-          "runs": 202,
-          "win_rate": 8.9,
-          "later_heal_rate": 55.6,
-          "later_rests": 709
+          "runs": 201,
+          "win_rate": 9.0,
+          "later_heal_rate": 55.5,
+          "later_rests": 708
         }
       },
       "card_min_offer": 50,
@@ -34795,10 +34835,10 @@ async function init() {
       ],
       "campfire_snowball": {
         "first_smith": {
-          "runs": 460,
+          "runs": 459,
           "win_rate": 27.0,
           "later_heal_rate": 36.5,
-          "later_rests": 2286
+          "later_rests": 2283
         },
         "first_heal": {
           "runs": 130,
@@ -39682,14 +39722,14 @@ async function init() {
       ],
       "campfire_snowball": {
         "first_smith": {
-          "runs": 527,
-          "win_rate": 26.2,
+          "runs": 526,
+          "win_rate": 26.0,
           "later_heal_rate": 37.3,
-          "later_rests": 2603
+          "later_rests": 2600
         },
         "first_heal": {
-          "runs": 142,
-          "win_rate": 11.3,
+          "runs": 140,
+          "win_rate": 10.7,
           "later_heal_rate": 54.8,
           "later_rests": 542
         }

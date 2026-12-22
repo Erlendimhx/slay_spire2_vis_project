@@ -204,6 +204,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin-top: 6px;
       padding-top: 6px;
       border-top: 1px dashed #253447;
@@ -218,6 +219,8 @@
       font-size: 0.73rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-xs:hover { border-color: var(--green); color: var(--text); }
@@ -580,42 +583,42 @@
     <div class="side-sec-title">分析视图导航</div>
     <nav class="nav-list" id="navList">
       <button class="nav-btn active" data-tab="overview">
-        <span>总览 · 综合舒适度</span><span class="nav-tag">0~100</span>
+        <span>总览 · 综合体验分</span><span class="nav-tag">0~100</span>
       </button>
       <button class="nav-btn" data-tab="sankey">
-        <span>路径流 · 单局桑基图</span><span class="nav-tag" id="navSankeyTag">全量</span>
+        <span>路径流 · 单局走向</span><span class="nav-tag" id="navSankeyTag">全量</span>
       </button>
       <button class="nav-btn" data-tab="weak">
-        <span>1. 弱怪池战损</span><span class="nav-tag">同口径带</span>
+        <span>1. 一层小怪掉血</span><span class="nav-tag">角色对比</span>
       </button>
       <button class="nav-btn" data-tab="wipe">
-        <span>2. 三层高血暴毙</span><span class="nav-tag">95% CI</span>
+        <span>2. 三层满血翻车</span><span class="nav-tag">Boss战</span>
       </button>
       <button class="nav-btn" data-tab="smith">
-        <span>3. 一层火堆锻造</span><span class="nav-tag">分组对照</span>
+        <span>3. 一层火堆敲牌</span><span class="nav-tag">敲牌/睡觉</span>
       </button>
       <button class="nav-btn" data-tab="skip">
-        <span>4. 一层第4抓起跳过</span><span class="nav-tag">卡牌拆解</span>
+        <span>4. 一层中后期跳牌</span><span class="nav-tag">卡牌榜</span>
       </button>
     </nav>
 
-    <div class="side-sec-title">当前聚焦版本</div>
+    <div class="side-sec-title">当前查看版本</div>
     <select id="versionSelect" class="ver-select"></select>
-    <div class="ver-hint">仅控制带“随版本联动”绿标的明细图表</div>
+    <div class="ver-hint">切换后，下方带绿标的详情图会跟着变</div>
 
     <div class="side-sec-title">
-      <span>舒适度公式与权重控制台</span>
+      <span>综合分权重控制台</span>
       <span class="ctrl-scope-badge" id="ctrlScopeBadge">总览生效</span>
     </div>
     <div class="control-box" id="controlBox">
       <div class="mode-switch">
-        <button class="mode-btn active" id="scaleFixedBtn">固定标尺(稳健)</button>
-        <button class="mode-btn" id="scaleRelBtn">相对极差标尺</button>
+        <button class="mode-btn active" id="scaleFixedBtn">统一评分尺</button>
+        <button class="mode-btn" id="scaleRelBtn">版本内对比尺</button>
       </div>
 
       <div class="slider-item">
         <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--green)"></span>弱怪低损</span>
+          <span class="slider-label"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
           <span class="slider-val" id="pct-weak">25%</span>
         </div>
         <input type="range" id="w-weak" min="0" max="3" step="0.1" value="1" />
@@ -623,7 +626,7 @@
 
       <div class="slider-item">
         <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--amber)"></span>三层防暴毙</span>
+          <span class="slider-label"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
           <span class="slider-val" id="pct-wipe">25%</span>
         </div>
         <input type="range" id="w-wipe" min="0" max="3" step="0.1" value="1" />
@@ -631,7 +634,7 @@
 
       <div class="slider-item">
         <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--blue)"></span>一层火堆锻造</span>
+          <span class="slider-label"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
           <span class="slider-val" id="pct-smith">25%</span>
         </div>
         <input type="range" id="w-smith" min="0" max="3" step="0.1" value="1" />
@@ -639,21 +642,21 @@
 
       <div class="slider-item">
         <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--purple)"></span>一层第4抓起流畅</span>
+          <span class="slider-label"><span class="swatch" style="background:var(--purple)"></span>一层选牌顺手度</span>
           <span class="slider-val" id="pct-skip">25%</span>
         </div>
         <input type="range" id="w-skip" min="0" max="3" step="0.1" value="1" />
       </div>
 
       <div class="reset-row">
-        <span style="font-size:0.7rem;color:var(--green);" id="weightSumHint">自动归一化 · 合计 100%</span>
+        <span style="font-size:0.68rem;color:var(--green);line-height:1.3;" id="weightSumHint">拖动滑块自动按比例换算（共100%）</span>
         <button class="btn-xs" id="resetWeightsBtn">重置等权</button>
       </div>
     </div>
 
     <div class="side-footer" id="sideFooter">
-      数据源：Spire Codex 公开数据集<br/>
-      口径：A10 单人标准局
+      数据来源：Spire Codex 公开对局<br/>
+      样本口径：A10 单人标准局
     </div>
   </aside>
 
@@ -668,27 +671,28 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              A10 通关率（上轨）与综合舒适度 0～100 堆叠拆解（下轨）
+              猎人 A10 胜率走势（上）与综合体验分拆解（下）
               <span class="scope-tag dyn-ver-scope">跨版本对比</span>
             </div>
-            <div class="card-sub">上下双轨共享版本横轴；上轨浅带为 95% Wilson 置信区间，点击任意版本可联动下方画像与明细</div>
+            <div class="card-sub">上半看胜率（浅带为统计误差范围），下半看四项体验得分合计；点击任意版本查看下方详情</div>
           </div>
           <div class="card-actions">
-            <span class="info-trigger" tabindex="0">ⓘ 标尺与公式说明
+            <span class="info-trigger" tabindex="0">ⓘ 口径说明
               <div class="info-popover">
-                <strong>固定机制标尺（默认）：</strong><br/>
-                弱怪均伤 [1.5, 5.5]血、高血暴毙 [0%, 60%]、一层锻造 [35%, 75%]、第4抓起跳过 [5%, 30%]。<br/><br/>
-                权重滑块实时自动归一化，合计恒为 100%；支持一键切换至相对极差标尺做敏感性对照。
+                <strong>统一评分尺（默认，固定机制标尺）：</strong><br/>
+                一层小怪均伤 [1.5, 5.5]血、高血进三层Boss翻车率 [0%, 60%]、一层敲牌率 [35%, 75%]、第4抓起跳牌率 [5%, 30%]，线性映射至 0～100 分。<br/><br/>
+                <strong>版本内对比尺（相对极差标尺）：</strong>按各版本实测极值外扩 20% 映射，便于做版本间敏感性对照。<br/><br/>
+                <strong>统计说明：</strong>上轨浅带为 95% Wilson 置信区间；左侧四项滑块实时自动归一化，合计恒为 100%。
               </div>
             </span>
           </div>
         </div>
         <div class="legend-bar">
-          <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>上轨：A10 通关率 ± 95% CI</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>弱怪低损</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>三层防暴毙</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>一层火堆锻造</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>一层第4抓起流畅</span>
+          <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>上：A10 胜率（浅带为误差范围）</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>选牌顺手度</span>
         </div>
         <div class="chart-wrap" id="chart-overview-main"></div>
       </div>
@@ -698,10 +702,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                四维舒适度画像与公式实时拆解
+                四项体验画像与综合分拆解
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">左图按面积比例呈现四维子分与跨版本均值（点击扇形可进入对应板块），右图展示线性子分条与公式代入</div>
+              <div class="card-sub">左图按面积展示四项得分与跨版本均线（点扇形直达对应板块），右图列出实时加权算式</div>
             </div>
           </div>
           <div class="rose-formula-grid">
@@ -714,10 +718,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                四维原始指标速览与起止走势
+                四项核心体验速览与走势
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">迷你折线标出 <span class="dyn-ver-range">首版 → 末版</span> 起止数值与优化方向，点击卡片进入对应微观板块</div>
+              <div class="card-sub">小折线展示 <span class="dyn-ver-range">首版 → 末版</span> 起止变化，点击任意卡片进入对应详情</div>
             </div>
           </div>
           <div class="kpi-grid-2x2" id="kpiGrid"></div>
@@ -731,19 +735,19 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              单局路径流向桑基图：<span id="sankeyScopeTitle">全量汇总</span>
+              单局走向追踪：<span id="sankeyScopeTitle">全量汇总</span>
             </div>
-            <div class="card-sub">按单局时间轴串联四阶段状态；默认高亮高损开局路径，悬停流带查看占比，点击任意节点可锁定高亮</div>
+            <div class="card-sub">追踪每一局从开局掉血、第一个火堆、一层选牌到最终结局的走向；默认标红“前期大掉血”对局，点击任意方块可锁定路径</div>
           </div>
           <div class="card-actions">
             <button class="btn-xs active" id="btnSankeyAll">全量汇总</button>
-            <button class="btn-xs" id="btnSankeyVer">仅当前版本 (<span class="cur-ver"></span>)</button>
-            <button class="btn-xs" id="btnSankeyEndgame">仅看三层决战局</button>
-            <button class="btn-xs active" id="btnSankeyHiWeak">高亮：高损开局</button>
+            <button class="btn-xs" id="btnSankeyVer">仅看本版 (<span class="cur-ver"></span>)</button>
+            <button class="btn-xs" id="btnSankeyEndgame">只看打到三层Boss的局</button>
+            <button class="btn-xs active" id="btnSankeyHiWeak">标红：前期大掉血</button>
             <span class="info-trigger" tabindex="0">ⓘ 口径说明
               <div class="info-popover" id="sankeyPopoverText">
-                <strong>全量流量守恒：</strong>四列节点加总均等于当前视图样本总量，流带按统一比例尺等厚绘制。<br/><br/>
-                切换“仅看三层决战局”时，下方 3 张关联洞察卡同步反映该子集的实时统计。
+                <strong>全量流量守恒：</strong>四列节点加总均等于当前视图样本总量，流带按统一流量比例尺等厚绘制。<br/><br/>
+                <strong>观察性说明：</strong>各阶段流向反映观察性关联，受前期血量与构筑成型度等混杂因素影响；切换“只看打到三层Boss的局”后，下方 3 张结论卡会同步更新。
               </div>
             </span>
           </div>
@@ -760,13 +764,19 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层弱怪池单战均伤：猎人 vs 老4角色加权基准带
+                一层前3场小怪平均掉血：猎人 vs 其他4位老角色
                 <span class="scope-tag dyn-ver-scope">跨版本对比</span>
               </div>
-              <div class="card-sub">老4角色基线按同口径 A10 遭遇场次加权计算，灰带为四位老角色的均伤极值范围</div>
+              <div class="card-sub">灰带为其他4位老角色的掉血区间，灰线为他们的综合均值；点击版本切换右侧详情</div>
             </div>
             <div class="card-actions">
               <button class="btn-xs" id="btnToggleFool">叠加“愚者”对照</button>
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>同口径按场次加权：</strong>灰线为铁甲战士、故障机器人、亡灵契约师、储君 4 位老角色在 A10 单人标准局中的一层弱怪池加权均伤，已通过官方角色白名单过滤 Mod 角色。<br/><br/>
+                  <strong>为何剥离“愚者”：</strong>新角色愚者自 v0.113.x 登场且弱怪掉血偏低，若直接混入会造成构成偏差、人为拉低后三版基准线；可点左侧按钮单独叠加对照。
+                </div>
+              </span>
             </div>
           </div>
           <div class="legend-bar" id="weakTrendLegend"></div>
@@ -777,16 +787,23 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                单局弱怪池累计掉血镜像点阵分布（通关 vs 战败）
+                单局一层打小怪总掉血分布（上：通关局 / 下：战败局）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="beeswarmSub">按整数掉血分桶上下镜像排布（等比抽样展示），白线标出两组中位数</div>
+              <div class="card-sub" id="beeswarmSub">每个点代表一局，白线是中位数，黄线右面是开局掉血 ≥15 的坐牢局</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>镜像点阵与等比抽样：</strong>为避免 800 局点阵过密重叠，按总掉血与胜负分层等比抽样展示（每版约 220 局），上下轨采用统一纵轴比例尺镜像排布，完整保留分布形态与中位数。
+                </div>
+              </span>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>上轨：通关对局</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>下轨：战败对局</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>15血高压线</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>上：通关局</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>下：战败局</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>15血坐牢线</span>
             <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>各组中位数</span>
           </div>
           <div class="chart-wrap" id="chart-weak-beeswarm"></div>
@@ -798,10 +815,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                官方角色同口径弱怪战损排行
+                各官方角色一层打小怪平均掉血排行
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">仅统计官方角色，对比 A10 单人标准局一层弱怪池单战平均掉血</div>
+              <div class="card-sub">同为 A10 单人标准局，柱子越短说明打前3场小怪越省血</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-weak-chars"></div>
@@ -811,10 +828,10 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                分弱怪单战平均掉血排行（附单场极值）
+                一层各小怪平均掉血排行（附单场最多掉血）
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">横轴比较各弱怪单战均伤，右侧标注样本中的单场最高掉血与遭遇场次</div>
+              <div class="card-sub">柱子越长代表平均越疼，右侧标出样本里单场最多掉血与遇到次数</div>
             </div>
           </div>
           <div class="chart-wrap" id="chart-weak-encounters"></div>
@@ -829,16 +846,24 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                ≥80% 高血量进三层 Boss 暴毙率（含 95% Wilson CI）
+                满血状态（≥80%）进三层 Boss 还是翻车了多少？
                 <span class="scope-tag dyn-ver-scope">跨版本对比</span>
               </div>
-              <div class="card-sub">分母为 ≥80% 血量进三层 Boss 的有效完赛局数 n（分子与分母均已剔除中途放弃局，见横轴第二行）</div>
+              <div class="card-sub">竖线是统计误差范围，横轴下方 n 为高血进 Boss 的有效局数（已排除中途放弃局）</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>95% Wilson 置信区间：</strong>黄色竖线代表二项比例的 95% Wilson 置信区间，用来衡量单版本高血进场样本量（n ≈ 115～168 局）下的抽样误差。<br/><br/>
+                  <strong>筛选口径：</strong>以进入三层首个 Boss 房前一层的剩余血量 ≥80% 界定高血状态，分子与分母均已剔除中途主动放弃的对局。
+                </div>
+              </span>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>高血暴毙率</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>95% Wilson 置信区间</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red);border:2px solid #fff;"></span>白边 = 当前聚焦版本</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>满血翻车率</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>统计误差范围</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red);border:2px solid #fff;"></span>白边 = 当前查看版本</span>
           </div>
           <div class="chart-wrap" id="chart-wipe-trend"></div>
         </div>
@@ -847,10 +872,17 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                进三层 Boss 前血量分布（箱线图 + 半透明散点）
+                进三层 Boss 前血量分布对比
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">展示 Q1~Q3 箱体、中位线与 1.5×IQR 须线（悬停箱体查看分位数），单列“Boss房中途放弃”组</div>
+              <div class="card-sub">方框代表中间一半对局的血量范围，白线是中位数，蓝色区域为 ≥80% 健康血线</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>箱线图统计定义：</strong>方框为四分位距（Q1～Q3），白线为中位数，左右须线按 1.5×IQR 规则延伸；背景半透明圆点为抽样单局血量，悬停方框可查看具体分位数。“Boss房中途放弃”单列展示，不计入左侧翻车率。
+                </div>
+              </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-wipe-entries"></div>
@@ -861,14 +893,14 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              三层 Boss 战败结构堆叠对比：高血暴毙 vs 残血战败
+              哪些三层 Boss 最容易把高血猎人送走？
               <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
             </div>
-            <div class="card-sub">右侧标注“高血暴毙 / 该 Boss 总战败局数 (占比)”，分母为三层 Boss 总战败数</div>
+            <div class="card-sub">红色为 ≥80% 满血翻车，灰色为残血战败；右侧标出“满血翻车 / 该 Boss 总翻车 (占比)”</div>
           </div>
         </div>
         <div class="legend-bar">
-          <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>≥80% 高血暴毙局数</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>≥80% 满血翻车局数</span>
           <span class="legend-item"><span class="swatch" style="background:#475569"></span>低于 80% 残血战败局数</span>
         </div>
         <div class="chart-wrap" id="chart-wipe-bosses"></div>
@@ -882,16 +914,16 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层火堆决策结构演变：锻造 vs 休息（100% 堆叠）
+                一层火堆都在干嘛：敲牌 vs 睡觉
                 <span class="scope-tag dyn-ver-scope">跨版本对比</span>
               </div>
-              <div class="card-sub" id="smithTrendSub">白色虚线为 50% 分水岭，对比各版本一层火堆锻造与休息的比例演变</div>
+              <div class="card-sub" id="smithTrendSub">白色虚线为 50% 分水岭，对比各版本一层火堆敲牌与睡觉的比例变化</div>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>锻造 (SMITH)</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>休息 (HEAL)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#ffffff;border-top:2px dashed #ffffff;height:0;"></span>50% 均衡线</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>敲牌 (锻造)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>睡觉 (休息)</span>
+            <span class="legend-item"><span class="legend-line" style="background:#ffffff;border-top:2px dashed #ffffff;height:0;"></span>50% 分水岭</span>
           </div>
           <div class="chart-wrap" id="chart-smith-trend"></div>
         </div>
@@ -900,10 +932,17 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层首火堆决策分组对照：后续休息率与通关率
+                第一个火堆“敲牌”还是“睡觉”，结局差多少？
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">观察性分组对比（含前期血量与牌运差异），呈现一层首火堆抉择与后续滚雪球走势的关联</div>
+              <div class="card-sub">这不只是火堆选择的影响，也反映了前期血量与牌运的滚雪球效应</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>观察性分组与混杂因素：</strong>前期打怪掉血少、发牌顺的对局更有资本在第一个火堆选择敲牌，而前期残血的对局往往被迫睡觉。此处呈现的是观察性分组关联与后续滚雪球走势，并非单纯因果效应。
+                </div>
+              </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-smith-snowball"></div>
@@ -914,15 +953,15 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              跨版本分组对照：一层首火堆锻造组 vs 休息组通关率哑铃图
+              各版本对比：首火堆敲牌组 vs 睡觉组胜率差
               <span class="scope-tag dyn-ver-scope">跨版本对比</span>
             </div>
-            <div class="card-sub">差值按方向着色（绿 = 锻造组占优，红 = 休息组占优），统一按“锻造 vs 休息”顺序标注</div>
+            <div class="card-sub">绿色代表敲牌组胜率更高，红色代表睡觉组胜率更高，右侧括号显示两组胜率差值</div>
           </div>
         </div>
         <div class="legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>一层首火堆锻造组胜率</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>一层首火堆休息组胜率</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>首火堆敲牌组胜率</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>首火堆睡觉组胜率</span>
         </div>
         <div class="chart-wrap" id="chart-smith-dumbbell"></div>
       </div>
@@ -935,15 +974,15 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                A10 胜率（上轨）与一层第4抓起跳过率（下轨 · 同刻度）
+                A10 胜率（上）与一层中后期跳牌率（下）
                 <span class="scope-tag dyn-ver-scope">跨版本对比</span>
               </div>
-              <div class="card-sub">上下双轨采用统一百分比刻度；点击任意版本圆点或柱子均可联动右侧与下方详情</div>
+              <div class="card-sub">上下采用同一套百分比刻度方便对照；点击任意版本圆点或柱子查看右侧卡牌榜</div>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="legend-line" style="background:var(--green)"></span>上轨：A10 通关率 ± 95% CI</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>下轨：一层第4抓起跳过率 ± 95% CI</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--green)"></span>上：A10 胜率（浅带为误差范围）</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>下：一层中后期跳牌率（白线为误差范围）</span>
           </div>
           <div class="chart-wrap" id="chart-skip-trend"></div>
         </div>
@@ -952,10 +991,17 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层第4抓起最常拒抓 Top 12 卡牌（按 Wilson 下界排序）
+                一层中后期大家最不想抓的 Top 12 牌
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="skipCardSub">按 95% Wilson 置信下界排序；右侧括号为 (拒抓次/出现次)</div>
+              <div class="card-sub" id="skipCardSub">已过滤出现次数过少的冷门牌，按稳健拒抓表现排序（白线为误差范围）；括号为 (拒X/Y)</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>稳健排序方法：</strong>仅纳入一层第 4 抓起出现次数达标的卡牌（通常 ≥50 次），按 <strong>95% Wilson 置信下界</strong>排序以压制小样本偶然极值；白线为 95% Wilson 置信区间，悬停单行可查看完整统计值。
+                </div>
+              </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-skip-cards"></div>
@@ -967,16 +1013,16 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                口径说明：一层按选牌顺位（第1抓 → 第7+抓）跳过率曲线
+                为什么从第 4 次选牌开始算跳牌率？
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">跳过率随抓牌推进平滑递增；结合一层前 3 场弱怪基础补牌节奏，本报告约定以第 4 抓起作为截断口径</div>
+              <div class="card-sub">前 3 场小怪大家基本见牌就拿来渡过前期，从第 4 抓起跳过率稳定上升，因此以第 4 抓为界</div>
             </div>
           </div>
           <div class="legend-bar">
             <span class="legend-item"><span class="legend-line" style="background:var(--purple)"></span>当前版本 (<span class="cur-ver"></span>)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>跨版本全量均值</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>约定口径截断线 (第4抓起)</span>
+            <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>跨版本平均线</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>统计分界线（第4抓起）</span>
           </div>
           <div class="chart-wrap" id="chart-skip-order"></div>
         </div>
@@ -985,10 +1031,17 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层第4抓起最受青睐 Top 12 必抓卡牌（按 Wilson 下界排序）
+                一层中后期大家最抢着抓的 Top 12 牌
                 <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="pickCardSub">与上方拒抓榜镜像对照；右侧括号为 (抓取次/出现次)</div>
+              <div class="card-sub" id="pickCardSub">已过滤出现次数过少的冷门牌，按稳健抓取表现排序（白线为误差范围）；括号为 (抓X/Y)</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+                <div class="info-popover">
+                  <strong>稳健排序方法：</strong>与上方拒抓榜同口径镜像对照，按 <strong>95% Wilson 置信下界</strong>排序以排除小样本偶然极值；白线为 95% Wilson 置信区间，悬停单行可查看完整数据。
+                </div>
+              </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-pick-cards"></div>
@@ -1003,17 +1056,17 @@
 
 <script>
 const FIXED_BOUNDS = {
-  weak:  { low: 1.5, high: 5.5, sign: -1, label: "弱怪低损" },
-  wipe:  { low: 0.0, high: 60.0, sign: -1, label: "三层防暴毙" },
-  smith: { low: 35.0, high: 75.0, sign: +1, label: "火堆锻造" },
-  skip:  { low: 5.0, high: 30.0, sign: -1, label: "第4抓起流畅" }
+  weak:  { low: 1.5, high: 5.5, sign: -1, label: "一层少掉血" },
+  wipe:  { low: 0.0, high: 60.0, sign: -1, label: "三层防翻车" },
+  smith: { low: 35.0, high: 75.0, sign: +1, label: "一层多敲牌" },
+  skip:  { low: 5.0, high: 30.0, sign: -1, label: "选牌顺手度" }
 };
 
 const DIM_META = [
-  { key: "weak",  label: "弱怪低损",   shortLabel: "弱怪低损",   field: "sample_weak_dmg",       color: "#34d399", unit: "血" },
-  { key: "wipe",  label: "三层防暴毙", shortLabel: "三层防暴毙", field: "act3_high_hp_wipe_rate", color: "#fbbf24", unit: "%" },
-  { key: "smith", label: "火堆锻造",   shortLabel: "火堆锻造",   field: "act1_smith_rate",       color: "#60a5fa", unit: "%" },
-  { key: "skip",  label: "第4抓起流畅", shortLabel: "选牌流畅",   field: "act1_late_skip_rate",   color: "#a78bfa", unit: "%" }
+  { key: "weak",  label: "一层少掉血", shortLabel: "一层少掉血", field: "sample_weak_dmg",       color: "#34d399", unit: "血" },
+  { key: "wipe",  label: "三层防翻车", shortLabel: "三层防翻车", field: "act3_high_hp_wipe_rate", color: "#fbbf24", unit: "%" },
+  { key: "smith", label: "一层多敲牌", shortLabel: "一层多敲牌", field: "act1_smith_rate",       color: "#60a5fa", unit: "%" },
+  { key: "skip",  label: "选牌顺手度", shortLabel: "选牌顺手",   field: "act1_late_skip_rate",   color: "#a78bfa", unit: "%" }
 ];
 
 const AppState = {
@@ -1222,7 +1275,7 @@ function updateWeightUI() {
   const pcts = getDisplayWeightPcts();
   DIM_META.forEach(dm => { d3.select(`#pct-${dm.key}`).text(`${pcts[dm.key]}%`); });
   const sum = Object.values(pcts).reduce((a, b) => a + b, 0);
-  d3.select("#weightSumHint").text(`自动归一化 · 合计 ${sum}%`);
+  d3.select("#weightSumHint").text(`拖动滑块自动按比例换算（共${sum}%）`);
 }
 
 function updateControlBoxState() {
@@ -1230,7 +1283,7 @@ function updateControlBoxState() {
   d3.select("#controlBox").classed("inactive", !isOverview);
   d3.select("#ctrlScopeBadge")
     .classed("off", !isOverview)
-    .text(isOverview ? "总览生效" : "仅作用于总览页");
+    .text(isOverview ? "总览生效" : "仅总览页生效");
 }
 
 function selectBuild(ver) {
@@ -1473,9 +1526,9 @@ function renderOverviewRoseAndFormula() {
   const vCnt = AppState.data.meta.version_count;
   svg.append("text").attr("x", W / 2).attr("y", H - 4).attr("text-anchor", "middle")
     .attr("fill", "#8a9cb2").attr("font-size", 10)
-    .text(`扇形面积正比于子分  |  白虚线弧 = ${vCnt}版本均值`);
+    .text(`扇形面积代表得分高低  |  白虚线弧 = ${vCnt}版本均值`);
 
-  const scaleTag = AppState.scaleMode === "fixed" ? "固定机制标尺" : "相对极差标尺";
+  const scaleTag = AppState.scaleMode === "fixed" ? "统一评分尺" : "版本内对比尺";
   const barsHtml = DIM_META.map(dm => {
     const s = bd.scores[dm.key];
     const avg = avgScores[dm.key];
@@ -1498,8 +1551,8 @@ function renderOverviewRoseAndFormula() {
     </div>
     <div class="subscore-bars">${barsHtml}</div>
     <div class="formula-eq">
-      GCI = ${eqParts[0]} + ${eqParts[1]}<br/>
-      &nbsp;&nbsp;&nbsp;&nbsp;+ ${eqParts[2]} + ${eqParts[3]} = <strong style="color:#fff;">${fmt1(bd.total)}分</strong>
+      综合分 = ${eqParts[0]} + ${eqParts[1]}<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ ${eqParts[2]} + ${eqParts[3]} = <strong style="color:#fff;">${fmt1(bd.total)}分</strong>
     </div>
   `);
 }
@@ -1510,28 +1563,28 @@ function renderKpiTiles() {
   const first = summary[0], last = summary[summary.length - 1];
 
   const baseMeta = cur.other4_weak_dmg != null
-    ? `老4角加权均值 ${cur.other4_weak_dmg} 血 | ≥15血占 ${fmt1(cur.weak_15plus_rate)}%`
-    : `单局总掉血 ${cur.sample_weak_total_dmg ?? "-"} 血 | ≥15血占 ${fmt1(cur.weak_15plus_rate)}%`;
+    ? `其他4位老角色均值 ${cur.other4_weak_dmg} 血 | ≥15血坐牢局占 ${fmt1(cur.weak_15plus_rate)}%`
+    : `单局总掉血 ${cur.sample_weak_total_dmg ?? "-"} 血 | ≥15血坐牢局占 ${fmt1(cur.weak_15plus_rate)}%`;
 
   const cfgs = [
     {
-      tab: "weak", label: "1. 弱怪单战均伤", dir: "↓越低越优", color: "#34d399", field: "sample_weak_dmg", unit: "血",
+      tab: "weak", label: "1. 一层打小怪掉血", dir: "越低越舒服", color: "#34d399", field: "sample_weak_dmg", unit: "血",
       val: `${cur.sample_weak_dmg} 血`, meta: baseMeta
     },
     {
-      tab: "wipe", label: "2. 三层高血暴毙", dir: "↓越低越优", color: "#fbbf24", field: "act3_high_hp_wipe_rate", unit: "%",
+      tab: "wipe", label: "2. 高血进三层Boss翻车率", dir: "越低越舒服", color: "#fbbf24", field: "act3_high_hp_wipe_rate", unit: "%",
       val: `${fmt1(cur.act3_high_hp_wipe_rate)}%`,
-      meta: `暴毙 ${cur.act3_high_hp_wipes}/${cur.act3_high_hp_entries} 局 (≥80%血有效局)`
+      meta: `翻车 ${cur.act3_high_hp_wipes}/${cur.act3_high_hp_entries} 局（≥80%血有效完赛）`
     },
     {
-      tab: "smith", label: "3. 一层火堆锻造", dir: "↑越高越优", color: "#60a5fa", field: "act1_smith_rate", unit: "%",
+      tab: "smith", label: "3. 一层火堆敲牌率", dir: "越高越舒服", color: "#60a5fa", field: "act1_smith_rate", unit: "%",
       val: `${fmt1(cur.act1_smith_rate)}%`,
-      meta: `锻造 ${cur.act1_smith_cnt} 次 / 休息 ${cur.act1_heal_cnt} 次`
+      meta: `敲牌 ${cur.act1_smith_cnt} 次 / 睡觉 ${cur.act1_heal_cnt} 次`
     },
     {
-      tab: "skip", label: "4. 一层第4抓起跳过", dir: "↓越低越优", color: "#a78bfa", field: "act1_late_skip_rate", unit: "%",
+      tab: "skip", label: "4. 一层中后期跳牌率", dir: "越低越舒服", color: "#a78bfa", field: "act1_late_skip_rate", unit: "%",
       val: `${fmt1(cur.act1_late_skip_rate)}%`,
-      meta: `跳过 ${cur.act1_late_skips}/${cur.act1_late_rewards} 次战斗选牌`
+      meta: `跳过 ${cur.act1_late_skips}/${cur.act1_late_rewards} 次选牌（第4抓起）`
     }
   ];
 
@@ -1609,8 +1662,8 @@ function renderSankeyTab() {
   const vCnt = AppState.data.meta.version_count;
   const scopeLabel = AppState.sankeyScope === "all" ? `全 ${vCnt} 版本汇总` : `${AppState.selectedBuild} 单版本`;
   const modeLabel = AppState.sankeyEndgame
-    ? `三层决战局 (${totalFlow.toLocaleString()} 局)`
-    : `全量对局 (${totalFlow.toLocaleString()} 局)`;
+    ? `打到三层Boss的局 (${totalFlow.toLocaleString()} 局)`
+    : `全部对局 (${totalFlow.toLocaleString()} 局)`;
   d3.select("#sankeyScopeTitle").text(`${scopeLabel} · ${modeLabel}`);
 
   // 提高最小坐标宽并按比例收紧左右边距，中等视口下胶囊不会压到下一列节点柱
@@ -1624,7 +1677,7 @@ function renderSankeyTab() {
   const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const stageTitles = ["① 一层弱怪战损", "② 一层首火堆抉择", "③ 一层第4抓起跳过", "④ 最终结局"];
+  const stageTitles = ["① 开局小怪掉血", "② 第一个火堆", "③ 一层中后期跳牌", "④ 最终结局"];
   const nodeColors = {
     w_low: "#34d399", w_mid: "#fbbf24", w_high: "#f87171", w_none: "#64748b",
     r_smith: "#34d399", r_heal: "#f87171", r_none: "#64748b",
@@ -1822,35 +1875,35 @@ function renderSankeyTab() {
     : (AppState.sankeyEndgame ? AppState.data.overall_sankey_endgame : AppState.data.overall_sankey);
   const altSt = calcStats(altPayload);
 
-  const filterBadge = AppState.sankeyEndgame ? `${scopeLabel} · 三层决战局` : scopeLabel;
+  const filterBadge = AppState.sankeyEndgame ? `${scopeLabel} · 打到三层Boss的局` : scopeLabel;
   const otherHint = AppState.sankeyScope === "all"
-    ? `当前聚焦版本 ${AppState.selectedBuild} 为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`
+    ? `当前查看版本 ${AppState.selectedBuild} 为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`
     : `全 ${vCnt} 版本汇总为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`;
 
   const highSkipHigher = activeSt.highSkipWin === "-" || activeSt.lowSkipWin === "-"
     || Number(activeSt.highSkipWin) >= Number(activeSt.lowSkipWin);
   const skipCardTitle = highSkipHigher
-    ? `反直觉发现 ②：第4抓起高跳过组 vs 低跳过组通关率（${filterBadge}）`
-    : `分组对照 ②：第4抓起高跳过组 vs 低跳过组通关率（${filterBadge}）`;
+    ? `② 跳牌多反而胜率更高？（${filterBadge}）`
+    : `② 这一组里，跳牌多胜率略低（${filterBadge}）`;
   const skipCardSub = highSkipHigher
-    ? "高跳过组胜率反而更高，提示“卡组已成型/高手主动控牌库厚度”的强混杂效应，不能直接等同于卡手。"
-    : "该子集下低跳过组胜率略高，但受卡组前期补牌与成型度混杂影响，仍不能将跳过率简单等同于卡手。";
+    ? "跳牌多不一定是发牌员搞心态，很多时候是因为卡组已经成型或老玩家主动精简牌库、不乱拿废牌（受构筑成型度混杂影响）。"
+    : "在当前筛选子集里，多拿牌过渡的对局胜率稍占上风；但跳牌仍同时混杂着“牌池不顺”与“主动控牌库厚度”两种情况。";
 
   d3.select("#sankeyInsights").html(`
     <div class="stat-strip-card">
-      <div class="stat-strip-label">关联路径 ①：弱怪高损组 vs 低损组首火堆休息率（${filterBadge}）</div>
-      <div class="stat-strip-val" style="color:var(--red);">${activeSt.highHeal}% <span style="font-size:0.84rem;color:var(--muted);">vs 低损组 ${activeSt.lowHeal}%</span></div>
-      <div class="stat-strip-sub">与当前上方桑基图完全同步；弱怪掉血 ≥15 血的对局在首火堆选择休息的比例显著偏高。</div>
+      <div class="stat-strip-label">① 开局被打残，首火堆有多容易被迫睡觉？（${filterBadge}）</div>
+      <div class="stat-strip-val" style="color:var(--red);">${activeSt.highHeal}% <span style="font-size:0.84rem;color:var(--muted);">vs 低掉血局 ${activeSt.lowHeal}%</span></div>
+      <div class="stat-strip-sub">开局打小怪掉血 ≥15 的局，走到第一个火堆被迫睡觉的比例远高于低掉血局（与上方走势图实时同步）。</div>
     </div>
     <div class="stat-strip-card">
       <div class="stat-strip-label">${skipCardTitle}</div>
-      <div class="stat-strip-val" style="color:var(--purple);">${activeSt.highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳过组 ${activeSt.lowSkipWin}%</span></div>
+      <div class="stat-strip-val" style="color:var(--purple);">${activeSt.highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳牌局 ${activeSt.lowSkipWin}%</span></div>
       <div class="stat-strip-sub">${skipCardSub}</div>
     </div>
     <div class="stat-strip-card">
-      <div class="stat-strip-label">终局结构 ③：三层 Boss 战败中“≥80% 高血翻车”占比（${filterBadge}）</div>
+      <div class="stat-strip-label">③ 死在三层 Boss 的局里，有多少是满血翻车？（${filterBadge}）</div>
       <div class="stat-strip-val" style="color:var(--amber);">${activeSt.share}% <span style="font-size:0.84rem;color:var(--muted);">(${activeSt.hiW}/${activeSt.dead} 局)</span></div>
-      <div class="stat-strip-sub">${otherHint}；分母为三层 Boss 总战败局数，区别于板块 2 的高血进场分母。</div>
+      <div class="stat-strip-sub">${otherHint}；这里算的是“所有死在三层 Boss 的局里满血占几成”，和板块 2 里“满血进门的人有多少翻车”的分母不同。</div>
     </div>
   `);
 }
@@ -1880,7 +1933,7 @@ function renderWeakTrend() {
   const leg = d3.select("#weakTrendLegend").html("");
   leg.append("span").attr("class", "legend-item").html(`<span class="legend-dot" style="background:var(--green)"></span>猎人 (A10)`);
   if (hasOther4) {
-    leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:#94a3b8"></span>老4角色按场次加权均值（灰带为 4 角色极值范围）`);
+    leg.append("span").attr("class", "legend-item").html(`<span class="legend-line" style="background:#94a3b8"></span>其他4位老角色均值（灰带为掉血区间）`);
   }
   if (AppState.showFool && hasFool) {
     leg.append("span").attr("class", "legend-item").html(`<span class="legend-diamond"></span>愚者 (FOOL)`);
@@ -2005,8 +2058,8 @@ function renderWeakMirroredDots() {
   if (!runs.length) { box.append("div").attr("class", "empty-msg").text("暂无单局弱怪掉血数据"); return; }
 
   const totalN = detail.weak_pool_total_n || runs.length;
-  const sampleNote = totalN > runs.length ? `等比抽样 ${runs.length} 局（代表全部 ${totalN} 局）` : `共 ${runs.length} 局`;
-  d3.select("#beeswarmSub").text(`${sampleNote} · 上下轨统一比例尺镜像排布 · ≥15血高压局占 ${fmt1(curRow?.weak_15plus_rate)}%`);
+  const sampleNote = totalN > runs.length ? `（抽样展示 ${runs.length}/${totalN} 局）` : `（共 ${runs.length} 局）`;
+  d3.select("#beeswarmSub").text(`每个点代表一局，白线是中位数，黄线右面是开局掉血 ≥15 的坐牢局（占 ${fmt1(curRow?.weak_15plus_rate)}%）${sampleNote}`);
 
   const W = getWidth("#chart-weak-beeswarm", 380);
   const H = 316;
@@ -2032,7 +2085,7 @@ function renderWeakMirroredDots() {
 
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(8));
   svg.append("text").attr("x", m.left + iw / 2).attr("y", H - 4).attr("text-anchor", "middle")
-    .attr("fill", "#8a9cb2").attr("font-size", 11).text("单局一层弱怪池累计掉血量（HP）");
+    .attr("fill", "#8a9cb2").attr("font-size", 11).text("单局一层打小怪累计掉血（HP）");
 
   g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", midY).attr("y2", midY).attr("stroke", "#33455c");
   g.append("text").attr("x", -8).attr("y", midY * 0.5 + 4).attr("text-anchor", "end")
@@ -2176,9 +2229,9 @@ function renderWeakEncounters() {
     .on("mouseenter", (event, d) => {
       showTip(`
         <div class="tt-title">${d.name}</div>
-        <div class="tt-row"><span class="tt-k">单战平均掉血</span><span class="tt-v" style="color:var(--red)">${d.avg_dmg.toFixed(2)} 血</span></div>
-        <div class="tt-row"><span class="tt-k">单场累计极值</span><span class="tt-v" style="color:var(--amber)">${d.max_dmg} 血 (含鬼抽/多怪)</span></div>
-        <div class="tt-row"><span class="tt-k">抽样遭遇场次</span><span class="tt-v">${d.fights} 场</span></div>
+        <div class="tt-row"><span class="tt-k">单场平均掉血</span><span class="tt-v" style="color:var(--red)">${d.avg_dmg.toFixed(2)} 血</span></div>
+        <div class="tt-row"><span class="tt-k">单场最多掉血</span><span class="tt-v" style="color:var(--amber)">${d.max_dmg} 血 (含鬼抽/多怪)</span></div>
+        <div class="tt-row"><span class="tt-k">样本遇到次数</span><span class="tt-v">${d.fights} 场</span></div>
       `, event);
     })
     .on("mousemove", moveTip)
@@ -2187,7 +2240,7 @@ function renderWeakEncounters() {
   g.selectAll("text.v").data(encs).join("text")
     .attr("x", d => x(d.avg_dmg) + 8).attr("y", d => y(d.name) + y.bandwidth() / 2 + 4)
     .attr("fill", "#e2e8f0").attr("font-size", 11)
-    .text(d => `${d.avg_dmg.toFixed(2)}血  (单场极值${d.max_dmg} · ${d.fights}场)`);
+    .text(d => `${d.avg_dmg.toFixed(2)}血  (最多${d.max_dmg}血 · ${d.fights}场)`);
 }
 
 /* ============================================================
@@ -2249,9 +2302,9 @@ function renderWipeTrend() {
     .on("mouseenter", (event, d) => {
       const ci = d.act3_high_hp_wipe_ci ? `${fmt1(d.act3_high_hp_wipe_ci[0])}% ~ ${fmt1(d.act3_high_hp_wipe_ci[1])}%` : "-";
       showTip(`
-        <div class="tt-title">${d.build_id} · ≥80% 高血暴毙率</div>
-        <div class="tt-row"><span class="tt-k">暴毙率</span><span class="tt-v" style="color:var(--red)">${fmt1(d.act3_high_hp_wipe_rate)}%</span></div>
-        <div class="tt-row"><span class="tt-k">暴毙 / 高血有效完赛</span><span class="tt-v">${d.act3_high_hp_wipes} / ${d.act3_high_hp_entries} 局</span></div>
+        <div class="tt-title">${d.build_id} · ≥80% 满血进三层Boss翻车率</div>
+        <div class="tt-row"><span class="tt-k">满血翻车率</span><span class="tt-v" style="color:var(--red)">${fmt1(d.act3_high_hp_wipe_rate)}%</span></div>
+        <div class="tt-row"><span class="tt-k">翻车 / 高血有效完赛</span><span class="tt-v">${d.act3_high_hp_wipes} / ${d.act3_high_hp_entries} 局</span></div>
         <div class="tt-row"><span class="tt-k">95% Wilson CI</span><span class="tt-v">${ci}</span></div>
       `, event);
     })
@@ -2297,7 +2350,7 @@ function renderWipeEntries() {
   g.append("line").attr("x1", x(80)).attr("x2", x(80)).attr("y1", 0).attr("y2", ih)
     .attr("stroke", "#60a5fa").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.5);
   g.append("text").attr("x", x(80) + 4).attr("y", -8).attr("fill", "#60a5fa").attr("font-size", 10.5).attr("font-weight", 700)
-    .text("≥80% 高血区间");
+    .text("≥80% 健康血线");
 
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickFormat(d => `${d}%`));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y).tickFormat(c => `${c} (${grouped.get(c).length})`));
@@ -2395,8 +2448,8 @@ function renderWipeBosses() {
     const pct = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(1) : "0.0";
     const showBossTip = event => {
       showTip(`
-        <div class="tt-title">${d.name} · 三层 Boss 战败拆解</div>
-        <div class="tt-row"><span class="tt-k">≥80% 高血暴毙</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct}%)</span></div>
+        <div class="tt-title">${d.name} · 三层 Boss 翻车拆解</div>
+        <div class="tt-row"><span class="tt-k">≥80% 满血翻车</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct}%)</span></div>
         <div class="tt-row"><span class="tt-k">低于 80% 残血战败</span><span class="tt-v">${lowW} 局</span></div>
         <div class="tt-row"><span class="tt-k">该 Boss 总战败</span><span class="tt-v">${d.all_wipes} 局</span></div>
       `, event);
@@ -2412,7 +2465,7 @@ function renderWipeBosses() {
 
     g.append("text").attr("x", x(d.all_wipes) + 8).attr("y", by + bh / 2 + 4)
       .attr("fill", "#e2e8f0").attr("font-size", 11.2)
-      .text(`高血 ${d.high_hp_wipes} / 共 ${d.all_wipes} 局 (${pct}%)`);
+      .text(`满血 ${d.high_hp_wipes} / 共 ${d.all_wipes} 局 (${pct}%)`);
   });
 }
 
@@ -2450,9 +2503,9 @@ function renderSmithTrend() {
     const isSel = d.build_id === AppState.selectedBuild;
     const onHover = event => {
       showTip(`
-        <div class="tt-title">${d.build_id} · 一层火堆决策</div>
-        <div class="tt-row"><span class="tt-k">锻造 (SMITH)</span><span class="tt-v" style="color:var(--green)">${fmt1(smith)}% (${d.act1_smith_cnt}次)</span></div>
-        <div class="tt-row"><span class="tt-k">休息 (HEAL)</span><span class="tt-v" style="color:var(--red)">${fmt1(heal)}% (${d.act1_heal_cnt}次)</span></div>
+        <div class="tt-title">${d.build_id} · 一层火堆选择</div>
+        <div class="tt-row"><span class="tt-k">敲牌 (SMITH)</span><span class="tt-v" style="color:var(--green)">${fmt1(smith)}% (${d.act1_smith_cnt}次)</span></div>
+        <div class="tt-row"><span class="tt-k">睡觉 (HEAL)</span><span class="tt-v" style="color:var(--red)">${fmt1(heal)}% (${d.act1_heal_cnt}次)</span></div>
       `, event);
     };
 
@@ -2495,8 +2548,8 @@ function renderSmithSnowball() {
   const fh = sb.first_heal || { runs: 0, win_rate: 0, later_heal_rate: 0, later_rests: 0 };
 
   const groups = [
-    { metric: "后续火堆继续休息率", first_smith: fs.later_heal_rate ?? 0, first_heal: fh.later_heal_rate ?? 0 },
-    { metric: "最终 A10 通关率", first_smith: fs.win_rate ?? 0, first_heal: fh.win_rate ?? 0 }
+    { metric: "后续火堆继续睡觉率", first_smith: fs.later_heal_rate ?? 0, first_heal: fh.later_heal_rate ?? 0 },
+    { metric: "最终 A10 胜率", first_smith: fs.win_rate ?? 0, first_heal: fh.win_rate ?? 0 }
   ];
 
   const W = getWidth("#chart-smith-snowball", 380);
@@ -2527,7 +2580,7 @@ function renderSmithSnowball() {
         .style("cursor", "default")
         .on("mouseenter", event => {
           showTip(`
-            <div class="tt-title">${AppState.selectedBuild} · ${isSmith ? "一层首火堆锻造组" : "一层首火堆休息组"}</div>
+            <div class="tt-title">${AppState.selectedBuild} · ${isSmith ? "首火堆敲牌组" : "首火堆睡觉组"}</div>
             <div class="tt-row"><span class="tt-k">${grp.metric}</span><span class="tt-v" style="color:${isSmith ? "var(--green)" : "var(--red)"}">${fmt1(v)}%</span></div>
             <div class="tt-row"><span class="tt-k">组内对局数</span><span class="tt-v">${src.runs} 局</span></div>
             <div class="tt-row"><span class="tt-k">后续总火堆次</span><span class="tt-v">${src.later_rests ?? "-"} 次</span></div>
@@ -2544,9 +2597,9 @@ function renderSmithSnowball() {
 
   const leg = svg.append("g").attr("transform", `translate(${m.left}, 14)`);
   leg.append("rect").attr("x", 0).attr("y", -8).attr("width", 11).attr("height", 10).attr("rx", 2).attr("fill", "#34d399");
-  leg.append("text").attr("x", 16).attr("y", 1).attr("fill", "#cbd5e1").attr("font-size", 11.2).text(`首火堆锻造 (n=${fs.runs})`);
+  leg.append("text").attr("x", 16).attr("y", 1).attr("fill", "#cbd5e1").attr("font-size", 11.2).text(`首火堆敲牌 (n=${fs.runs})`);
   leg.append("rect").attr("x", 164).attr("y", -8).attr("width", 11).attr("height", 10).attr("rx", 2).attr("fill", "#f87171");
-  leg.append("text").attr("x", 180).attr("y", 1).attr("fill", "#cbd5e1").attr("font-size", 11.2).text(`首火堆休息 (n=${fh.runs})`);
+  leg.append("text").attr("x", 180).attr("y", 1).attr("fill", "#cbd5e1").attr("font-size", 11.2).text(`首火堆睡觉 (n=${fh.runs})`);
 }
 
 function renderSmithDumbbell() {
@@ -2560,10 +2613,10 @@ function renderSmithDumbbell() {
     };
   });
 
-  // 配合 viewBox 将保底宽度提至 620，窄屏下坐标轴仍保留充裕跨度
+  // 配合 viewBox 将保底宽度提至 620，并留足右侧文字空间防截断
   const W = getWidth("#chart-smith-dumbbell", 620);
   const H = Math.max(240, rows.length * 34 + 42);
-  const m = { top: 10, right: 238, bottom: 28, left: 78 };
+  const m = { top: 10, right: 248, bottom: 28, left: 78 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -2585,9 +2638,9 @@ function renderSmithDumbbell() {
     const onHover = event => {
       showTip(`
         <div class="tt-title">${d.build_id} · 一层首火堆胜率差</div>
-        <div class="tt-row"><span class="tt-k">首火堆锻造组</span><span class="tt-v" style="color:var(--green)">${fmt1(d.smithWin)}% (n=${d.smithN})</span></div>
-        <div class="tt-row"><span class="tt-k">首火堆休息组</span><span class="tt-v" style="color:var(--red)">${fmt1(d.healWin)}% (n=${d.healN})</span></div>
-        <div class="tt-row"><span class="tt-k">胜率差 (锻造 - 休息)</span><span class="tt-v" style="color:${dirColor}">${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)} pp</span></div>
+        <div class="tt-row"><span class="tt-k">首火堆敲牌组</span><span class="tt-v" style="color:var(--green)">${fmt1(d.smithWin)}% (n=${d.smithN})</span></div>
+        <div class="tt-row"><span class="tt-k">首火堆睡觉组</span><span class="tt-v" style="color:var(--red)">${fmt1(d.healWin)}% (n=${d.healN})</span></div>
+        <div class="tt-row"><span class="tt-k">胜率差 (敲牌 - 睡觉)</span><span class="tt-v" style="color:${dirColor}">${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)} 个百分点</span></div>
       `, event);
     };
 
@@ -2610,7 +2663,7 @@ function renderSmithDumbbell() {
     const maxX = x(Math.max(d.smithWin, d.healWin));
     g.append("text").attr("x", maxX + 10).attr("y", cy + 4)
       .attr("fill", dirColor).attr("font-size", 11).attr("font-weight", 700)
-      .text(`锻造 ${fmt1(d.smithWin)}% vs 休息 ${fmt1(d.healWin)}% (${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)}pp)`);
+      .text(`敲牌 ${fmt1(d.smithWin)}% vs 睡觉 ${fmt1(d.healWin)}% (${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)}%)`);
   });
 }
 
@@ -2734,9 +2787,9 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
   const cards = detail?.[listKey] || [];
   const minOffer = detail?.card_min_offer || 50;
   if (isSkipRank) {
-    d3.select("#skipCardSub").text(`出现 ≥${minOffer} 次 · 按 95% Wilson 置信下界排序 · 括号为 (拒抓次/出现次)`);
+    d3.select("#skipCardSub").text(`已过滤出现不足 ${minOffer} 次的冷门牌，按稳健拒抓表现排序（白线为误差范围）；括号为 (拒X/Y)`);
   } else {
-    d3.select("#pickCardSub").text(`出现 ≥${minOffer} 次 · 按 95% Wilson 置信下界排序 · 括号为 (抓取次/出现次)`);
+    d3.select("#pickCardSub").text(`已过滤出现不足 ${minOffer} 次的冷门牌，按稳健抓取表现排序（白线为误差范围）；括号为 (抓X/Y)`);
   }
 
   const box = d3.select(selector).html("");
@@ -2847,7 +2900,7 @@ function renderSkipByOrder() {
     g.append("line").attr("x1", cutX).attr("x2", cutX).attr("y1", 0).attr("y2", ih)
       .attr("stroke", "#fbbf24").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.6);
     g.append("text").attr("x", cutX + 6).attr("y", 14).attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700)
-      .text("约定口径：第4抓起统计 →");
+      .text("第4抓起计入跳牌率 →");
   }
 
   g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(""));
@@ -2902,7 +2955,7 @@ function syncDynamicCopy(data) {
   d3.select("#metaModeBadge").text(`A${data.meta.ascension} 单人标准局`);
   d3.select("#navSankeyTag").text(`${totalStr}局`);
   d3.select("#btnSankeyAll").text(`全量 ${totalStr} 局`);
-  d3.select("#sideFooter").html(`数据源：Spire Codex 公开数据集<br/>口径：A${data.meta.ascension} 单人标准局 · ${totalStr} 局`);
+  d3.select("#sideFooter").html(`数据来源：Spire Codex 公开对局<br/>样本口径：A${data.meta.ascension} 单人标准局 · ${totalStr} 局`);
   d3.selectAll(".dyn-ver-scope").text(`${vCnt}版本对比`);
   d3.selectAll(".dyn-ver-range").text(`${firstV} → ${lastV}`);
 
@@ -2912,15 +2965,15 @@ function syncDynamicCopy(data) {
     const minRow = data.summary.reduce((a, b) => (a.act1_smith_rate <= b.act1_smith_rate ? a : b));
     const maxRow = data.summary.reduce((a, b) => (a.act1_smith_rate >= b.act1_smith_rate ? a : b));
     d3.select("#smithTrendSub").text(
-      `白色虚线为 50% 分水岭；从 ${sFirst.build_id} (${fmt1(sFirst.act1_smith_rate)}%) 演变至 ${sLast.build_id} (${fmt1(sLast.act1_smith_rate)}%)，区间波动 ${fmt1(minRow.act1_smith_rate)}% ~ ${fmt1(maxRow.act1_smith_rate)}%`
+      `白色虚线是 50% 分水岭；敲牌率从 ${sFirst.build_id} (${fmt1(sFirst.act1_smith_rate)}%) 变到 ${sLast.build_id} (${fmt1(sLast.act1_smith_rate)}%)，各版本区间 ${fmt1(minRow.act1_smith_rate)}% ~ ${fmt1(maxRow.act1_smith_rate)}%`
     );
   }
 
   if (data.overall_sankey?.links) {
     const noneCnt = d3.sum(data.overall_sankey.links.filter(l => l.source === "w_none"), l => l.value);
     d3.select("#sankeyPopoverText").html(`
-      <strong>全量流量守恒：</strong>纳入全部 ${totalStr} 局${noneCnt > 0 ? `（含 ${noneCnt.toLocaleString()} 局“未遇弱怪/开局弃局”）` : ""}，四列节点加总相等，流带按统一比例尺等厚绘制。<br/><br/>
-      切换“仅看三层决战局”时，下方 3 张关联卡片同步反映该子集的实时统计。
+      <strong>全量流量守恒：</strong>纳入全部 ${totalStr} 局${noneCnt > 0 ? `（含 ${noneCnt.toLocaleString()} 局开局弃局/未遇前3场小怪）` : ""}，四列方块加总相等，流带按统一流量比例尺等厚绘制。<br/><br/>
+      <strong>观察性说明：</strong>各阶段走向存在前期血量与卡组构筑成型度等混杂因素，不代表单向因果；开启“只看打到三层Boss的局”后，下方 3 张结论卡会同步更新。
     `);
   }
 

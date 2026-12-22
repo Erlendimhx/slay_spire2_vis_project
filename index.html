@@ -896,7 +896,7 @@
               哪些三层 Boss 最容易把高血猎人送走？
               <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
             </div>
-            <div class="card-sub">红色为 ≥80% 满血翻车，灰色为残血战败；右侧标出“满血翻车 / 该 Boss 总翻车 (占比)”</div>
+            <div class="card-sub">红色为 ≥80% 满血翻车，灰色为残血战败；色块内直接标注各部分局数，最右侧标注该 Boss 总战败局数</div>
           </div>
         </div>
         <div class="legend-bar">
@@ -1922,7 +1922,7 @@ function renderWeakTrend() {
   const summary = AppState.data.summary;
   const W = getWidth("#chart-weak-trend", 400);
   const H = 316;
-  const m = { top: 24, right: 70, bottom: 40, left: 46 };
+  const m = { top: 24, right: 76, bottom: 40, left: 46 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -1958,8 +1958,16 @@ function renderWeakTrend() {
 
   const bandData = summary.filter(d => d.other4_min_dmg != null && d.other4_max_dmg != null);
   if (bandData.length) {
-    g.append("path").datum(bandData).attr("fill", "rgba(148, 163, 184, 0.16)")
+    g.append("path").datum(bandData).attr("fill", "rgba(148, 163, 184, 0.24)")
       .attr("d", d3.area().x(d => x(d.build_id)).y0(d => y(d.other4_min_dmg)).y1(d => y(d.other4_max_dmg)));
+
+    g.append("path").datum(bandData).attr("fill", "none")
+      .attr("stroke", "rgba(148, 163, 184, 0.55)").attr("stroke-width", 1.2).attr("stroke-dasharray", "4,3")
+      .attr("d", d3.line().x(d => x(d.build_id)).y(d => y(d.other4_max_dmg)));
+
+    g.append("path").datum(bandData).attr("fill", "none")
+      .attr("stroke", "rgba(148, 163, 184, 0.55)").attr("stroke-width", 1.2).attr("stroke-dasharray", "4,3")
+      .attr("d", d3.line().x(d => x(d.build_id)).y(d => y(d.other4_min_dmg)));
   }
 
   const otherPts = summary.filter(d => d.other4_weak_dmg != null);
@@ -2015,6 +2023,7 @@ function renderWeakTrend() {
       .attr("fill", isSel ? "#ffffff" : "#34d399").attr("font-size", 10.8).attr("font-weight", 700).text(d.sample_weak_dmg);
   });
 
+  let foolLabelY = null;
   if (AppState.showFool && hasFool) {
     const foolPts = summary.filter(d => d.fool_weak_dmg != null);
     if (foolPts.length) {
@@ -2044,9 +2053,28 @@ function renderWeakTrend() {
       if (Math.abs(y(lastF.fool_weak_dmg) - y(lastF.sample_weak_dmg)) < 16) {
         fLabelY = y(lastF.fool_weak_dmg) - 11;
       }
+      foolLabelY = fLabelY;
       g.append("text").attr("x", x(lastF.build_id) + 10).attr("y", fLabelY)
         .attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700).text(`愚者 ${lastF.fool_weak_dmg}`);
     }
+  }
+
+  if (bandData.length) {
+    const lastB = bandData[bandData.length - 1];
+    const lx = x(lastB.build_id) + 10;
+    let maxY = y(lastB.other4_max_dmg) + 3;
+    let minY = y(lastB.other4_min_dmg) + 3;
+    if (foolLabelY != null) {
+      if (Math.abs(maxY - foolLabelY) < 14) maxY = maxY <= foolLabelY ? foolLabelY - 14 : foolLabelY + 14;
+      if (Math.abs(minY - foolLabelY) < 14) minY = minY >= foolLabelY ? foolLabelY + 14 : foolLabelY - 14;
+    }
+    maxY = Math.max(10, Math.min(ih - 18, maxY));
+    minY = Math.max(maxY + 14, Math.min(ih - 4, minY));
+
+    g.append("text").attr("x", lx).attr("y", maxY)
+      .attr("fill", "#94a3b8").attr("font-size", 9.6).attr("font-weight", 600).text("老4角最高");
+    g.append("text").attr("x", lx).attr("y", minY)
+      .attr("fill", "#94a3b8").attr("font-size", 9.6).attr("font-weight", 600).text("老4角最低");
   }
 }
 
@@ -2087,15 +2115,18 @@ function renderWeakMirroredDots() {
   svg.append("text").attr("x", m.left + iw / 2).attr("y", H - 4).attr("text-anchor", "middle")
     .attr("fill", "#8a9cb2").attr("font-size", 11).text("单局一层打小怪累计掉血（HP）");
 
-  g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", midY).attr("y2", midY).attr("stroke", "#33455c");
+  const bgGuides = g.append("g").attr("class", "bg-guides");
+  const fgDots = g.append("g").attr("class", "fg-dots");
+
+  bgGuides.append("line").attr("x1", 0).attr("x2", iw).attr("y1", midY).attr("y2", midY).attr("stroke", "#33455c");
   g.append("text").attr("x", -8).attr("y", midY * 0.5 + 4).attr("text-anchor", "end")
     .attr("fill", "#34d399").attr("font-size", 10.8).attr("font-weight", 700).text(`通关 (${winRuns.length})`);
   g.append("text").attr("x", -8).attr("y", midY + (ih - midY) * 0.5 + 4).attr("text-anchor", "end")
     .attr("fill", "#f87171").attr("font-size", 10.8).attr("font-weight", 700).text(`战败 (${lossRuns.length})`);
 
-  g.append("line").attr("x1", x(15)).attr("x2", x(15)).attr("y1", 0).attr("y2", ih)
+  bgGuides.append("line").attr("x1", x(15)).attr("x2", x(15)).attr("y1", 0).attr("y2", ih)
     .attr("stroke", "#fbbf24").attr("stroke-dasharray", "5,4").attr("stroke-width", 1.5);
-  g.append("text").attr("x", x(15) + 5).attr("y", -7).attr("text-anchor", "start")
+  fgDots.append("text").attr("x", x(15) + 5).attr("y", -7).attr("text-anchor", "start")
     .attr("fill", "#fbbf24").attr("font-size", 10.5).attr("font-weight", 700).text(`≥15血 (${fmt1(curRow?.weak_15plus_rate)}%)`);
 
   const binW = Math.max(4, iw / (xMax + 1) - 1);
@@ -2105,10 +2136,19 @@ function renderWeakMirroredDots() {
   function renderLane(bins, subset, dir, color) {
     if (!subset.length) return;
 
+    const med = d3.median(subset, d => d.total_dmg);
+    if (med != null) {
+      const mx = x(med);
+      const y1 = dir < 0 ? 6 : midY + 3;
+      const y2 = dir < 0 ? midY - 3 : ih - 6;
+      bgGuides.append("line").attr("x1", mx).attr("x2", mx).attr("y1", y1).attr("y2", y2)
+        .attr("stroke", "rgba(255, 255, 255, 0.55)").attr("stroke-width", 1.5).attr("stroke-dasharray", "3,3");
+    }
+
     bins.forEach((arr, dmg) => {
       const cx = x(dmg);
       const colH = arr.length * sharedStep;
-      g.append("rect")
+      fgDots.append("rect")
         .attr("x", cx - binW / 2)
         .attr("y", dir < 0 ? midY - 4 - colH : midY + 4)
         .attr("width", binW)
@@ -2118,7 +2158,7 @@ function renderWeakMirroredDots() {
 
       arr.forEach((d, idx) => {
         const cy = dir < 0 ? (midY - 5 - sharedR - idx * sharedStep) : (midY + 5 + sharedR + idx * sharedStep);
-        g.append("circle")
+        fgDots.append("circle")
           .attr("cx", cx).attr("cy", cy).attr("r", sharedR)
           .attr("fill", color).attr("opacity", 0.85)
           .style("cursor", "default")
@@ -2136,19 +2176,21 @@ function renderWeakMirroredDots() {
       });
     });
 
-    const med = d3.median(subset, d => d.total_dmg);
     if (med != null) {
-      const y1 = dir < 0 ? 4 : midY + 3;
-      const y2 = dir < 0 ? midY - 3 : ih - 4;
-      g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", y1).attr("y2", y2)
-        .attr("stroke", "#ffffff").attr("stroke-width", 2).attr("opacity", 0.9);
-      const near15 = Math.abs(x(med) - x(15)) < 68 && x(med) < x(15);
-      g.append("text")
-        .attr("x", near15 ? x(med) - 5 : x(med) + 5)
-        .attr("y", dir < 0 ? 12 : ih - 8)
+      const mx = x(med);
+      const triPath = dir < 0
+        ? `M${mx - 4.2},0 L${mx + 4.2},0 L${mx},6.5 Z`
+        : `M${mx - 4.2},${ih} L${mx + 4.2},${ih} L${mx},${ih - 6.5} Z`;
+      fgDots.append("path").attr("d", triPath).attr("fill", "#ffffff").style("pointer-events", "none");
+
+      const near15 = Math.abs(mx - x(15)) < 68 && mx < x(15);
+      fgDots.append("text")
+        .attr("x", near15 ? mx - 7 : mx + 7)
+        .attr("y", dir < 0 ? 7.5 : ih - 1.5)
         .attr("text-anchor", near15 ? "end" : "start")
         .attr("fill", "#f8fafc").attr("font-size", 9.8).attr("font-weight", 700)
         .style("paint-order", "stroke").style("stroke", "#141e2b").style("stroke-width", "3px")
+        .style("pointer-events", "none")
         .text(`中位 ${med}血`);
     }
   }
@@ -2161,6 +2203,15 @@ function renderWeakChars() {
   const chars = AppState.data.details[AppState.selectedBuild]?.per_char_weak || [];
   const box = d3.select("#chart-weak-chars").html("");
   if (!chars.length) { box.append("div").attr("class", "empty-msg").text("当前 JSON 缺少全角色同口径弱怪基准数据"); return; }
+
+  const CHAR_COLORS = {
+    IRONCLAD: "#ef4444",
+    SILENT: "#34d399",
+    DEFECT: "#38bdf8",
+    NECROBINDER: "#a78bfa",
+    REGENT: "#fb923c",
+    FOOL: "#facc15"
+  };
 
   const maxCharLen = d3.max(chars, d => d.name.length) || 5;
   const W = getWidth("#chart-weak-chars", 320);
@@ -2181,8 +2232,10 @@ function renderWeakChars() {
 
   g.selectAll("rect").data(chars).join("rect")
     .attr("x", 0).attr("y", d => y(d.name)).attr("width", d => x(d.avg_dmg)).attr("height", y.bandwidth()).attr("rx", 4)
-    .attr("fill", d => d.is_silent ? "#34d399" : (d.is_fool ? "#fbbf24" : "#64748b"))
-    .attr("opacity", d => d.is_silent ? 0.95 : 0.78)
+    .attr("fill", d => CHAR_COLORS[d.id] || "#64748b")
+    .attr("opacity", d => d.is_silent ? 0.98 : 0.78)
+    .attr("stroke", d => d.is_silent ? "#ffffff" : "none")
+    .attr("stroke-width", d => d.is_silent ? 1.6 : 0)
     .style("cursor", "default")
     .on("mouseenter", (event, d) => {
       showTip(`
@@ -2196,7 +2249,9 @@ function renderWeakChars() {
 
   g.selectAll("text.v").data(chars).join("text")
     .attr("x", d => x(d.avg_dmg) + 7).attr("y", d => y(d.name) + y.bandwidth() / 2 + 4)
-    .attr("fill", d => d.is_silent ? "#34d399" : "#cbd5e1").attr("font-size", 11.2).attr("font-weight", 700)
+    .attr("fill", d => d.is_silent ? "#34d399" : "#cbd5e1")
+    .attr("font-size", d => d.is_silent ? 11.8 : 11)
+    .attr("font-weight", d => d.is_silent ? 800 : 600)
     .text(d => `${d.avg_dmg}血`);
 }
 
@@ -2428,7 +2483,7 @@ function renderWipeBosses() {
   const maxChars = d3.max(bosses, d => d.name.length) || 6;
   const W = getWidth("#chart-wipe-bosses", 460);
   const H = Math.max(175, bosses.length * 42 + 44);
-  const m = { top: 8, right: 195, bottom: 30, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
+  const m = { top: 8, right: 76, bottom: 30, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -2446,6 +2501,8 @@ function renderWipeBosses() {
     const by = y(d.name), bh = y.bandwidth();
     const lowW = d.low_hp_wipes ?? Math.max(0, d.all_wipes - d.high_hp_wipes);
     const pct = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(1) : "0.0";
+    const redPx = x(d.high_hp_wipes);
+    const grayPx = x(lowW);
     const showBossTip = event => {
       showTip(`
         <div class="tt-title">${d.name} · 三层 Boss 翻车拆解</div>
@@ -2455,17 +2512,37 @@ function renderWipeBosses() {
       `, event);
     };
 
-    g.append("rect").attr("x", 0).attr("y", by).attr("width", x(d.high_hp_wipes)).attr("height", bh)
+    g.append("rect").attr("x", 0).attr("y", by).attr("width", redPx).attr("height", bh)
       .attr("fill", "#f87171").attr("rx", 2).style("cursor", "default")
       .on("mouseenter", showBossTip).on("mousemove", moveTip).on("mouseleave", hideTip);
 
-    g.append("rect").attr("x", x(d.high_hp_wipes)).attr("y", by).attr("width", x(lowW)).attr("height", bh)
+    g.append("rect").attr("x", redPx).attr("y", by).attr("width", grayPx).attr("height", bh)
       .attr("fill", "#475569").attr("rx", 2).style("cursor", "default")
       .on("mouseenter", showBossTip).on("mousemove", moveTip).on("mouseleave", hideTip);
 
+    if (d.high_hp_wipes > 0) {
+      const redLabel = redPx >= 96
+        ? `高血 ${d.high_hp_wipes}局 (${pct}%)`
+        : (redPx >= 48 ? `${d.high_hp_wipes}局 (${pct}%)` : `${d.high_hp_wipes}`);
+      g.append("text")
+        .attr("x", redPx / 2).attr("y", by + bh / 2 + 4).attr("text-anchor", "middle")
+        .attr("fill", "#1c0a0a").attr("font-size", 10.8).attr("font-weight", 800)
+        .style("pointer-events", "none")
+        .text(redLabel);
+    }
+
+    if (lowW > 0 && grayPx >= 28) {
+      const grayLabel = grayPx >= 64 ? `残血 ${lowW}局` : `${lowW}`;
+      g.append("text")
+        .attr("x", redPx + grayPx / 2).attr("y", by + bh / 2 + 4).attr("text-anchor", "middle")
+        .attr("fill", "#e2e8f0").attr("font-size", 10.6).attr("font-weight", 600)
+        .style("pointer-events", "none")
+        .text(grayLabel);
+    }
+
     g.append("text").attr("x", x(d.all_wipes) + 8).attr("y", by + bh / 2 + 4)
-      .attr("fill", "#e2e8f0").attr("font-size", 11.2)
-      .text(`满血 ${d.high_hp_wipes} / 共 ${d.all_wipes} 局 (${pct}%)`);
+      .attr("fill", "#e2e8f0").attr("font-size", 11.2).attr("font-weight", 700)
+      .text(`共 ${d.all_wipes} 局`);
   });
 }
 

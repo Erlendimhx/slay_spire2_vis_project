@@ -1,0 +1,31 @@
+# === 大体积原始抓包日志（>50MB 及原始 JSONL 不直接入库，可通过脚本复现）===
+*.jsonl
+*.jsonl.gz
+
+# === 嵌套 Git / 旧版单文件部署目录（避免作为 submodule 提交）===
+deploy/
+
+# === 缓存、临时文件与本地备份 ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.cache
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.swp
+index_*.html
+d3_dashboard_data_*.json
+
+# === 早期探索/原型文件与已废弃的单文件打包脚本（本地保留，不纳入主仓库）===
+d3_summary.json
+encounter_by_version.json
+sample_run.json
+collect_data.py
+load.py
+deploy.py
+build_only.py

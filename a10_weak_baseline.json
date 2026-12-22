@@ -1,0 +1,558 @@
+{
+  "v0.103.x": {
+    "SILENT": {
+      "fights": 2346,
+      "dmg_sum": 7213.0,
+      "avg_dmg": 3.07
+    },
+    "IRONCLAD": {
+      "fights": 2534,
+      "dmg_sum": 18338.0,
+      "avg_dmg": 7.24
+    },
+    "NECROBINDER": {
+      "fights": 1657,
+      "dmg_sum": 3672.0,
+      "avg_dmg": 2.22
+    },
+    "DEFECT": {
+      "fights": 2221,
+      "dmg_sum": 9787.0,
+      "avg_dmg": 4.41
+    },
+    "REGENT": {
+      "fights": 1810,
+      "dmg_sum": 7261.0,
+      "avg_dmg": 4.01
+    },
+    "ZSPROJECT-Z_S_REAPER": {
+      "fights": 7,
+      "dmg_sum": 34.0,
+      "avg_dmg": 4.86
+    },
+    "LUST_TRAVEL2_CHARACTER_FOX_HIME": {
+      "fights": 3,
+      "dmg_sum": 8.0,
+      "avg_dmg": 2.67
+    },
+    "THE_QUEEN_CHARACTER_QUEEN_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 27.0,
+      "avg_dmg": 9.0
+    },
+    "ALICE_CHARACTER_ALICE_CHARACTER": {
+      "fights": 6,
+      "dmg_sum": 71.0,
+      "avg_dmg": 11.83
+    },
+    "STS2_TOMORIN_MOD-TOMORIN": {
+      "fights": 0,
+      "dmg_sum": 0.0,
+      "avg_dmg": null
+    },
+    "KOISHI-KOISHI": {
+      "fights": 7,
+      "dmg_sum": 28.0,
+      "avg_dmg": 4.0
+    },
+    "AMAGICHAN-AMAGICHAN": {
+      "fights": 3,
+      "dmg_sum": 12.0,
+      "avg_dmg": 4.0
+    },
+    "SHINKI-SHINKI_CHARACTER": {
+      "fights": 1,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    },
+    "CUSTOMCHARHIRO-CUSTOM_CHAR_HIRO": {
+      "fights": 1,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    },
+    "CHARMOD-REGENT_BETTER": {
+      "fights": 1,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    }
+  },
+  "v0.106.x": {
+    "DEFECT": {
+      "fights": 2471,
+      "dmg_sum": 11476.0,
+      "avg_dmg": 4.64
+    },
+    "NECROBINDER": {
+      "fights": 1590,
+      "dmg_sum": 3258.0,
+      "avg_dmg": 2.05
+    },
+    "IRONCLAD": {
+      "fights": 3196,
+      "dmg_sum": 24341.0,
+      "avg_dmg": 7.62
+    },
+    "REGENT": {
+      "fights": 1822,
+      "dmg_sum": 7460.0,
+      "avg_dmg": 4.09
+    },
+    "SILENT": {
+      "fights": 2270,
+      "dmg_sum": 6636.0,
+      "avg_dmg": 2.92
+    },
+    "WATCHER": {
+      "fights": 3,
+      "dmg_sum": 6.0,
+      "avg_dmg": 2.0
+    },
+    "WATCHER-WATCHER": {
+      "fights": 6,
+      "dmg_sum": 30.0,
+      "avg_dmg": 5.0
+    }
+  },
+  "v0.109.x": {
+    "IRONCLAD": {
+      "fights": 1635,
+      "dmg_sum": 11905.0,
+      "avg_dmg": 7.28
+    },
+    "DEFECT": {
+      "fights": 1884,
+      "dmg_sum": 8248.0,
+      "avg_dmg": 4.38
+    },
+    "NECROBINDER": {
+      "fights": 921,
+      "dmg_sum": 2134.0,
+      "avg_dmg": 2.32
+    },
+    "SILENT": {
+      "fights": 2198,
+      "dmg_sum": 6781.0,
+      "avg_dmg": 3.09
+    },
+    "REGENT": {
+      "fights": 1178,
+      "dmg_sum": 4570.0,
+      "avg_dmg": 3.88
+    },
+    "KAGUYA-HINA_CHARACTER": {
+      "fights": 28,
+      "dmg_sum": 108.0,
+      "avg_dmg": 3.86
+    },
+    "WATCHER": {
+      "fights": 9,
+      "dmg_sum": 37.0,
+      "avg_dmg": 4.11
+    },
+    "OVELLE_CHARACTER_OVELLE_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 13.0,
+      "avg_dmg": 4.33
+    },
+    "MAOYU_CHARACTER_MAOYU_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 12.0,
+      "avg_dmg": 4.0
+    },
+    "STS2_WINE_FOX_CHARACTER_WINE_FOX": {
+      "fights": 6,
+      "dmg_sum": 18.0,
+      "avg_dmg": 3.0
+    },
+    "SLUGCAT_THE_SPIRE_II_CHARACTER_RAINWORLD_REDCAT": {
+      "fights": 3,
+      "dmg_sum": 19.0,
+      "avg_dmg": 6.33
+    },
+    "LEX_NINJA2_CHARACTER_LEX_NINJA2": {
+      "fights": 41,
+      "dmg_sum": 121.0,
+      "avg_dmg": 2.95
+    },
+    "SLUGCAT_THE_SPIRE_II_CHARACTER_RAINWORLD_RIVER": {
+      "fights": 3,
+      "dmg_sum": 26.0,
+      "avg_dmg": 8.67
+    },
+    "AUTOMATON-AUTOMATON": {
+      "fights": 6,
+      "dmg_sum": 14.0,
+      "avg_dmg": 2.33
+    }
+  },
+  "v0.110.x": {
+    "IRONCLAD": {
+      "fights": 1534,
+      "dmg_sum": 11828.0,
+      "avg_dmg": 7.71
+    },
+    "REGENT": {
+      "fights": 841,
+      "dmg_sum": 3262.0,
+      "avg_dmg": 3.88
+    },
+    "SILENT": {
+      "fights": 2173,
+      "dmg_sum": 6727.0,
+      "avg_dmg": 3.1
+    },
+    "DEFECT": {
+      "fights": 1169,
+      "dmg_sum": 4982.0,
+      "avg_dmg": 4.26
+    },
+    "NECROBINDER": {
+      "fights": 920,
+      "dmg_sum": 2248.0,
+      "avg_dmg": 2.44
+    },
+    "STS2ARIS-ST_S2_ARIS": {
+      "fights": 6,
+      "dmg_sum": 125.0,
+      "avg_dmg": 20.83
+    },
+    "STS2HOSHINO-ST_S2_HOSHINO": {
+      "fights": 4,
+      "dmg_sum": 66.0,
+      "avg_dmg": 16.5
+    },
+    "HERMIT-HERMIT": {
+      "fights": 11,
+      "dmg_sum": 41.0,
+      "avg_dmg": 3.73
+    },
+    "HEXAGHOST-HEXAGHOST": {
+      "fights": 3,
+      "dmg_sum": 8.0,
+      "avg_dmg": 2.67
+    },
+    "KAGUYA-HINA_CHARACTER": {
+      "fights": 0,
+      "dmg_sum": 0.0,
+      "avg_dmg": null
+    },
+    "LEX_NINJA2_CHARACTER_LEX_NINJA2": {
+      "fights": 6,
+      "dmg_sum": 7.0,
+      "avg_dmg": 1.17
+    },
+    "DEADCELLS-BEHEADED": {
+      "fights": 0,
+      "dmg_sum": 0.0,
+      "avg_dmg": null
+    },
+    "STS2_WINE_FOX_CHARACTER_WINE_FOX": {
+      "fights": 6,
+      "dmg_sum": 13.0,
+      "avg_dmg": 2.17
+    },
+    "HORNET_MOD_CHARACTER_HORNET_CHARACTER": {
+      "fights": 21,
+      "dmg_sum": 102.0,
+      "avg_dmg": 4.86
+    }
+  },
+  "v0.111.x": {
+    "DEFECT": {
+      "fights": 1217,
+      "dmg_sum": 5263.0,
+      "avg_dmg": 4.32
+    },
+    "SILENT": {
+      "fights": 2090,
+      "dmg_sum": 6458.0,
+      "avg_dmg": 3.09
+    },
+    "IRONCLAD": {
+      "fights": 1854,
+      "dmg_sum": 13457.0,
+      "avg_dmg": 7.26
+    },
+    "REGENT": {
+      "fights": 1195,
+      "dmg_sum": 4825.0,
+      "avg_dmg": 4.04
+    },
+    "NECROBINDER": {
+      "fights": 1031,
+      "dmg_sum": 2088.0,
+      "avg_dmg": 2.03
+    },
+    "CHAMP-CHAMP": {
+      "fights": 3,
+      "dmg_sum": 8.0,
+      "avg_dmg": 2.67
+    },
+    "KAGUYA-HINA_CHARACTER": {
+      "fights": 6,
+      "dmg_sum": 25.0,
+      "avg_dmg": 4.17
+    },
+    "WATCHER-WATCHER": {
+      "fights": 9,
+      "dmg_sum": 8.0,
+      "avg_dmg": 0.89
+    },
+    "ALEARMOD-ALEAR_MOD": {
+      "fights": 2,
+      "dmg_sum": 21.0,
+      "avg_dmg": 10.5
+    }
+  },
+  "v0.113.x": {
+    "NECROBINDER": {
+      "fights": 1115,
+      "dmg_sum": 2604.0,
+      "avg_dmg": 2.34
+    },
+    "FOOL": {
+      "fights": 5392,
+      "dmg_sum": 16714.0,
+      "avg_dmg": 3.1
+    },
+    "REGENT": {
+      "fights": 1434,
+      "dmg_sum": 5386.0,
+      "avg_dmg": 3.76
+    },
+    "SILENT": {
+      "fights": 2103,
+      "dmg_sum": 6560.0,
+      "avg_dmg": 3.12
+    },
+    "IRONCLAD": {
+      "fights": 2533,
+      "dmg_sum": 18483.0,
+      "avg_dmg": 7.3
+    },
+    "DEFECT": {
+      "fights": 1219,
+      "dmg_sum": 4829.0,
+      "avg_dmg": 3.96
+    },
+    "THE_AEONGLASS_CHARACTER_AEONGLASS_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    },
+    "THE_QUEEN_CHARACTER_QUEEN_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 5.0,
+      "avg_dmg": 1.67
+    },
+    "CLOUD-CLOUD": {
+      "fights": 0,
+      "dmg_sum": 0.0,
+      "avg_dmg": null
+    },
+    "FIGURE_SAYA-SAYA_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 3.0,
+      "avg_dmg": 1.0
+    },
+    "GUARDIAN-GUARDIAN": {
+      "fights": 3,
+      "dmg_sum": 13.0,
+      "avg_dmg": 4.33
+    },
+    "NEWSANGUO_CHARACTER_CAO_WEI_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 29.0,
+      "avg_dmg": 9.67
+    },
+    "MYMOD-MY_MOD": {
+      "fights": 2,
+      "dmg_sum": 9.0,
+      "avg_dmg": 4.5
+    },
+    "THEDEVOTED-THE_DEVOTED": {
+      "fights": 3,
+      "dmg_sum": 27.0,
+      "avg_dmg": 9.0
+    },
+    "WATCHER": {
+      "fights": 3,
+      "dmg_sum": 24.0,
+      "avg_dmg": 8.0
+    },
+    "CULTIST_CHARACTER_CULTIST": {
+      "fights": 3,
+      "dmg_sum": 16.0,
+      "avg_dmg": 5.33
+    }
+  },
+  "v0.114.0": {
+    "IRONCLAD": {
+      "fights": 2111,
+      "dmg_sum": 14854.0,
+      "avg_dmg": 7.04
+    },
+    "FOOL": {
+      "fights": 3618,
+      "dmg_sum": 11416.0,
+      "avg_dmg": 3.16
+    },
+    "SILENT": {
+      "fights": 1903,
+      "dmg_sum": 5917.0,
+      "avg_dmg": 3.11
+    },
+    "REGENT": {
+      "fights": 1131,
+      "dmg_sum": 4260.0,
+      "avg_dmg": 3.77
+    },
+    "NECROBINDER": {
+      "fights": 1219,
+      "dmg_sum": 2433.0,
+      "avg_dmg": 2.0
+    },
+    "DEFECT": {
+      "fights": 1225,
+      "dmg_sum": 4699.0,
+      "avg_dmg": 3.84
+    },
+    "INTOTHESPIREVERSE-SHADOW_IRONCLAD": {
+      "fights": 3,
+      "dmg_sum": 18.0,
+      "avg_dmg": 6.0
+    },
+    "MORDEKAISER": {
+      "fights": 6,
+      "dmg_sum": 4.0,
+      "avg_dmg": 0.67
+    },
+    "GAMBLER-GAMBLER": {
+      "fights": 2,
+      "dmg_sum": 1.0,
+      "avg_dmg": 0.5
+    },
+    "STS2_HOLLOW_KNIGHT_MOD_CHARACTER_HOLLOW_KNIGHT_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 24.0,
+      "avg_dmg": 8.0
+    },
+    "SHENGZHUSTS2MOD-SHENG_ZHU": {
+      "fights": 3,
+      "dmg_sum": 4.0,
+      "avg_dmg": 1.33
+    },
+    "VALERIAMOD-VALERIA_CHARACTER": {
+      "fights": 9,
+      "dmg_sum": 18.0,
+      "avg_dmg": 2.0
+    }
+  },
+  "v0.115.0": {
+    "NECROBINDER": {
+      "fights": 1817,
+      "dmg_sum": 3417.0,
+      "avg_dmg": 1.88
+    },
+    "FOOL": {
+      "fights": 3078,
+      "dmg_sum": 9744.0,
+      "avg_dmg": 3.17
+    },
+    "REGENT": {
+      "fights": 1610,
+      "dmg_sum": 5933.0,
+      "avg_dmg": 3.69
+    },
+    "SILENT": {
+      "fights": 2143,
+      "dmg_sum": 6207.0,
+      "avg_dmg": 2.9
+    },
+    "DEFECT": {
+      "fights": 1957,
+      "dmg_sum": 7945.0,
+      "avg_dmg": 4.06
+    },
+    "IRONCLAD": {
+      "fights": 2823,
+      "dmg_sum": 19847.0,
+      "avg_dmg": 7.03
+    },
+    "CLOUD-CLOUD": {
+      "fights": 6,
+      "dmg_sum": 22.0,
+      "avg_dmg": 3.67
+    },
+    "WATERFALL_GIANT_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 13.0,
+      "avg_dmg": 4.33
+    },
+    "ROUGE_LEX_NINJA_CHARACTER_ROUGE_LEX_NINJA": {
+      "fights": 9,
+      "dmg_sum": 70.0,
+      "avg_dmg": 7.78
+    },
+    "THECHEMIST-THE_CHEMIST_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 3.0,
+      "avg_dmg": 1.0
+    },
+    "HOUSE_OF_SPIDERS_RYOSHU_CHARACTER_HOUSE_OF_SPIDERS_RYOSHU": {
+      "fights": 4,
+      "dmg_sum": 9.0,
+      "avg_dmg": 2.25
+    },
+    "WYLDER": {
+      "fights": 1,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    },
+    "LEX_NINJA2_CHARACTER_LEX_NINJA2": {
+      "fights": 6,
+      "dmg_sum": 29.0,
+      "avg_dmg": 4.83
+    },
+    "VALERIAMOD-VALERIA_CHARACTER": {
+      "fights": 9,
+      "dmg_sum": 18.0,
+      "avg_dmg": 2.0
+    },
+    "THE_QUEEN_CHARACTER_QUEEN_CHARACTER": {
+      "fights": 1,
+      "dmg_sum": 0.0,
+      "avg_dmg": 0.0
+    },
+    "GAMBLER-GAMBLER": {
+      "fights": 12,
+      "dmg_sum": 83.0,
+      "avg_dmg": 6.92
+    },
+    "WOODCARVER": {
+      "fights": 22,
+      "dmg_sum": 65.0,
+      "avg_dmg": 2.95
+    },
+    "THETHIEF-THE_THIEF_CHARACTER": {
+      "fights": 3,
+      "dmg_sum": 27.0,
+      "avg_dmg": 9.0
+    },
+    "INTOTHESPIREVERSE-SHADOW_REGENT": {
+      "fights": 3,
+      "dmg_sum": 17.0,
+      "avg_dmg": 5.67
+    },
+    "SEEKER": {
+      "fights": 3,
+      "dmg_sum": 6.0,
+      "avg_dmg": 2.0
+    },
+    "FLAW_THE_FUNCTION_CHARACTER_FLAW": {
+      "fights": 3,
+      "dmg_sum": 6.0,
+      "avg_dmg": 2.0
+    }
+  }
+}

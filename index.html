@@ -1369,11 +1369,11 @@
     }
     .story-quick-skip:hover { border-color: var(--green); color: #ffffff; }
 
-    /* 角色与怪物 HUD（放大猎人立绘约 1.6 倍，稳踩石砖且高于右侧弱怪 2 倍以上） */
+    /* 角色与怪物 HUD（严格统一地平线基线 + 地面接触阴影 + 左右血条齐平） */
     .story-hero-wrap {
       position: absolute;
-      left: 11%;
-      bottom: 5.5%;
+      left: 16%;
+      bottom: 25.5%;
       z-index: 15;
       display: flex;
       flex-direction: column;
@@ -1381,11 +1381,16 @@
       width: auto;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .story-hero-wrap.act1-hero { left: 16%; bottom: 25.5%; }
+    .story-hero-wrap.act4-hero { left: 16%; bottom: 22.5%; }
     .story-hero-wrap.lunge { transform: translateX(46px) scale(1.04); }
     .story-hero-wrap.hit { animation: storyShake 0.34s ease; }
 
     .story-hero-ver-tag {
-      margin-top: 6px;
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1430,13 +1435,27 @@
       justify-content: center;
       align-items: flex-end;
     }
+    .story-ground-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      width: 65%;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.32) 45%, rgba(0, 0, 0, 0) 72%);
+      z-index: 1;
+      pointer-events: none;
+    }
     .story-sprite-img {
-      height: clamp(280px, 48vh, 640px);
+      position: relative;
+      z-index: 2;
+      height: clamp(295px, 46vh, 510px);
       width: auto;
       max-width: none;
-      margin-bottom: -9%;
+      margin-bottom: -13.5%;
       display: block;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.78));
+      filter: brightness(0.92) contrast(1.04) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
       animation: heroBreath 3.2s ease-in-out infinite;
     }
     .story-sprite-fallback {
@@ -1521,8 +1540,8 @@
       transform: translateX(-50%);
       pointer-events: none;
     }
-    .story-enemy-hud.worm-hud { left: 74.5%; top: 37%; width: 220px; }
-    .story-enemy-hud.boss-hud { left: 73.2%; top: 10.5%; width: 280px; gap: 6px; }
+    .story-enemy-hud.worm-hud { left: 74.5%; bottom: 25.5%; width: 220px; }
+    .story-enemy-hud.boss-hud { left: 69.8%; bottom: 22.5%; width: 280px; gap: 6px; }
 
     .boss-danger-badge {
       display: inline-flex;
@@ -1578,8 +1597,8 @@
       margin: 10px 0;
     }
     .story-stage.bg-img-missing .story-enemy-fallback { display: block; }
-    .story-enemy-spacer-worm { height: clamp(150px, 27.5vh, 390px); }
-    .story-enemy-spacer-boss { height: clamp(250px, 51.5vh, 745px); }
+    .story-enemy-spacer-worm { height: clamp(145px, 22vh, 270px); }
+    .story-enemy-spacer-boss { height: clamp(260px, 46vh, 550px); }
     .story-stage.bg-img-missing .story-enemy-spacer-worm,
     .story-stage.bg-img-missing .story-enemy-spacer-boss { height: 12px; }
 
@@ -2045,7 +2064,7 @@
     .story-walk-hero {
       position: absolute;
       left: 50%;
-      bottom: 4.5%;
+      bottom: 14%;
       transform: translateX(-50%);
       z-index: 16;
       width: auto;
@@ -2054,8 +2073,8 @@
       align-items: center;
     }
     .story-walk-hero .story-sprite-img {
-      height: clamp(280px, 45vh, 580px);
-      margin-bottom: -8%;
+      height: clamp(290px, 44vh, 480px);
+      margin-bottom: -13.5%;
       animation: heroWalkBob 0.72s ease-in-out infinite;
     }
     @keyframes heroWalkBob {
@@ -2566,7 +2585,7 @@
             ① 一层弱怪掉血
             <span class="scope-tag" style="color:var(--green);border-color:rgba(52,211,153,0.4);">假设证伪</span>
           </div>
-          <div class="card-sub">灰底全量 + 翠绿筛选子集；点击柱子筛选</div>
+          <div class="card-sub">逐点掉血面积（绿）+ 胜率衰减折线（金白）；点区带筛选</div>
         </div>
         <div class="card-actions">
           <button class="btn-detail-open" data-detail="weak" type="button">🔍 深度明细</button>
@@ -2583,7 +2602,7 @@
             ② 一层火堆抉择
             <span class="scope-tag" style="color:var(--blue);border-color:rgba(96,165,250,0.4);">假设证实</span>
           </div>
-          <div class="card-sub">敲牌/睡觉占比对比与首火堆点击筛选</div>
+          <div class="card-sub">上：首火堆筛选 | 下：敲牌×睡觉 2D 胜率气泡矩阵</div>
         </div>
         <div class="card-actions">
           <button class="btn-detail-open" data-detail="smith" type="button">🔍 深度明细</button>
@@ -2600,14 +2619,13 @@
             ③ 一层中后期跳牌
             <span class="scope-tag" style="color:var(--purple);border-color:rgba(167,139,250,0.4);">假设修正</span>
           </div>
-          <div class="card-sub">第 4 抓起跳过分组；点击柱子交叉筛选</div>
+          <div class="card-sub">上：5 档跳牌率与胜率曲线 | 下：Top 3 拒抓/必抓微榜</div>
         </div>
         <div class="card-actions">
           <button class="btn-detail-open" data-detail="skip" type="button">🔍 深度明细</button>
         </div>
       </div>
       <div class="chart-wrap" id="chart-cf-skip"></div>
-      <div class="cf-card-foot" id="cfSkipCardHint">加载当前版本拒抓/必抓榜首...</div>
     </article>
 
     <!-- 卡片 ④：三层高血翻车与 Boss -->
@@ -2618,7 +2636,7 @@
             ④ 三层高血翻车与 Boss
             <span class="scope-tag" style="color:var(--red);border-color:rgba(248,113,113,0.45);">假设证实</span>
           </div>
-          <div class="card-sub">上：进Boss血量分布 | 下：点Boss反查全屏</div>
+          <div class="card-sub">上：进 Boss 血量密度分布 | 下：点 Boss 反查全屏</div>
         </div>
         <div class="card-actions">
           <button class="btn-detail-open" data-detail="wipe" type="button">🔍 深度明细</button>
@@ -3892,82 +3910,207 @@ function renderMainSankey(
 }
 
 /* ============================================================
-   主页面下半屏 4 列同屏实时交叉筛选卡片（Ghost Baseline + Active Overlay）
+   主页面下半屏 4 张高阶实时交叉筛选可视化（基于 runs_compact）
 ============================================================ */
 function renderCfWeak() {
   const all = AppState.data.runs_compact || [];
   const filtered = getFilteredRuns();
   const hasFlt = hasAnyFilter();
-  const cats = [
-    { id: "w_low",  label: "0~4 低损" },
-    { id: "w_mid",  label: "5~14 中损" },
-    { id: "w_high", label: "≥15 高损" },
-    { id: "w_none", label: "未遇/弃" }
+
+  // 整数掉血 0..25+（25 代表 ≥25 HP），-1 为未遇/弃局
+  const baseBins = Array(26).fill(0);
+  const actBins = Array(26).fill(0);
+  let noneBase = 0, noneAct = 0, noneActWin = 0;
+
+  for (let i = 0; i < all.length; i++) {
+    const dmg = all[i][1];
+    if (dmg < 0) noneBase++;
+    else baseBins[Math.min(25, dmg)]++;
+  }
+  for (let i = 0; i < filtered.length; i++) {
+    const r = filtered[i];
+    const dmg = r[1];
+    if (dmg < 0) { noneAct++; if (r[9] === 1) noneActWin++; }
+    else actBins[Math.min(25, dmg)]++;
+  }
+
+  // 每 3 血分箱计算平滑胜率衰减折线
+  const wrGroupsDef = [
+    { lo: 0, hi: 2, mid: 1, lbl: "0~2血" },
+    { lo: 3, hi: 5, mid: 4, lbl: "3~5血" },
+    { lo: 6, hi: 8, mid: 7, lbl: "6~8血" },
+    { lo: 9, hi: 11, mid: 10, lbl: "9~11血" },
+    { lo: 12, hi: 14, mid: 13, lbl: "12~14血" },
+    { lo: 15, hi: 17, mid: 16, lbl: "15~17血" },
+    { lo: 18, hi: 20, mid: 19, lbl: "18~20血" },
+    { lo: 21, hi: 24, mid: 22.5, lbl: "21~24血" },
+    { lo: 25, hi: 999, mid: 25, lbl: "25+血" }
   ];
-  const rows = cats.map(c => {
-    const baseSub = all.filter(r => runWeakBand(r) === c.id);
-    const actSub = filtered.filter(r => runWeakBand(r) === c.id);
-    const wins = actSub.filter(r => r[9] === 1).length;
-    return {
-      ...c,
-      baseN: baseSub.length,
-      actN: actSub.length,
-      wr: actSub.length ? +(wins / actSub.length * 100).toFixed(1) : null
-    };
+  const minBinN = filtered.length >= 200 ? 6 : 1;
+  const wrPoints = wrGroupsDef.map(gr => {
+    let n = 0, w = 0, bN = 0;
+    for (let i = 0; i < all.length; i++) {
+      const d = all[i][1];
+      if (d >= gr.lo && d <= gr.hi) bN++;
+    }
+    for (let i = 0; i < filtered.length; i++) {
+      const r = filtered[i];
+      if (r[1] >= gr.lo && r[1] <= gr.hi) { n++; if (r[9] === 1) w++; }
+    }
+    return { ...gr, n, bN, w, wr: n >= minBinN ? +(w / n * 100).toFixed(1) : null };
   });
 
-  const W = getWidth("#chart-cf-weak", 240);
+  const zones = [
+    { id: "w_low",  label: "0~4 低损", x0: -0.5, x1: 4.5,  color: SEMANTIC_COLORS.weak },
+    { id: "w_mid",  label: "5~14 中损", x0: 4.5,  x1: 14.5, color: SEMANTIC_COLORS.wipeScore },
+    { id: "w_high", label: "≥15 高损", x0: 14.5, x1: 25.5, color: SEMANTIC_COLORS.highWipe }
+  ].map(z => {
+    const bArr = all.filter(r => runWeakBand(r) === z.id);
+    const aArr = filtered.filter(r => runWeakBand(r) === z.id);
+    const w = aArr.filter(r => r[9] === 1).length;
+    return { ...z, baseN: bArr.length, actN: aArr.length, wr: aArr.length ? +(w / aArr.length * 100).toFixed(1) : null };
+  });
+
+  const W = getWidth("#chart-cf-weak", 260);
   const H = getChartHeight("#chart-cf-weak", 220, 520, 0.36);
-  const m = { top: 28, right: 10, bottom: 28, left: 40 };
-  const iw = Math.max(100, W - m.left - m.right);
-  const ih = Math.max(90, H - m.top - m.bottom);
+  const m = { top: 26, right: 32, bottom: 26, left: 32 };
+  const iw = Math.max(120, W - m.left - m.right);
+  const ih = Math.max(100, H - m.top - m.bottom);
 
   const box = d3.select("#chart-cf-weak").html("");
   const svg = createSvg(box, W, H, isCockpitWidescreen());
+  const defs = svg.append("defs");
+  const areaGrad = defs.append("linearGradient").attr("id", "cfWeakAreaGrad").attr("x1", "0%").attr("y1", "0%").attr("x2", "0%").attr("y2", "100%");
+  areaGrad.append("stop").attr("offset", "0%").attr("stop-color", SEMANTIC_COLORS.weak).attr("stop-opacity", 0.56);
+  areaGrad.append("stop").attr("offset", "100%").attr("stop-color", SEMANTIC_COLORS.weak).attr("stop-opacity", 0.06);
+
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const x = d3.scaleBand().domain(rows.map(d => d.label)).range([0, iw]).padding(0.28);
-  const maxVal = Math.max(10, d3.max(rows, d => d.baseN) * 1.12);
-  const y = d3.scaleLinear().domain([0, maxVal]).range([ih, 0]);
+  // 顶部微型图例 + 「未遇/弃局」可点击胶囊
+  g.append("rect").attr("x", 0).attr("y", -20).attr("width", 9).attr("height", 7).attr("rx", 1.5).attr("fill", SEMANTIC_COLORS.weak).attr("opacity", 0.85);
+  g.append("text").attr("x", 12).attr("y", -13.5).attr("fill", "#9fb0c6").attr("font-size", 8.8).text("掉血分布");
+  g.append("line").attr("x1", 56).attr("x2", 68).attr("y1", -16.5).attr("y2", -16.5).attr("stroke", "#fde68a").attr("stroke-width", 2);
+  g.append("text").attr("x", 71).attr("y", -13.5).attr("fill", "#fde68a").attr("font-size", 8.8).attr("font-weight", 700).text("胜率衰减");
 
-  g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-iw).tickFormat(""));
-  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x));
-  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d => d >= 1000 ? `${(d / 1000).toFixed(1)}k` : d));
+  const isNoneSel = FilterState.weakBand === "w_none";
+  const nonePill = g.append("g").style("cursor", "pointer")
+    .on("mouseenter", event => {
+      showTip(`
+        <div class="tt-title">未遇弱怪 / 开局弃局（点击${isNoneSel ? "取消" : "筛选"}）</div>
+        <div class="tt-row"><span class="tt-k">当前命中</span><span class="tt-v">${noneAct} / ${noneBase} 局</span></div>
+        <div class="tt-row"><span class="tt-k">当前胜率</span><span class="tt-v">${noneAct ? (noneActWin / noneAct * 100).toFixed(1) + "%" : "-"}</span></div>
+      `, event);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", hideTip)
+    .on("click", () => toggleFilter("weakBand", "w_none"));
+  const noneTxt = nonePill.append("text").attr("x", iw + 24).attr("y", -13.5).attr("text-anchor", "end")
+    .attr("fill", isNoneSel ? "#ffffff" : "#9fb0c6").attr("font-size", 8.6).attr("font-weight", 700)
+    .text(`未遇/弃 ${noneAct}`);
+  const npw = noneTxt.node().getComputedTextLength() + 10;
+  nonePill.insert("rect", "text").attr("x", iw + 29 - npw).attr("y", -23).attr("width", npw).attr("height", 14).attr("rx", 7)
+    .attr("fill", isNoneSel ? "rgba(148, 163, 184, 0.35)" : "rgba(148, 163, 184, 0.12)")
+    .attr("stroke", isNoneSel ? "#ffffff" : "rgba(148, 163, 184, 0.35)");
 
-  rows.forEach(d => {
-    const bx = x(d.label), bw = x.bandwidth(), cx = bx + bw / 2;
-    const isSel = FilterState.weakBand === d.id;
-    const grp = g.append("g").style("cursor", "pointer")
+  const x = d3.scaleLinear().domain([-0.5, 25.5]).range([0, iw]);
+  const maxBaseBin = Math.max(10, d3.max(baseBins) || 10);
+  const yCnt = d3.scaleLinear().domain([0, maxBaseBin * 1.15]).range([ih, 0]);
+  const maxWrVal = Math.max(30, Math.ceil(((d3.max(wrPoints, d => d.wr || 0) || 25) + 6) / 10) * 10);
+  const yWr = d3.scaleLinear().domain([0, Math.min(100, maxWrVal)]).range([ih, 0]);
+
+  // 底层：3 个可点击区带
+  zones.forEach(z => {
+    const isSel = FilterState.weakBand === z.id;
+    const zx0 = x(z.x0), zx1 = x(z.x1), zw = Math.max(10, zx1 - zx0);
+    const zg = g.append("g").style("cursor", "pointer")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${d.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
-          <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v" style="color:var(--green)">${d.actN.toLocaleString()} / ${d.baseN.toLocaleString()} 局</span></div>
-          <div class="tt-row"><span class="tt-k">当前组胜率</span><span class="tt-v">${d.wr != null ? d.wr + "%" : "-"}</span></div>
+          <div class="tt-title">${z.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
+          <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v" style="color:${z.color}">${z.actN.toLocaleString()} / ${z.baseN.toLocaleString()} 局</span></div>
+          <div class="tt-row"><span class="tt-k">区间胜率</span><span class="tt-v">${z.wr != null ? z.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
       .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("weakBand", d.id));
+      .on("click", () => toggleFilter("weakBand", z.id));
 
-    // Ghost Baseline
-    grp.append("rect").attr("x", bx).attr("y", y(d.baseN)).attr("width", bw).attr("height", ih - y(d.baseN))
-      .attr("rx", 4).attr("fill", "rgba(148, 163, 184, 0.16)").attr("stroke", "rgba(148, 163, 184, 0.34)").attr("stroke-dasharray", "3,2");
+    zg.append("rect").attr("x", zx0).attr("y", 0).attr("width", zw).attr("height", ih)
+      .attr("fill", isSel ? z.color : "rgba(148, 163, 184, 0.03)")
+      .attr("opacity", isSel ? 0.16 : 1)
+      .attr("stroke", isSel ? "#ffffff" : "none")
+      .attr("stroke-width", isSel ? 1.5 : 0);
 
-    // Active Overlay
-    const actH = d.actN > 0 ? Math.max(2, ih - y(d.actN)) : 0;
-    grp.append("rect").attr("x", bx).attr("y", ih - actH).attr("width", bw).attr("height", actH)
-      .attr("rx", 4).attr("fill", SEMANTIC_COLORS.weak)
-      .attr("opacity", !hasFlt || d.actN > 0 ? (isSel ? 0.98 : 0.84) : 0.15)
-      .attr("stroke", isSel ? "#ffffff" : "none").attr("stroke-width", isSel ? 2 : 0);
-
-    const lblY = Math.min(ih - 14, y(hasFlt ? d.actN : d.baseN) - 13);
-    grp.append("text").attr("x", cx).attr("y", Math.max(2, lblY))
-      .attr("text-anchor", "middle").attr("fill", "#ecfdf5").attr("font-size", 9.6).attr("font-weight", 800)
-      .text(d.actN.toLocaleString());
-    grp.append("text").attr("x", cx).attr("y", Math.max(12, lblY + 10))
-      .attr("text-anchor", "middle").attr("fill", "#6ee7b7").attr("font-size", 8.8).attr("font-weight", 700)
-      .text(d.wr != null ? `胜${d.wr}%` : "-");
+    zg.append("text").attr("x", (zx0 + zx1) / 2).attr("y", 11).attr("text-anchor", "middle")
+      .attr("fill", isSel ? "#ffffff" : z.color).attr("font-size", 8.6).attr("font-weight", 800)
+      .style("pointer-events", "none")
+      .text(z.id === "w_low" ? "低损" : (z.id === "w_mid" ? "中损" : "≥15高损"));
   });
+
+  // 网格与双坐标轴
+  g.append("g").attr("class", "grid").call(d3.axisLeft(yCnt).ticks(4).tickSize(-iw).tickFormat(""));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).tickValues([0, 5, 10, 15, 20, 25]).tickFormat(d => d === 25 ? "25+" : `${d}血`));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(yCnt).ticks(4).tickFormat(d => d >= 1000 ? `${(d / 1000).toFixed(1)}k` : d));
+  g.append("g").attr("class", "axis").attr("transform", `translate(${iw},0)`)
+    .call(d3.axisRight(yWr).ticks(4).tickFormat(d => `${d}%`))
+    .selectAll("text").attr("fill", "#fde68a").attr("font-size", 8.8);
+
+  // 临界虚线（5血 / 15血）
+  [4.5, 14.5].forEach((v, idx) => {
+    g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 0).attr("y2", ih)
+      .attr("stroke", idx === 1 ? "rgba(248, 113, 113, 0.58)" : "rgba(148, 163, 184, 0.42)")
+      .attr("stroke-dasharray", "3,3").attr("stroke-width", 1.2).style("pointer-events", "none");
+  });
+
+  // 中层：全量灰底精细面积 + 筛选子集翠绿面积与细柱
+  const basePts = baseBins.map((v, i) => ({ dmg: i, v }));
+  const actPts = actBins.map((v, i) => ({ dmg: i, v }));
+  const areaGen = d3.area().x(d => x(d.dmg)).y0(ih).y1(d => yCnt(d.v)).curve(d3.curveMonotoneX);
+  const lineGen = d3.line().x(d => x(d.dmg)).y(d => yCnt(d.v)).curve(d3.curveMonotoneX);
+
+  g.append("path").datum(basePts).attr("fill", "rgba(148, 163, 184, 0.14)").attr("d", areaGen).style("pointer-events", "none");
+  g.append("path").datum(basePts).attr("fill", "none").attr("stroke", "rgba(148, 163, 184, 0.42)").attr("stroke-width", 1).attr("stroke-dasharray", "3,2").attr("d", lineGen).style("pointer-events", "none");
+
+  const binStep = Math.max(2.5, iw / 26 - 1.2);
+  g.selectAll("rect.wbar").data(actPts).join("rect")
+    .attr("class", "wbar")
+    .attr("x", d => x(d.dmg) - binStep / 2)
+    .attr("y", d => yCnt(d.v))
+    .attr("width", binStep)
+    .attr("height", d => Math.max(0, ih - yCnt(d.v)))
+    .attr("rx", 1)
+    .attr("fill", SEMANTIC_COLORS.weak)
+    .attr("opacity", hasFlt ? 0.52 : 0.34)
+    .style("pointer-events", "none");
+
+  g.append("path").datum(actPts).attr("fill", "url(#cfWeakAreaGrad)").attr("d", areaGen).style("pointer-events", "none");
+  g.append("path").datum(actPts).attr("fill", "none").attr("stroke", SEMANTIC_COLORS.weak).attr("stroke-width", 1.8).attr("d", lineGen).style("pointer-events", "none");
+
+  // 顶层：平滑胜率衰减折线（右轴）
+  const validWr = wrPoints.filter(d => d.wr != null);
+  if (validWr.length >= 2) {
+    const wrLine = d3.line().x(d => x(d.mid)).y(d => yWr(d.wr)).curve(d3.curveMonotoneX);
+    g.append("path").datum(validWr).attr("fill", "none").attr("stroke", "#0b1118").attr("stroke-width", 4).attr("opacity", 0.7).attr("d", wrLine).style("pointer-events", "none");
+    g.append("path").datum(validWr).attr("fill", "none").attr("stroke", "#fde68a").attr("stroke-width", 2).attr("d", wrLine).style("pointer-events", "none");
+  }
+  g.selectAll("circle.wrpt").data(validWr).join("circle")
+    .attr("class", "wrpt")
+    .attr("cx", d => x(d.mid)).attr("cy", d => yWr(d.wr))
+    .attr("r", 3.4).attr("fill", "#fef3c7").attr("stroke", "#0b1118").attr("stroke-width", 1.3)
+    .style("cursor", "pointer")
+    .on("mouseenter", (event, d) => {
+      showTip(`
+        <div class="tt-title">弱怪累计掉血 ${d.lbl}</div>
+        <div class="tt-row"><span class="tt-k">该段通关率</span><span class="tt-v" style="color:#fde68a">${d.wr}% (${d.w}/${d.n}局)</span></div>
+        <div class="tt-row"><span class="tt-k">全量基准局数</span><span class="tt-v">${d.bN} 局</span></div>
+      `, event);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", hideTip)
+    .on("click", (_, d) => {
+      const band = d.lo <= 4 ? "w_low" : (d.lo <= 14 ? "w_mid" : "w_high");
+      toggleFilter("weakBand", band);
+    });
 }
 
 function renderCfSmith() {
@@ -3975,29 +4118,57 @@ function renderCfSmith() {
   const filtered = getFilteredRuns();
   const hasFlt = hasAnyFilter();
 
-  const sumRest = arr => {
-    let sm = 0, hl = 0;
-    for (let i = 0; i < arr.length; i++) { sm += arr[i][4]; hl += arr[i][5]; }
-    const tot = sm + hl;
-    return { sm, hl, tot, rate: tot ? +(sm / tot * 100).toFixed(1) : 0 };
-  };
-  const baseRest = sumRest(all);
-  const actRest = sumRest(filtered);
-
-  const groups = [
-    { id: "r_smith", label: "首火堆锻造", color: SEMANTIC_COLORS.smith },
-    { id: "r_heal",  label: "首火堆休息", color: SEMANTIC_COLORS.heal },
-    { id: "r_none",  label: "未至火堆",   color: SEMANTIC_COLORS.lowWipe }
-  ].map(g => {
-    const bArr = all.filter(r => runFirstRest(r) === g.id);
-    const aArr = filtered.filter(r => runFirstRest(r) === g.id);
-    const w = aArr.filter(r => r[9] === 1).length;
-    return { ...g, baseN: bArr.length, actN: aArr.length, wr: aArr.length ? +(w / aArr.length * 100).toFixed(1) : null };
+  // 顶部首火堆快捷筛选统计
+  const restStats = ["r_smith", "r_heal"].map(id => {
+    const act = filtered.filter(r => runFirstRest(r) === id);
+    const w = act.filter(r => r[9] === 1).length;
+    return {
+      id,
+      label: id === "r_smith" ? "首火堆敲牌" : "首火堆休息",
+      color: id === "r_smith" ? SEMANTIC_COLORS.smith : SEMANTIC_COLORS.heal,
+      n: act.length,
+      wr: act.length ? +(w / act.length * 100).toFixed(1) : null
+    };
   });
+  const restKnown = restStats[0].n + restStats[1].n;
+  restStats.forEach(s => { s.share = restKnown ? +(s.n / restKnown * 100).toFixed(0) : 0; });
 
-  const W = getWidth("#chart-cf-smith", 240);
+  // 4 列（一层总敲牌 0, 1, 2, 3+） × 3 行（一层总睡觉 0, 1, 2+）
+  const sLabels = ["0敲", "1敲", "2敲", "3+敲"];
+  const hLabels = ["0睡", "1睡", "2+睡"];
+  const baseGrid = Array.from({ length: 3 }, () => Array.from({ length: 4 }, () => ({ n: 0, w: 0 })));
+  const actGrid = Array.from({ length: 3 }, () => Array.from({ length: 4 }, () => ({ n: 0, w: 0 })));
+
+  for (let i = 0; i < all.length; i++) {
+    const r = all[i];
+    const si = Math.min(3, r[4]), hi = Math.min(2, r[5]);
+    baseGrid[hi][si].n++;
+    if (r[9] === 1) baseGrid[hi][si].w++;
+  }
+  for (let i = 0; i < filtered.length; i++) {
+    const r = filtered[i];
+    const si = Math.min(3, r[4]), hi = Math.min(2, r[5]);
+    actGrid[hi][si].n++;
+    if (r[9] === 1) actGrid[hi][si].w++;
+  }
+
+  const cells = [];
+  let maxBaseN = 1;
+  for (let hi = 0; hi < 3; hi++) {
+    for (let si = 0; si < 4; si++) {
+      const b = baseGrid[hi][si], a = actGrid[hi][si];
+      if (b.n > maxBaseN) maxBaseN = b.n;
+      cells.push({
+        si, hi, sLbl: sLabels[si], hLbl: hLabels[hi],
+        baseN: b.n, baseWr: b.n ? +(b.w / b.n * 100).toFixed(1) : null,
+        actN: a.n, actW: a.w, wr: a.n ? +(a.w / a.n * 100).toFixed(1) : null
+      });
+    }
+  }
+
+  const W = getWidth("#chart-cf-smith", 260);
   const H = getChartHeight("#chart-cf-smith", 220, 520, 0.36);
-  const m = { top: 14, right: 12, bottom: 10, left: 10 };
+  const m = { top: 8, right: 10, bottom: 26, left: 36 };
   const iw = Math.max(120, W - m.left - m.right);
   const ih = Math.max(120, H - m.top - m.bottom);
 
@@ -4005,80 +4176,123 @@ function renderCfSmith() {
   const svg = createSvg(box, W, H, isCockpitWidescreen());
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  // 上半：全量 vs 当前子集敲牌/睡觉占比条
-  const topTitleY = 0;
-  g.append("text").attr("x", 0).attr("y", topTitleY).attr("fill", "#9fb0c6").attr("font-size", 9.6).attr("font-weight", 700)
-    .text("一层全部火堆敲牌率（蓝）vs 睡觉率（橙）");
+  // 顶部快捷筛选条（首火堆敲牌 vs 首火堆休息）
+  const stripX = -m.left + 8;
+  const stripW = W - 16;
+  const gapPill = 6;
+  const pillW = (stripW - gapPill) / 2;
+  const pillH = 26;
 
-  const barL = 44, barW = Math.max(80, iw - barL - 4);
-  const ratioRows = [
-    { lbl: "全量", st: baseRest, y: 10, opacity: hasFlt ? 0.45 : 0.92 },
-    { lbl: "当前", st: actRest,  y: 34, opacity: 0.96 }
-  ];
-  ratioRows.forEach(rr => {
-    g.append("text").attr("x", 0).attr("y", rr.y + 12).attr("fill", "#cbd5e1").attr("font-size", 9.4).attr("font-weight", 700).text(rr.lbl);
-    const sw = rr.st.tot ? (rr.st.rate / 100) * barW : 0;
-    g.append("rect").attr("x", barL).attr("y", rr.y).attr("width", sw).attr("height", 16).attr("rx", 3)
-      .attr("fill", SEMANTIC_COLORS.smith).attr("opacity", rr.opacity);
-    g.append("rect").attr("x", barL + sw).attr("y", rr.y).attr("width", Math.max(0, barW - sw)).attr("height", 16).attr("rx", 3)
-      .attr("fill", SEMANTIC_COLORS.heal).attr("opacity", rr.opacity * 0.86);
-    if (rr.st.tot > 0) {
-      if (sw >= 42) {
-        g.append("text").attr("x", barL + sw / 2).attr("y", rr.y + 11.5).attr("text-anchor", "middle")
-          .attr("fill", "#081c36").attr("font-size", 9.3).attr("font-weight", 800).text(`${rr.st.rate}%`);
-      }
-      if (barW - sw >= 42) {
-        g.append("text").attr("x", barL + sw + (barW - sw) / 2).attr("y", rr.y + 11.5).attr("text-anchor", "middle")
-          .attr("fill", "#fff7ed").attr("font-size", 9.1).attr("font-weight", 700).text(`${(100 - rr.st.rate).toFixed(1)}%`);
-      }
-    }
-  });
-
-  // 下半：可点击首火堆抉择局数与胜率条
-  const sepY = 64;
-  g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", sepY).attr("y2", sepY).attr("stroke", "#253447").attr("stroke-dasharray", "3,3");
-  g.append("text").attr("x", 0).attr("y", sepY + 15).attr("fill", "#9fb0c6").attr("font-size", 9.6).attr("font-weight", 700)
-    .text("首火堆抉择（点击行交叉筛选）");
-
-  const botTop = sepY + 24;
-  const botH = Math.max(66, ih - botTop);
-  const y = d3.scaleBand().domain(groups.map(d => d.label)).range([botTop, botTop + botH]).padding(0.24);
-  const lblW = 62, rightW = 94;
-  const barX = lblW, maxBarW = Math.max(50, iw - lblW - rightW);
-  const x = d3.scaleLinear().domain([0, Math.max(10, d3.max(groups, d => d.baseN))]).range([0, maxBarW]);
-
-  groups.forEach(d => {
-    const by = y(d.label), bh = y.bandwidth();
-    const isSel = FilterState.firstRest === d.id;
-    const rowG = g.append("g").style("cursor", "pointer")
+  restStats.forEach((s, idx) => {
+    const px = stripX + idx * (pillW + gapPill);
+    const isSel = FilterState.firstRest === s.id;
+    const pg = g.append("g").style("cursor", "pointer")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${d.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
-          <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v" style="color:${d.color}">${d.actN.toLocaleString()} / ${d.baseN.toLocaleString()} 局</span></div>
-          <div class="tt-row"><span class="tt-k">当前组胜率</span><span class="tt-v">${d.wr != null ? d.wr + "%" : "-"}</span></div>
+          <div class="tt-title">${s.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
+          <div class="tt-row"><span class="tt-k">当前命中</span><span class="tt-v" style="color:${s.color}">${s.n.toLocaleString()} 局 (占首火堆 ${s.share}%)</span></div>
+          <div class="tt-row"><span class="tt-k">当前胜率</span><span class="tt-v">${s.wr != null ? s.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
       .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("firstRest", d.id));
+      .on("click", () => toggleFilter("firstRest", s.id));
 
-    rowG.append("rect").attr("x", -4).attr("y", by - 3).attr("width", iw + 8).attr("height", bh + 6).attr("rx", 5)
-      .attr("fill", isSel ? "rgba(96, 165, 250, 0.14)" : "transparent")
-      .attr("stroke", isSel ? "#ffffff" : "none").attr("stroke-width", isSel ? 1.4 : 0);
+    pg.append("rect").attr("x", px).attr("y", 0).attr("width", pillW).attr("height", pillH).attr("rx", 6)
+      .attr("fill", isSel ? "rgba(96, 165, 250, 0.2)" : "rgba(15, 23, 35, 0.85)")
+      .attr("stroke", isSel ? "#ffffff" : (idx === 0 ? "rgba(96, 165, 250, 0.45)" : "rgba(251, 146, 60, 0.45)"))
+      .attr("stroke-width", isSel ? 1.6 : 1);
 
-    rowG.append("text").attr("x", 0).attr("y", by + bh / 2 + 3.5)
-      .attr("fill", isSel ? "#ffffff" : "#cbd5e1").attr("font-size", 9.8).attr("font-weight", 700).text(d.label);
+    // 底部细占比进度条
+    const progW = Math.max(2, (pillW - 10) * (s.share / 100));
+    pg.append("rect").attr("x", px + 5).attr("y", pillH - 5).attr("width", pillW - 10).attr("height", 2.5).attr("rx", 1.5).attr("fill", "rgba(148,163,184,0.18)");
+    pg.append("rect").attr("x", px + 5).attr("y", pillH - 5).attr("width", progW).attr("height", 2.5).attr("rx", 1.5).attr("fill", s.color);
 
-    rowG.append("rect").attr("x", barX).attr("y", by).attr("width", x(d.baseN)).attr("height", bh)
-      .attr("rx", 3).attr("fill", "rgba(148, 163, 184, 0.16)").attr("stroke", "rgba(148, 163, 184, 0.3)").attr("stroke-dasharray", "3,2");
+    pg.append("text").attr("x", px + pillW / 2).attr("y", 14.5).attr("text-anchor", "middle")
+      .attr("fill", isSel ? "#ffffff" : "#e2e8f0").attr("font-size", 9.1).attr("font-weight", 800)
+      .text(`${s.label} ${s.share}% · 胜${s.wr != null ? s.wr + "%" : "-"}`);
+  });
 
-    const aw = d.actN > 0 ? Math.max(2, x(d.actN)) : 0;
-    rowG.append("rect").attr("x", barX).attr("y", by).attr("width", aw).attr("height", bh)
-      .attr("rx", 3).attr("fill", d.color).attr("opacity", !hasFlt || d.actN > 0 ? 0.92 : 0.15);
+  // 2D 气泡矩阵区域
+  const matTop = pillH + 18;
+  const matH = Math.max(82, ih - matTop);
 
-    rowG.append("text").attr("x", barX + maxBarW + 6).attr("y", by + bh / 2 + 3.5)
-      .attr("fill", "#e2e8f0").attr("font-size", 9.3).attr("font-weight", 700)
-      .text(`${d.actN.toLocaleString()}局 · ${d.wr != null ? "胜" + d.wr + "%" : "-"}`);
+  // 矩阵顶部色阶微型图例
+  g.append("text").attr("x", 0).attr("y", matTop - 6).attr("fill", "#9fb0c6").attr("font-size", 8.6).attr("font-weight", 700)
+    .text("气泡大小=局数  颜色=胜率：");
+  const legItems = [
+    { c: SEMANTIC_COLORS.highWipe, t: "低" },
+    { c: SEMANTIC_COLORS.wipeScore, t: "中" },
+    { c: SEMANTIC_COLORS.weak, t: "高" }
+  ];
+  legItems.forEach((it, i) => {
+    const lx = iw - 76 + i * 26;
+    g.append("circle").attr("cx", lx).attr("cy", matTop - 9).attr("r", 3.5).attr("fill", it.c);
+    g.append("text").attr("x", lx + 6).attr("y", matTop - 6).attr("fill", "#cbd5e1").attr("font-size", 8.4).text(it.t);
+  });
+
+  const x = d3.scaleBand().domain(sLabels).range([0, iw]).padding(0.08);
+  // Y 轴从下往上：0睡在底、2+睡在顶，右下角即“多敲少睡”高胜率绿区
+  const y = d3.scaleBand().domain(["2+睡", "1睡", "0睡"]).range([matTop, matTop + matH]).padding(0.08);
+
+  const maxR = Math.max(10, Math.min(x.bandwidth(), y.bandwidth()) * 0.44);
+  const rScale = d3.scaleSqrt().domain([0, maxBaseN]).range([2.5, maxR]);
+  const wrColor = d3.scaleLinear().domain([5, 15, 27]).range([SEMANTIC_COLORS.highWipe, SEMANTIC_COLORS.wipeScore, SEMANTIC_COLORS.weak]).clamp(true);
+
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${matTop + matH})`).call(d3.axisBottom(x).tickSize(0));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(y).tickSize(0));
+
+  // 柔和棋盘底格
+  cells.forEach(c => {
+    const cx = x(c.sLbl) + x.bandwidth() / 2;
+    const cy = y(c.hLbl) + y.bandwidth() / 2;
+    const cellG = g.append("g").style("cursor", "default")
+      .on("mouseenter", event => {
+        showTip(`
+          <div class="tt-title">一层累计：${c.sLbl} × ${c.hLbl}</div>
+          <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v">${c.actN.toLocaleString()} / ${c.baseN.toLocaleString()} 局</span></div>
+          <div class="tt-row"><span class="tt-k">当前格通关率</span><span class="tt-v" style="color:${c.wr != null ? wrColor(c.wr) : "#94a3b8"}">${c.wr != null ? c.wr + "% (" + c.actW + "/" + c.actN + ")" : "-"}</span></div>
+          <div class="tt-row"><span class="tt-k">全量基准胜率</span><span class="tt-v">${c.baseWr != null ? c.baseWr + "%" : "-"}</span></div>
+        `, event);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+
+    cellG.append("rect")
+      .attr("x", x(c.sLbl)).attr("y", y(c.hLbl))
+      .attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("rx", 5)
+      .attr("fill", "rgba(15, 23, 35, 0.5)").attr("stroke", "rgba(148, 163, 184, 0.12)");
+
+    if (c.baseN > 0) {
+      cellG.append("circle").attr("cx", cx).attr("cy", cy).attr("r", rScale(c.baseN))
+        .attr("fill", "none").attr("stroke", "rgba(148, 163, 184, 0.28)").attr("stroke-dasharray", "2.5,2").attr("stroke-width", 1);
+    }
+
+    if (c.actN > 0) {
+      const rAct = rScale(c.actN);
+      const lowSample = c.actN < 10;
+      const fillC = lowSample ? "rgba(148, 163, 184, 0.34)" : wrColor(c.wr ?? 15);
+      cellG.append("circle").attr("cx", cx).attr("cy", cy).attr("r", rAct)
+        .attr("fill", fillC)
+        .attr("opacity", lowSample ? 0.65 : 0.88)
+        .attr("stroke", lowSample ? "rgba(148,163,184,0.45)" : "rgba(255,255,255,0.28)")
+        .attr("stroke-width", 1);
+
+      if (rAct >= 11) {
+        const lbl = c.wr != null ? `${Math.round(c.wr)}%` : "-";
+        cellG.append("text").attr("x", cx).attr("y", cy + 3.2).attr("text-anchor", "middle")
+          .attr("fill", lowSample ? "#cbd5e1" : "#07131c")
+          .attr("font-size", rAct >= 17 ? 9.6 : 8.4)
+          .attr("font-weight", 800)
+          .style("pointer-events", "none")
+          .text(lbl);
+      } else if (!lowSample && c.wr != null) {
+        cellG.append("text").attr("x", cx).attr("y", cy - rAct - 3).attr("text-anchor", "middle")
+          .attr("fill", fillC).attr("font-size", 8.2).attr("font-weight", 700)
+          .style("pointer-events", "none")
+          .text(`${Math.round(c.wr)}%`);
+      }
+    }
   });
 }
 
@@ -4086,74 +4300,229 @@ function renderCfSkip() {
   const all = AppState.data.runs_compact || [];
   const filtered = getFilteredRuns();
   const hasFlt = hasAnyFilter();
-  const cats = [
-    { id: "s_low",   label: "低跳过 <25%" },
-    { id: "s_high",  label: "高跳过 ≥25%" },
-    { id: "s_early", label: "未满3抓" }
+
+  // 5 档跳牌率（针对 lateRewards > 0 局）
+  const binDefs = [
+    { key: "0%",     side: "s_low",  test: p => p === 0 },
+    { key: "1~15%",  side: "s_low",  test: p => p > 0 && p <= 15 },
+    { key: "16~24%", side: "s_low",  test: p => p > 15 && p < 25 },
+    { key: "25~45%", side: "s_high", test: p => p >= 25 && p <= 45 },
+    { key: ">45%",   side: "s_high", test: p => p > 45 }
   ];
-  const rows = cats.map(c => {
-    const baseSub = all.filter(r => runSkipBand(r) === c.id);
-    const actSub = filtered.filter(r => runSkipBand(r) === c.id);
-    const wins = actSub.filter(r => r[9] === 1).length;
-    return { ...c, baseN: baseSub.length, actN: actSub.length, wr: actSub.length ? +(wins / actSub.length * 100).toFixed(1) : null };
-  });
+  const bins = binDefs.map(b => ({ ...b, baseN: 0, actN: 0, actW: 0 }));
+  let earlyBase = 0, earlyAct = 0, earlyActW = 0;
 
-  const det = AppState.data.details[AppState.selectedBuild];
-  const topSkip = det?.top_skipped_cards?.[0];
-  const topPick = det?.top_picked_cards?.[0];
-  d3.select("#cfSkipCardHint").html(
-    `<strong style="color:#fff;">${AppState.selectedBuild}</strong> 头号拒抓：<span style="color:var(--purple);font-weight:700;">${topSkip ? topSkip.name + " (" + fmt1(topSkip.pass_rate) + "%)" : "-"}</span> · 最抢手：<span style="color:var(--green);font-weight:700;">${topPick ? topPick.name + " (" + fmt1(topPick.pick_rate) + "%)" : "-"}</span>`
-  );
+  for (let i = 0; i < all.length; i++) {
+    const r = all[i];
+    if (r[6] <= 0) { earlyBase++; continue; }
+    const p = (r[7] / r[6]) * 100;
+    for (let j = 0; j < bins.length; j++) { if (bins[j].test(p)) { bins[j].baseN++; break; } }
+  }
+  for (let i = 0; i < filtered.length; i++) {
+    const r = filtered[i];
+    if (r[6] <= 0) { earlyAct++; if (r[9] === 1) earlyActW++; continue; }
+    const p = (r[7] / r[6]) * 100;
+    for (let j = 0; j < bins.length; j++) {
+      if (bins[j].test(p)) { bins[j].actN++; if (r[9] === 1) bins[j].actW++; break; }
+    }
+  }
+  bins.forEach(b => { b.wr = b.actN > 0 ? +(b.actW / b.actN * 100).toFixed(1) : null; });
 
-  const W = getWidth("#chart-cf-skip", 240);
-  const H = getChartHeight("#chart-cf-skip", 190, 480, 0.32);
-  const m = { top: 28, right: 10, bottom: 26, left: 40 };
-  const iw = Math.max(100, W - m.left - m.right);
-  const ih = Math.max(84, H - m.top - m.bottom);
+  const W = getWidth("#chart-cf-skip", 260);
+  const H = getChartHeight("#chart-cf-skip", 220, 520, 0.36);
+  const m = { top: 24, right: 30, bottom: 8, left: 32 };
+  const iw = Math.max(120, W - m.left - m.right);
+  const ih = Math.max(130, H - m.top - m.bottom);
 
   const box = d3.select("#chart-cf-skip").html("");
   const svg = createSvg(box, W, H, isCockpitWidescreen());
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const x = d3.scaleBand().domain(rows.map(d => d.label)).range([0, iw]).padding(0.3);
-  const maxVal = Math.max(10, d3.max(rows, d => d.baseN) * 1.12);
-  const y = d3.scaleLinear().domain([0, maxVal]).range([ih, 0]);
+  // 上半区（约 56% 高度）：5 档精细跳过分布 + 胜率走势曲线
+  const topH = Math.max(76, Math.round(ih * 0.51));
+  const x = d3.scaleBand().domain(bins.map(d => d.key)).range([0, iw]).padding(0.32);
+  const yCnt = d3.scaleLinear().domain([0, Math.max(10, d3.max(bins, d => d.baseN) * 1.15)]).range([topH, 0]);
+  const maxWr = Math.max(30, Math.ceil(((d3.max(bins, d => d.wr || 0) || 26) + 6) / 10) * 10);
+  const yWr = d3.scaleLinear().domain([0, Math.min(100, maxWr)]).range([topH, 0]);
 
-  g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-iw).tickFormat(""));
-  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x));
-  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d => d >= 1000 ? `${(d / 1000).toFixed(1)}k` : d));
+  // 顶部图例 + 「未满3抓」筛选胶囊
+  g.append("rect").attr("x", 0).attr("y", -18).attr("width", 8).attr("height", 7).attr("rx", 1.5).attr("fill", SEMANTIC_COLORS.skip);
+  g.append("text").attr("x", 11).attr("y", -11.5).attr("fill", "#9fb0c6").attr("font-size", 8.6).text("对局数");
+  g.append("line").attr("x1", 46).attr("x2", 58).attr("y1", -14.5).attr("y2", -14.5).attr("stroke", SEMANTIC_COLORS.winRate).attr("stroke-width", 2);
+  g.append("text").attr("x", 61).attr("y", -11.5).attr("fill", "#f8fafc").attr("font-size", 8.6).attr("font-weight", 700).text("胜率线");
 
-  rows.forEach(d => {
-    const bx = x(d.label), bw = x.bandwidth(), cx = bx + bw / 2;
-    const isSel = FilterState.skipBand === d.id;
+  const isEarlySel = FilterState.skipBand === "s_early";
+  const earlyPill = g.append("g").style("cursor", "pointer")
+    .on("mouseenter", event => {
+      showTip(`
+        <div class="tt-title">未满 3 抓止步（点击${isEarlySel ? "取消" : "筛选"}）</div>
+        <div class="tt-row"><span class="tt-k">当前命中</span><span class="tt-v">${earlyAct} / ${earlyBase} 局</span></div>
+        <div class="tt-row"><span class="tt-k">胜率</span><span class="tt-v">${earlyAct ? (earlyActW / earlyAct * 100).toFixed(1) + "%" : "-"}</span></div>
+      `, event);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", hideTip)
+    .on("click", () => toggleFilter("skipBand", "s_early"));
+  const earlyTxt = earlyPill.append("text").attr("x", iw + 24).attr("y", -11.5).attr("text-anchor", "end")
+    .attr("fill", isEarlySel ? "#ffffff" : "#9fb0c6").attr("font-size", 8.4).attr("font-weight", 700)
+    .text(`未满3抓 ${earlyAct}`);
+  const epw = earlyTxt.node().getComputedTextLength() + 10;
+  earlyPill.insert("rect", "text").attr("x", iw + 29 - epw).attr("y", -21).attr("width", epw).attr("height", 14).attr("rx", 7)
+    .attr("fill", isEarlySel ? "rgba(167, 139, 250, 0.35)" : "rgba(148, 163, 184, 0.12)")
+    .attr("stroke", isEarlySel ? "#ffffff" : "rgba(148, 163, 184, 0.35)");
+
+  // 25% 界线位置
+  const cutX = (x("16~24%") + x.bandwidth() + x("25~45%")) / 2;
+
+  // 左右两个可点击大区（s_low / s_high）
+  const sides = [
+    { id: "s_low",  x0: 0, x1: cutX, lbl: "低跳过 <25%", col: "#94a3b8" },
+    { id: "s_high", x0: cutX, x1: iw, lbl: "高跳过 ≥25%", col: SEMANTIC_COLORS.skip }
+  ];
+  sides.forEach(s => {
+    const isSel = FilterState.skipBand === s.id;
+    const sg = g.append("g").style("cursor", "pointer").on("click", () => toggleFilter("skipBand", s.id));
+    sg.append("rect").attr("x", s.x0).attr("y", 0).attr("width", Math.max(10, s.x1 - s.x0)).attr("height", topH)
+      .attr("fill", isSel ? SEMANTIC_COLORS.skip : (s.id === "s_high" ? "rgba(167, 139, 250, 0.06)" : "transparent"))
+      .attr("opacity", isSel ? 0.18 : 1)
+      .attr("stroke", isSel ? "#ffffff" : "none").attr("stroke-width", isSel ? 1.5 : 0);
+    sg.append("text").attr("x", (s.x0 + s.x1) / 2).attr("y", 10).attr("text-anchor", "middle")
+      .attr("fill", isSel ? "#ffffff" : s.col).attr("font-size", 8.4).attr("font-weight", 800)
+      .style("pointer-events", "none").text(s.lbl);
+  });
+
+  g.append("g").attr("class", "grid").call(d3.axisLeft(yCnt).ticks(3).tickSize(-iw).tickFormat(""));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${topH})`).call(d3.axisBottom(x).tickSize(2))
+    .selectAll("text").attr("font-size", 8.8);
+  g.append("g").attr("class", "axis").call(d3.axisLeft(yCnt).ticks(3).tickFormat(d => d >= 1000 ? `${(d / 1000).toFixed(1)}k` : d));
+  g.append("g").attr("class", "axis").attr("transform", `translate(${iw},0)`).call(d3.axisRight(yWr).ticks(3).tickFormat(d => `${d}%`))
+    .selectAll("text").attr("fill", "#f8fafc").attr("font-size", 8.6);
+
+  // 25% 截断虚线
+  g.append("line").attr("x1", cutX).attr("x2", cutX).attr("y1", 0).attr("y2", topH)
+    .attr("stroke", "#fbbf24").attr("stroke-dasharray", "3,3").attr("stroke-width", 1.3).style("pointer-events", "none");
+
+  // 精细细柱（灰底全量 + 紫筛选子集）
+  bins.forEach(d => {
+    const bx = x(d.key), bw = x.bandwidth();
+    const isSideSel = FilterState.skipBand === d.side;
     const grp = g.append("g").style("cursor", "pointer")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${d.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
-          <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v" style="color:var(--purple)">${d.actN.toLocaleString()} / ${d.baseN.toLocaleString()} 局</span></div>
-          <div class="tt-row"><span class="tt-k">当前组胜率</span><span class="tt-v">${d.wr != null ? d.wr + "%" : "-"}</span></div>
+          <div class="tt-title">一层跳牌率 ${d.key}（点击筛选${d.side === "s_low" ? "低跳过" : "高跳过"}组）</div>
+          <div class="tt-row"><span class="tt-k">当前命中</span><span class="tt-v" style="color:var(--purple)">${d.actN.toLocaleString()} / ${d.baseN.toLocaleString()} 局</span></div>
+          <div class="tt-row"><span class="tt-k">该档胜率</span><span class="tt-v" style="color:#f8fafc">${d.wr != null ? d.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
       .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("skipBand", d.id));
+      .on("click", () => toggleFilter("skipBand", d.side));
 
-    grp.append("rect").attr("x", bx).attr("y", y(d.baseN)).attr("width", bw).attr("height", ih - y(d.baseN))
-      .attr("rx", 4).attr("fill", "rgba(148, 163, 184, 0.16)").attr("stroke", "rgba(148, 163, 184, 0.34)").attr("stroke-dasharray", "3,2");
+    grp.append("rect").attr("x", bx).attr("y", yCnt(d.baseN)).attr("width", bw).attr("height", topH - yCnt(d.baseN))
+      .attr("rx", 2.5).attr("fill", "rgba(148, 163, 184, 0.16)").attr("stroke", "rgba(148, 163, 184, 0.3)").attr("stroke-dasharray", "2,2");
 
-    const actH = d.actN > 0 ? Math.max(2, ih - y(d.actN)) : 0;
-    grp.append("rect").attr("x", bx).attr("y", ih - actH).attr("width", bw).attr("height", actH)
-      .attr("rx", 4).attr("fill", SEMANTIC_COLORS.skip)
-      .attr("opacity", !hasFlt || d.actN > 0 ? (isSel ? 0.98 : 0.85) : 0.15)
-      .attr("stroke", isSel ? "#ffffff" : "none").attr("stroke-width", isSel ? 2 : 0);
+    const ah = d.actN > 0 ? Math.max(2, topH - yCnt(d.actN)) : 0;
+    grp.append("rect").attr("x", bx).attr("y", topH - ah).attr("width", bw).attr("height", ah)
+      .attr("rx", 2.5).attr("fill", d.side === "s_high" ? SEMANTIC_COLORS.skip : "#818cf8")
+      .attr("opacity", !hasFlt || d.actN > 0 ? (isSideSel ? 0.98 : 0.84) : 0.16);
+  });
 
-    const lblY = Math.min(ih - 14, y(hasFlt ? d.actN : d.baseN) - 13);
-    grp.append("text").attr("x", cx).attr("y", Math.max(2, lblY))
-      .attr("text-anchor", "middle").attr("fill", "#f3e8ff").attr("font-size", 9.6).attr("font-weight", 800)
-      .text(d.actN.toLocaleString());
-    grp.append("text").attr("x", cx).attr("y", Math.max(12, lblY + 10))
-      .attr("text-anchor", "middle").attr("fill", "#c4b5fd").attr("font-size", 8.8).attr("font-weight", 700)
-      .text(d.wr != null ? `胜${d.wr}%` : "-");
+  // 叠加亮白胜率走势折线
+  const wrPts = bins.filter(d => d.wr != null);
+  if (wrPts.length >= 2) {
+    const wrLine = d3.line().x(d => x(d.key) + x.bandwidth() / 2).y(d => yWr(d.wr)).curve(d3.curveMonotoneX);
+    g.append("path").datum(wrPts).attr("fill", "none").attr("stroke", "#0b1118").attr("stroke-width", 4).attr("opacity", 0.75).attr("d", wrLine).style("pointer-events", "none");
+    g.append("path").datum(wrPts).attr("fill", "none").attr("stroke", SEMANTIC_COLORS.winRate).attr("stroke-width", 2).attr("d", wrLine).style("pointer-events", "none");
+  }
+  wrPts.forEach(d => {
+    const cx = x(d.key) + x.bandwidth() / 2, cy = yWr(d.wr);
+    g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 3.4)
+      .attr("fill", d.side === "s_high" ? "#e9d5ff" : "#ffffff").attr("stroke", "#0b1118").attr("stroke-width", 1.3)
+      .style("pointer-events", "none");
+    g.append("text").attr("x", cx).attr("y", Math.max(18, cy - 6)).attr("text-anchor", "middle")
+      .attr("fill", "#f8fafc").attr("font-size", 8.4).attr("font-weight", 800)
+      .style("paint-order", "stroke").style("stroke", "#121b28").style("stroke-width", "2.8px")
+      .style("pointer-events", "none")
+      .text(`${d.wr}%`);
+  });
+
+  // 下半区（约 42% 高度）：双列发散微条榜（左 Top 3 拒抓紫条 | 右 Top 3 必抓绿条）
+  const sepY = topH + 22;
+  const fullL = -m.left + 8, fullW = W - 16;
+  g.append("line").attr("x1", fullL).attr("x2", fullL + fullW).attr("y1", sepY).attr("y2", sepY)
+    .attr("stroke", "#253447").attr("stroke-dasharray", "3,3");
+
+  const detVer = AppState.selectedBuild || AppState.latestBuild;
+  const det = AppState.data.details[detVer] || {};
+  const topSkip3 = (det.top_skipped_cards || []).slice(0, 3);
+  const topPick3 = (det.top_picked_cards || []).slice(0, 3);
+
+  const midX = fullL + fullW / 2;
+  g.append("text").attr("x", midX - 8).attr("y", sepY + 12).attr("text-anchor", "end")
+    .attr("fill", "#c4b5fd").attr("font-size", 8.8).attr("font-weight", 800).text(`◀ ${detVer} Top 3 拒抓`);
+  g.append("text").attr("x", midX + 8).attr("y", sepY + 12).attr("text-anchor", "start")
+    .attr("fill", "#6ee7b7").attr("font-size", 8.8).attr("font-weight", 800).text(`Top 3 必抓 ▶`);
+
+  const listTop = sepY + 18;
+  const listH = Math.max(58, ih - listTop);
+  const rowH = listH / 3;
+  const barH = Math.max(10, Math.min(16, rowH - 6));
+  const halfW = fullW / 2 - 4;
+  const nameColW = Math.min(54, Math.max(42, Math.round(halfW * 0.28)));
+  const pctColW = 30;
+  const maxMiniBar = Math.max(30, halfW - nameColW - pctColW - 8);
+  const xMini = d3.scaleLinear().domain([0, 100]).range([0, maxMiniBar]);
+  const shortCard = s => s.length > 5 ? s.slice(0, 4) + "…" : s;
+
+  g.append("line").attr("x1", midX).attr("x2", midX).attr("y1", listTop).attr("y2", listTop + listH - 2)
+    .attr("stroke", "rgba(148, 163, 184, 0.25)").attr("stroke-width", 1);
+
+  // 左列：拒抓（紫条从中间向左发散）
+  topSkip3.forEach((c, idx) => {
+    const cy = listTop + idx * rowH + rowH / 2;
+    const bw = xMini(c.pass_rate || 0);
+    const rg = g.append("g").style("cursor", "default")
+      .on("mouseenter", event => {
+        showTip(`
+          <div class="tt-title">${c.name}（${detVer} · 高拒抓）</div>
+          <div class="tt-row"><span class="tt-k">拒抓率</span><span class="tt-v" style="color:var(--purple)">${fmt1(c.pass_rate)}%</span></div>
+          <div class="tt-row"><span class="tt-k">拒抓 / 出现</span><span class="tt-v">${Math.max(0, c.offered - c.picked)} / ${c.offered}</span></div>
+        `, event);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+
+    rg.append("rect").attr("x", fullL).attr("y", cy - rowH / 2 + 1).attr("width", halfW).attr("height", rowH - 2).attr("fill", "transparent");
+    rg.append("rect").attr("x", midX - 4 - maxMiniBar).attr("y", cy - barH / 2).attr("width", maxMiniBar).attr("height", barH).attr("rx", 2.5).attr("fill", "rgba(167, 139, 250, 0.1)");
+    rg.append("rect").attr("x", midX - 4 - bw).attr("y", cy - barH / 2).attr("width", bw).attr("height", barH).attr("rx", 2.5).attr("fill", SEMANTIC_COLORS.skip).attr("opacity", 0.9);
+    rg.append("text").attr("x", midX - 8 - maxMiniBar).attr("y", cy + 3).attr("text-anchor", "end")
+      .attr("fill", "#e9d5ff").attr("font-size", 8.6).attr("font-weight", 700).text(`${Math.round(c.pass_rate)}%`);
+    rg.append("text").attr("x", fullL + 2).attr("y", cy + 3).attr("text-anchor", "start")
+      .attr("fill", "#cbd5e1").attr("font-size", 8.8).attr("font-weight", 700).text(shortCard(c.name));
+  });
+
+  // 右列：必抓（绿条从中间向右发散）
+  topPick3.forEach((c, idx) => {
+    const cy = listTop + idx * rowH + rowH / 2;
+    const bw = xMini(c.pick_rate || 0);
+    const rg = g.append("g").style("cursor", "default")
+      .on("mouseenter", event => {
+        showTip(`
+          <div class="tt-title">${c.name}（${detVer} · 高抓取）</div>
+          <div class="tt-row"><span class="tt-k">抓取率</span><span class="tt-v" style="color:var(--green)">${fmt1(c.pick_rate)}%</span></div>
+          <div class="tt-row"><span class="tt-k">抓取 / 出现</span><span class="tt-v">${c.picked} / ${c.offered}</span></div>
+        `, event);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+
+    rg.append("rect").attr("x", midX + 4).attr("y", cy - rowH / 2 + 1).attr("width", halfW).attr("height", rowH - 2).attr("fill", "transparent");
+    rg.append("rect").attr("x", midX + 4).attr("y", cy - barH / 2).attr("width", maxMiniBar).attr("height", barH).attr("rx", 2.5).attr("fill", "rgba(52, 211, 153, 0.1)");
+    rg.append("rect").attr("x", midX + 4).attr("y", cy - barH / 2).attr("width", bw).attr("height", barH).attr("rx", 2.5).attr("fill", SEMANTIC_COLORS.weak).attr("opacity", 0.9);
+    rg.append("text").attr("x", midX + 8 + maxMiniBar).attr("y", cy + 3).attr("text-anchor", "start")
+      .attr("fill", "#a7f3d0").attr("font-size", 8.6).attr("font-weight", 700).text(`${Math.round(c.pick_rate)}%`);
+    rg.append("text").attr("x", fullL + fullW - 2).attr("y", cy + 3).attr("text-anchor", "end")
+      .attr("fill", "#cbd5e1").attr("font-size", 8.8).attr("font-weight", 700).text(shortCard(c.name));
   });
 }
 
@@ -4163,52 +4532,60 @@ function renderCfWipe() {
   const hasFlt = hasAnyFilter();
   const bossNames = AppState.data.boss_names || [];
 
-  const W = getWidth("#chart-cf-wipe", 240);
+  const W = getWidth("#chart-cf-wipe", 260);
   const H = getChartHeight("#chart-cf-wipe", 220, 520, 0.36);
-  const m = { top: 16, right: 10, bottom: 8, left: 10 };
+  const m = { top: 18, right: 10, bottom: 8, left: 10 };
   const iw = Math.max(120, W - m.left - m.right);
   const ih = Math.max(130, H - m.top - m.bottom);
 
   const box = d3.select("#chart-cf-wipe").html("");
   const svg = createSvg(box, W, H, isCockpitWidescreen());
+  const defs = svg.append("defs");
+  const hiGrad = defs.append("linearGradient").attr("id", "cfWipeHiZoneGrad").attr("x1", "0%").attr("y1", "0%").attr("x2", "0%").attr("y2", "100%");
+  hiGrad.append("stop").attr("offset", "0%").attr("stop-color", SEMANTIC_COLORS.highWipe).attr("stop-opacity", 0.28);
+  hiGrad.append("stop").attr("offset", "100%").attr("stop-color", SEMANTIC_COLORS.highWipe).attr("stop-opacity", 0.04);
+
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  // 上半：进三层 Boss 血量分布直方条（10 桶）+ ≥80% 线 + 高血暴毙率胶囊
+  // 上半：进三层 Boss 血量平滑密度直方图 + ≥80% 微红底光 + 中位血量线
   const actEntries = filtered.filter(r => r[8] >= 0 && r[11] === 0);
   const hiEntries = actEntries.filter(r => r[8] >= 80);
   const hiWipes = hiEntries.filter(r => r[9] === 2).length;
   const hiWipeRate = hiEntries.length ? (hiWipes / hiEntries.length * 100).toFixed(1) : "-";
+  const actHpVals = filtered.filter(r => r[8] >= 0).map(r => r[8]).sort(d3.ascending);
+  const medHp = actHpVals.length ? d3.quantile(actHpVals, 0.5) : null;
 
   const isHiOut = FilterState.outcome === "e_high_wipe";
   const hdrG = g.append("g").style("cursor", "pointer").on("click", () => toggleFilter("outcome", "e_high_wipe"));
-  hdrG.append("text").attr("x", 0).attr("y", -2).attr("fill", "#9fb0c6").attr("font-size", 9.3).attr("font-weight", 700)
-    .text("进Boss血量分布");
-  const badgeTxt = hdrG.append("text").attr("x", iw).attr("y", -2).attr("text-anchor", "end")
-    .attr("fill", isHiOut ? "#ffffff" : "#fca5a5").attr("font-size", 9.3).attr("font-weight", 800)
+  hdrG.append("text").attr("x", 0).attr("y", -3).attr("fill", "#9fb0c6").attr("font-size", 9.1).attr("font-weight", 700)
+    .text(`进Boss血量${medHp != null ? " · 中位" + Math.round(medHp) + "%" : ""}`);
+  const badgeTxt = hdrG.append("text").attr("x", iw).attr("y", -3).attr("text-anchor", "end")
+    .attr("fill", isHiOut ? "#ffffff" : "#fca5a5").attr("font-size", 9.1).attr("font-weight", 800)
     .text(`≥80%暴毙 ${hiWipeRate}% (${hiWipes}/${hiEntries.length})`);
   const btw = badgeTxt.node().getComputedTextLength();
-  hdrG.insert("rect", "text").attr("x", iw - btw - 8).attr("y", -12).attr("width", btw + 12).attr("height", 14).attr("rx", 4)
+  hdrG.insert("rect", "text").attr("x", iw - btw - 8).attr("y", -13.5).attr("width", btw + 12).attr("height", 14.5).attr("rx", 4)
     .attr("fill", isHiOut ? "rgba(248, 113, 113, 0.42)" : "rgba(248, 113, 113, 0.14)")
     .attr("stroke", isHiOut ? "#ffffff" : "rgba(248, 113, 113, 0.45)");
 
-  const histTop = 6, histH = Math.max(46, Math.round(ih * 0.34));
+  const histTop = 6, histH = Math.max(48, Math.round(ih * 0.34));
   const binsBase = Array(10).fill(0), binsAct = Array(10).fill(0);
   all.forEach(r => { if (r[8] >= 0) binsBase[Math.min(9, Math.floor(r[8] / 10))]++; });
   filtered.forEach(r => { if (r[8] >= 0) binsAct[Math.min(9, Math.floor(r[8] / 10))]++; });
   const xHist = d3.scaleLinear().domain([0, 10]).range([0, iw]);
-  const yHist = d3.scaleLinear().domain([0, Math.max(10, d3.max(binsBase))]).range([histTop + histH, histTop]);
+  const yHist = d3.scaleLinear().domain([0, Math.max(10, d3.max(binsBase) * 1.08)]).range([histTop + histH, histTop]);
 
+  // ≥80% 高血红渐变预警区
   g.append("rect").attr("x", xHist(8)).attr("y", histTop).attr("width", xHist(10) - xHist(8)).attr("height", histH)
-    .attr("fill", "rgba(96, 165, 250, 0.12)");
+    .attr("fill", "url(#cfWipeHiZoneGrad)");
 
   for (let b = 0; b < 10; b++) {
     const bx = xHist(b) + 1.5, bw = Math.max(4, xHist(b + 1) - xHist(b) - 3);
     g.append("rect").attr("x", bx).attr("y", yHist(binsBase[b])).attr("width", bw).attr("height", histTop + histH - yHist(binsBase[b]))
-      .attr("rx", 2).attr("fill", "rgba(148, 163, 184, 0.2)");
+      .attr("rx", 2).attr("fill", "rgba(148, 163, 184, 0.18)");
     const ah = binsAct[b] > 0 ? Math.max(2, histTop + histH - yHist(binsAct[b])) : 0;
     g.append("rect").attr("x", bx).attr("y", histTop + histH - ah).attr("width", bw).attr("height", ah)
       .attr("rx", 2).attr("fill", b >= 8 ? SEMANTIC_COLORS.highWipe : SEMANTIC_COLORS.wipeScore)
-      .attr("opacity", !hasFlt || binsAct[b] > 0 ? 0.88 : 0.15)
+      .attr("opacity", !hasFlt || binsAct[b] > 0 ? 0.86 : 0.15)
       .on("mouseenter", event => {
         showTip(`
           <div class="tt-title">进三层 Boss 血量 ${b * 10}% ~ ${(b + 1) * 10}%</div>
@@ -4219,14 +4596,30 @@ function renderCfWipe() {
       .on("mousemove", moveTip)
       .on("mouseleave", hideTip);
   }
-  g.append("line").attr("x1", xHist(8)).attr("x2", xHist(8)).attr("y1", histTop).attr("y2", histTop + histH)
-    .attr("stroke", "#60a5fa").attr("stroke-dasharray", "3,2").attr("stroke-width", 1.4);
-  g.append("text").attr("x", xHist(8) + 3).attr("y", histTop + 9).attr("fill", "#93c5fd").attr("font-size", 8.4).attr("font-weight", 700).text("≥80%");
 
-  // 下半：可点击三层 Boss 堆叠条（珊瑚红高血暴毙 + 冷灰残血战败）
+  // 平滑密度轮廓线
+  const densPts = binsAct.map((v, b) => ({ x: b + 0.5, v }));
+  g.append("path").datum(densPts).attr("fill", "none")
+    .attr("stroke", "rgba(254, 226, 226, 0.72)").attr("stroke-width", 1.5)
+    .attr("d", d3.line().x(d => xHist(d.x)).y(d => yHist(d.v)).curve(d3.curveMonotoneX))
+    .style("pointer-events", "none");
+
+  // 80% 垂直红虚线 + 当前子集中位血量线
+  g.append("line").attr("x1", xHist(8)).attr("x2", xHist(8)).attr("y1", histTop).attr("y2", histTop + histH)
+    .attr("stroke", SEMANTIC_COLORS.highWipe).attr("stroke-dasharray", "3,2").attr("stroke-width", 1.5);
+  g.append("text").attr("x", xHist(8) + 3).attr("y", histTop + 9).attr("fill", "#fca5a5").attr("font-size", 8.3).attr("font-weight", 800).text("≥80%");
+
+  if (medHp != null) {
+    const mx = xHist(Math.min(10, medHp / 10));
+    g.append("line").attr("x1", mx).attr("x2", mx).attr("y1", histTop).attr("y2", histTop + histH)
+      .attr("stroke", "#ffffff").attr("stroke-dasharray", "2,2").attr("stroke-width", 1.3).attr("opacity", 0.85)
+      .style("pointer-events", "none");
+  }
+
+  // 下半：可点击三层 Boss 堆叠条（实验体 / 永世沙漏 / 女王 / 门扉缔造者）
   const sepY = histTop + histH + 10;
   g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", sepY).attr("y2", sepY).attr("stroke", "#253447").attr("stroke-dasharray", "3,3");
-  g.append("text").attr("x", 0).attr("y", sepY + 13).attr("fill", "#9fb0c6").attr("font-size", 9.3).attr("font-weight", 700)
+  g.append("text").attr("x", 0).attr("y", sepY + 13).attr("fill", "#9fb0c6").attr("font-size", 9.1).attr("font-weight", 700)
     .text("致死三层 Boss（红高血 / 灰残血，点行反查）");
 
   const bossRows = bossNames.map((name, bIdx) => {
@@ -4240,7 +4633,7 @@ function renderCfWipe() {
   const bTop = sepY + 20;
   const bH = Math.max(76, ih - bTop);
   const yB = d3.scaleBand().domain(bossRows.map(d => d.name)).range([bTop, bTop + bH]).padding(0.24);
-  const lblW = 54, rightW = 40;
+  const lblW = 64, rightW = 40;
   const barX = lblW, maxBW = Math.max(60, iw - lblW - rightW);
   const xB = d3.scaleLinear().domain([0, Math.max(10, d3.max(bossRows, d => d.baseTot))]).range([0, maxBW]);
 
@@ -4268,7 +4661,7 @@ function renderCfWipe() {
       .attr("stroke", isSel ? "#ffffff" : "none").attr("stroke-width", isSel ? 1.4 : 0);
 
     rowG.append("text").attr("x", 0).attr("y", by + bh / 2 + 3.2)
-      .attr("fill", isSel ? "#ffffff" : "#cbd5e1").attr("font-size", 9.6).attr("font-weight", 700).text(d.name);
+      .attr("fill", isSel ? "#ffffff" : "#cbd5e1").attr("font-size", 9.5).attr("font-weight", 700).text(d.name);
 
     rowG.append("rect").attr("x", barX).attr("y", by).attr("width", xB(d.baseTot)).attr("height", bh)
       .attr("rx", 2.5).attr("fill", "rgba(148, 163, 184, 0.14)").attr("stroke", "rgba(148, 163, 184, 0.28)").attr("stroke-dasharray", "2,2");
@@ -6400,16 +6793,13 @@ function buildAct1Scene() {
             <span>爬塔第一层的前 3 场战斗固定刷新基础「弱怪池」，用来检验角色初始牌组的清怪效率与前期保血能力。</span>
           </div>
 
-          <div class="story-hero-wrap" id="storyHero1">
+          <div class="story-hero-wrap act1-hero" id="storyHero1">
             <div class="hero-dmg-pop" id="storyHeroDmgPop">-${fmt1(weakTotal)} HP</div>
             <div class="story-sprite-box">
+              <div class="story-ground-shadow"></div>
               <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手"
                 onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
               <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
-            </div>
-            <div class="story-hero-ver-tag" id="storyHero1VerTag">
-              <span><strong>${curVer}</strong> 弱怪池均总损</span>
-              <span class="hud-dmg-num">-${fmt1(weakTotal)} HP</span>
             </div>
             <div class="story-hp-card">
               <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full" id="storyHero1Badge">${curVer} · 满血</span></div>
@@ -6417,6 +6807,10 @@ function buildAct1Scene() {
                 <div class="story-hp-fill hero-full" id="storyHero1HpFill" style="width:100%;"></div>
                 <div class="story-hp-text" id="storyHero1HpText">70 / 70</div>
               </div>
+            </div>
+            <div class="story-hero-ver-tag" id="storyHero1VerTag">
+              <span><strong>${curVer}</strong> 弱怪池均总损</span>
+              <span class="hud-dmg-num">-${fmt1(weakTotal)} HP</span>
             </div>
           </div>
 
@@ -6691,6 +7085,7 @@ function buildInterludeScene() {
 
           <div class="story-walk-hero">
             <div class="story-sprite-box">
+              <div class="story-ground-shadow"></div>
               <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手行进中"
                 onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
               <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
@@ -6736,8 +7131,9 @@ function buildAct4Scene() {
             <span>带着 ≥80% 健康血量甚至满血进入三层 Boss 房，本该十拿九稳——但如果卡组终局爆发与防线跟不上机制惩罚，依然会当场暴毙。</span>
           </div>
 
-          <div class="story-hero-wrap" id="storyHero4">
+          <div class="story-hero-wrap act4-hero" id="storyHero4">
             <div class="story-sprite-box">
+              <div class="story-ground-shadow"></div>
               <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手满血迎战"
                 onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
               <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>

@@ -79,8 +79,8 @@ MANUAL_ZH_CARDS = {
     "FOLLOW_THROUGH": "乘胜追击",
 }
 MANUAL_ZH_ENCOUNTERS = {
-    "DOORMAKER_BOSS": "造门者",
-    "DOORMAKER": "造门者",
+    "DOORMAKER_BOSS": "门扉缔造者",
+    "DOORMAKER": "门扉缔造者",
 }
 
 

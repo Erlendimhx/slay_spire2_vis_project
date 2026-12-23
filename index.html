@@ -509,6 +509,13 @@
     }
 
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-item.dim-legend {
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .legend-item.dim-legend:hover { background: rgba(255, 255, 255, 0.07); color: #ffffff; }
     .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     .legend-diamond {
       width: 8px; height: 8px; display: inline-block;
@@ -634,6 +641,42 @@
       justify-content: center;
       flex: 1 1 0;
       min-height: 150px;
+    }
+
+    .overview-head {
+      padding: 0 16px;
+      margin-bottom: 10px;
+    }
+
+    .overview-head .card-head { margin-bottom: 6px; }
+    .overview-head .legend-bar { margin-bottom: 0; }
+
+    .overview-subpanel {
+      background: var(--bg);
+      border: 1px solid #1e2c3d;
+      border-radius: 8px;
+      padding: 6px 6px 2px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .overview-subpanel-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .overview-subpanel .chart-wrap {
+      min-height: 380px;
+      align-items: flex-start;
     }
 
     .empty-msg {
@@ -808,34 +851,44 @@
     <!-- ===== 板块 0：总览 ===== -->
     <section id="tab-overview" class="tab-panel active">
       <div class="takeaway-bar" id="takeaway-overview"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="card flex-fill-lg" style="margin-bottom:12px;">
+      <div class="overview-head">
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-title">
-              猎人 A10 胜率走势（上）与综合体验分拆解（下）
+              猎人 A10 胜率 × 综合体验分
               <span class="scope-tag dyn-ver-scope">跨版本对比</span>
             </div>
-            <div class="card-sub">上半看胜率（浅带为统计误差范围），下半看四项体验得分合计；点击任意版本查看下方详情</div>
           </div>
           <div class="card-actions">
             <span class="info-trigger" tabindex="0">ⓘ 口径说明
               <div class="info-popover">
-                <strong>统一评分尺（默认，固定机制标尺）：</strong><br/>
-                一层小怪均伤 [1.5, 5.5]血、高血进三层Boss翻车率 [0%, 60%]、一层敲牌率 [35%, 75%]、第4抓起跳牌率 [5%, 30%]，线性映射至 0～100 分。<br/><br/>
-                <strong>版本内对比尺（相对极差标尺）：</strong>按各版本实测极值外扩 20% 映射，便于做版本间敏感性对照。<br/><br/>
-                <strong>统计说明：</strong>上轨浅带为 95% Wilson 置信区间；左侧四项滑块实时自动归一化，合计恒为 100%。
+                <strong>坐标：</strong>横轴综合体验分，纵轴 A10 胜率（两轴聚焦当前区间）；虚线为跨版本平均，竖线为 95% 置信区间。<br/><br/>
+                <strong>构成：</strong>每段 = 权重 × 维度子分，相加为总分；权重自动归一化。<br/><br/>
+                <strong>评分尺：</strong>统一尺按固定区间映射，对比尺按版本极差外扩 20% 映射。
               </div>
             </span>
           </div>
         </div>
         <div class="legend-bar">
-          <span class="legend-item"><span class="legend-line" style="background:#f8fafc"></span>上：A10 胜率（浅带为误差范围）</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>选牌顺手度</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#e2e8f0"></span>版本（竖线：95% 置信区间）</span>
+          <span class="legend-item"><span class="legend-line" style="background:#94a3b8;height:1.6px"></span>演进</span>
+          <span class="legend-item"><span class="legend-line" style="background:transparent;border-top:2px dashed #94a3b8;height:0;"></span>虚线：平均</span>
+          <span class="legend-item dim-legend" data-dim="weak" title="点击置左"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
+          <span class="legend-item dim-legend" data-dim="wipe" title="点击置左"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
+          <span class="legend-item dim-legend" data-dim="smith" title="点击置左"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
+          <span class="legend-item dim-legend" data-dim="skip" title="点击置左"><span class="swatch" style="background:var(--purple)"></span>选牌顺手度</span>
         </div>
-        <div class="chart-wrap" id="chart-overview-main"></div>
+      </div>
+
+      <div class="row row-overview-bot" style="margin-bottom:12px;">
+        <div class="overview-subpanel">
+          <div class="overview-subpanel-title"><span>演变轨迹</span></div>
+          <div class="chart-wrap" id="chart-overview-quadrant"></div>
+        </div>
+        <div class="overview-subpanel">
+          <div class="overview-subpanel-title"><span>得分构成</span></div>
+          <div class="chart-wrap" id="chart-overview-composition"></div>
+        </div>
       </div>
 
       <div class="row row-overview-bot flex-fill-sm">
@@ -1244,7 +1297,8 @@ const AppState = {
   weakHi15Only: false,
   selectedBoss: null,
   smithTrendCtx: null,
-  weights: { weak: 1, wipe: 1, smith: 1, skip: 1 }
+  weights: { weak: 1, wipe: 1, smith: 1, skip: 1 },
+  dimOrder: ["weak", "wipe", "smith", "skip"]
 };
 
 const tooltip = d3.select("#tooltip");
@@ -1525,150 +1579,368 @@ function renderOverview() {
   renderKpiTiles();
 }
 
+function overviewTooltipHtml(d) {
+  const ci = d.win_rate_ci ? `${fmt1(d.win_rate_ci[0])}% ~ ${fmt1(d.win_rate_ci[1])}%` : "-";
+  const dimRows = DIM_META.map(dm => `
+    <div class="tt-row">
+      <span class="tt-k"><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${dm.color};margin-right:5px;"></span>${dm.label}</span>
+      <span class="tt-v">+${fmt1(d.bd.contrib[dm.key])} 分</span>
+    </div>`).join("");
+  return `
+    <div class="tt-title">${d.build_id} · 综合体验 ${fmt1(d.bd.total)} 分</div>
+    <div class="tt-row"><span class="tt-k">A10 通关率</span><span class="tt-v">${fmt1(d.win_rate)}%</span></div>
+    <div class="tt-row"><span class="tt-k">95% 置信区间</span><span class="tt-v">${ci}</span></div>
+    <div class="tt-row"><span class="tt-k">样本量</span><span class="tt-v">${d.sample_runs} 局</span></div>
+    <div style="height:1px;background:#253447;margin:5px 0;"></div>
+    ${dimRows}
+  `;
+}
+
 function renderOverviewMain() {
   const summary = AppState.data.summary;
   const rows = summary.map(d => ({ ...d, bd: computeBreakdown(d) }));
+  if (!rows.length) return;
+  renderOverviewQuadrant(rows);
+  renderOverviewComposition(rows);
+}
 
-  const W = getWidth("#chart-overview-main", 520);
-  const m = { top: 30, right: 24, bottom: 38, left: 52 };
-  const gapH = 26;
-  const boxH = getChartHeight("#chart-overview-main", 360, 680, 0.44);
-  const totalInner = Math.max(260, boxH - m.top - m.bottom - gapH);
-  const topH = Math.round(totalInner * 0.37);
-  const botH = totalInner - topH;
-  const H = m.top + topH + gapH + botH + m.bottom;
-  const iw = W - m.left - m.right;
+function renderOverviewQuadrant(rows) {
+  const box = d3.select("#chart-overview-quadrant").html("");
+  const W = getWidth("#chart-overview-quadrant", 380);
+  const H = 414;
+  const m = { top: 16, right: 16, bottom: 44, left: 48 };
+  const iw = Math.max(140, W - m.left - m.right);
+  const ih = H - m.top - m.bottom;
 
-  const box = d3.select("#chart-overview-main").html("");
   const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const x = d3.scaleBand().domain(rows.map(d => d.build_id)).range([0, iw]).padding(0.34);
-
-  rows.forEach(d => {
-    const cx = x(d.build_id) + x.bandwidth() / 2;
-    g.append("line")
-      .attr("x1", cx).attr("x2", cx).attr("y1", 0).attr("y2", topH + gapH + botH)
-      .attr("stroke", d.build_id === AppState.selectedBuild ? "rgba(255,255,255,0.22)" : "rgba(148,163,184,0.08)")
-      .attr("stroke-dasharray", d.build_id === AppState.selectedBuild ? "none" : "3,3");
-  });
-
-  const maxWin = Math.max(25, Math.ceil((d3.max(rows, d => d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate) + 3) / 5) * 5);
-  const yTop = d3.scaleLinear().domain([0, maxWin]).range([topH, 0]);
-  const gTop = g.append("g");
-
-  gTop.append("g").attr("class", "grid").call(d3.axisLeft(yTop).ticks(4).tickSize(-iw).tickFormat(""));
-  gTop.append("g").attr("class", "axis").call(d3.axisLeft(yTop).ticks(4).tickFormat(d => `${d}%`));
-  gTop.append("line").attr("x1", 0).attr("x2", iw).attr("y1", topH).attr("y2", topH).attr("stroke", "#2f4056");
-
-  gTop.append("path").datum(rows).attr("fill", "rgba(255, 255, 255, 0.12)")
-    .attr("d", d3.area().x(d => x(d.build_id) + x.bandwidth() / 2)
-      .y0(d => yTop(d.win_rate_ci ? d.win_rate_ci[0] : d.win_rate))
-      .y1(d => yTop(d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate)));
-
-  gTop.append("path").datum(rows).attr("fill", "none").attr("stroke", SEMANTIC_COLORS.winRate).attr("stroke-width", 2.4)
-    .attr("d", d3.line().x(d => x(d.build_id) + x.bandwidth() / 2).y(d => yTop(d.win_rate)));
-
-  gTop.selectAll("circle.wdot").data(rows).join("circle")
-    .attr("cx", d => x(d.build_id) + x.bandwidth() / 2).attr("cy", d => yTop(d.win_rate))
-    .attr("r", d => d.build_id === AppState.selectedBuild ? 5.6 : 4.2)
-    .attr("fill", "#0b1118").attr("stroke", SEMANTIC_COLORS.winRate).attr("stroke-width", 2.2)
-    .style("cursor", "pointer")
-    .on("mouseenter", (event, d) => {
-      const ci = d.win_rate_ci ? `${fmt1(d.win_rate_ci[0])}% ~ ${fmt1(d.win_rate_ci[1])}%` : "-";
-      showTip(`
-        <div class="tt-title">${d.build_id} · A10 抽样通关率</div>
-        <div class="tt-row"><span class="tt-k">通关率</span><span class="tt-v">${fmt1(d.win_rate)}%</span></div>
-        <div class="tt-row"><span class="tt-k">95% Wilson CI</span><span class="tt-v">${ci}</span></div>
-        <div class="tt-row"><span class="tt-k">样本量</span><span class="tt-v">${d.sample_runs} 局</span></div>
-        <div class="tt-row"><span class="tt-k">综合舒适度</span><span class="tt-v" style="color:var(--green)">${fmt1(d.bd.total)} 分</span></div>
-      `, event);
-    })
-    .on("mousemove", moveTip)
-    .on("mouseleave", hideTip)
-    .on("click", (_, d) => selectBuild(d.build_id));
-
-  gTop.selectAll("text.wlbl").data(rows).join("text")
-    .attr("x", d => x(d.build_id) + x.bandwidth() / 2).attr("y", d => yTop(d.win_rate) - 10)
-    .attr("text-anchor", "middle").attr("fill", "#f8fafc").attr("font-size", 11).attr("font-weight", 700)
-    .text(d => `${fmt1(d.win_rate)}%`);
-
-  // 极简图内拐点批注（低谷 & 回暖高点，带留白与防溢出约束）
-  if (rows.length >= 3) {
-    const minIdx = rows.reduce((best, r, i) => (r.win_rate < rows[best].win_rate ? i : best), 0);
-    const minRow = rows[minIdx];
-    const postRows = rows.slice(minIdx + 1);
-    const peakPool = postRows.length ? postRows : rows;
-    const peakRow = peakPool.reduce((best, r) => (r.win_rate >= best.win_rate ? r : best), peakPool[0]);
-
-    const drawBadge = (cx, anchorY, badgeY, text, fg, bg, bd) => {
-      const annoG = gTop.append("g").style("pointer-events", "none");
-      const txt = annoG.append("text").attr("x", cx).attr("y", badgeY + 3.5)
-        .attr("text-anchor", "middle").attr("fill", fg).attr("font-size", 9.8).attr("font-weight", 700)
-        .text(text);
-      const tw = txt.node().getComputedTextLength();
-      const bw = tw + 12, bh = 17;
-      const clampedX = Math.max(bw / 2 + 2, Math.min(iw - bw / 2 - 2, cx));
-      txt.attr("x", clampedX);
-      annoG.insert("rect", "text")
-        .attr("x", clampedX - bw / 2).attr("y", badgeY - bh / 2)
-        .attr("width", bw).attr("height", bh).attr("rx", 4)
-        .attr("fill", bg).attr("stroke", bd).attr("stroke-width", 1);
-      const lineEndY = badgeY > anchorY ? badgeY - bh / 2 : badgeY + bh / 2;
-      annoG.insert("line", "rect")
-        .attr("x1", cx).attr("x2", clampedX).attr("y1", anchorY).attr("y2", lineEndY)
-        .attr("stroke", bd).attr("stroke-width", 1.1).attr("stroke-dasharray", "2,2");
-    };
-
-    const minCx = x(minRow.build_id) + x.bandwidth() / 2;
-    const minY = yTop(minRow.win_rate);
-    const minBadgeY = Math.min(topH - 13, minY + 32);
-    if (minBadgeY - minY >= 18) {
-      drawBadge(minCx, minY + 7, minBadgeY, `低谷 ${fmt1(minRow.win_rate)}%`, "#fca5a5", "rgba(248, 113, 113, 0.16)", "rgba(248, 113, 113, 0.55)");
-    }
-
-    if (peakRow && peakRow.build_id !== minRow.build_id) {
-      const pkCx = x(peakRow.build_id) + x.bandwidth() / 2;
-      const pkY = yTop(peakRow.win_rate);
-      const topRoom = pkY - 22;
-      if (topRoom >= 16) {
-        drawBadge(pkCx, pkY - 22, Math.max(-12, pkY - 38), `回暖 ${fmt1(peakRow.win_rate)}%`, "#6ee7b7", "rgba(52, 211, 153, 0.16)", "rgba(52, 211, 153, 0.55)");
-      } else {
-        drawBadge(pkCx, pkY + 8, Math.min(topH - 13, pkY + 30), `回暖 ${fmt1(peakRow.win_rate)}%`, "#6ee7b7", "rgba(52, 211, 153, 0.16)", "rgba(52, 211, 153, 0.55)");
-      }
-    }
+  const totals = rows.map(d => d.bd.total);
+  const tMin = d3.min(totals), tMax = d3.max(totals);
+  const tSpan = Math.max(tMax - tMin, 1);
+  const tPad = Math.max(2.4, tSpan * 0.26);
+  let xLow = Math.max(0, Math.floor((tMin - tPad) * 2) / 2);
+  let xHigh = Math.min(100, Math.ceil((tMax + tPad) * 2) / 2);
+  if (xHigh - xLow < 8) {
+    const mid = (tMin + tMax) / 2;
+    xLow = Math.max(0, mid - 4);
+    xHigh = Math.min(100, mid + 4);
   }
 
-  const yBot = d3.scaleLinear().domain([0, 100]).range([botH, 0]);
-  const gBot = g.append("g").attr("transform", `translate(0,${topH + gapH})`);
+  const winLows = rows.map(d => d.win_rate_ci ? d.win_rate_ci[0] : d.win_rate);
+  const winHighs = rows.map(d => d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate);
+  const wMin = d3.min(winLows), wMax = d3.max(winHighs);
+  const wSpan = Math.max(wMax - wMin, 1);
+  const wPad = Math.max(1.0, wSpan * 0.12);
+  let yLow = Math.max(0, Math.floor((wMin - wPad) * 2) / 2);
+  let yHigh = Math.min(100, Math.ceil((wMax + wPad) * 2) / 2);
+  if (yHigh - yLow < 4) {
+    const mid = (wMin + wMax) / 2;
+    yLow = Math.max(0, mid - 2);
+    yHigh = Math.min(100, mid + 2);
+  }
 
-  gBot.append("g").attr("class", "grid").call(d3.axisLeft(yBot).ticks(5).tickSize(-iw).tickFormat(""));
-  drawVersionXAxis(gBot, x, iw, rows.length, botH);
-  gBot.append("g").attr("class", "axis").call(d3.axisLeft(yBot).ticks(5).tickFormat(d => `${d}分`));
+  const x = d3.scaleLinear().domain([xLow, xHigh]).range([0, iw]);
+  const y = d3.scaleLinear().domain([yLow, yHigh]).range([ih, 0]);
+  const xMid = d3.mean(rows, d => d.bd.total);
+  const yMid = d3.mean(rows, d => d.win_rate);
+  const qx = x(xMid), qy = y(yMid);
 
-  gBot.append("line").attr("x1", 0).attr("x2", iw).attr("y1", yBot(50)).attr("y2", yBot(50))
-    .attr("stroke", "#475569").attr("stroke-dasharray", "5,4");
+  // 四象限底色
+  const quadrants = [
+    { x: 0, y: 0, w: qx, h: qy, fill: "rgba(251,191,36,0.055)" },
+    { x: qx, y: 0, w: iw - qx, h: qy, fill: "rgba(52,211,153,0.06)" },
+    { x: 0, y: qy, w: qx, h: ih - qy, fill: "rgba(248,113,113,0.055)" },
+    { x: qx, y: qy, w: iw - qx, h: ih - qy, fill: "rgba(96,165,250,0.055)" }
+  ];
+  quadrants.forEach(q => {
+    if (q.w <= 0 || q.h <= 0) return;
+    g.append("rect").attr("x", q.x).attr("y", q.y).attr("width", q.w).attr("height", q.h).attr("fill", q.fill);
+  });
 
-  const stackGen = d3.stack().keys(DIM_META.map(d => d.key)).value((d, key) => d.bd.contrib[key]);
+  // 网格与坐标轴
+  const fmtTick = v => Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
+  g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(""));
+  g.append("g").attr("class", "grid").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).ticks(5).tickSize(-ih).tickFormat(""));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(d => `${fmtTick(d)}分`));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(5).tickFormat(d => `${fmtTick(d)}%`));
+  g.append("text").attr("x", iw).attr("y", ih + 38).attr("text-anchor", "end")
+    .attr("fill", "#8a9cb2").attr("font-size", 10).text("综合体验分");
+  g.append("text").attr("transform", "rotate(-90)").attr("x", -ih / 2).attr("y", -34)
+    .attr("text-anchor", "middle").attr("fill", "#8a9cb2").attr("font-size", 10)
+    .text("A10 胜率（%）");
+
+  // 均值分界虚线
+  g.append("line").attr("x1", qx).attr("x2", qx).attr("y1", 0).attr("y2", ih)
+    .attr("stroke", "rgba(148,163,184,0.45)").attr("stroke-dasharray", "4,4").style("pointer-events", "none");
+  g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", qy).attr("y2", qy)
+    .attr("stroke", "rgba(148,163,184,0.45)").attr("stroke-dasharray", "4,4").style("pointer-events", "none");
+
+  // 四象限标签（单行短标签）
+  const qLabels = [
+    { x: 8, y: 17, anchor: "start", color: "#fbbf24", text: "坐牢区 · 高胜率低舒适" },
+    { x: iw - 8, y: 17, anchor: "end", color: "#34d399", text: "甜蜜区 · 高胜率高舒适" },
+    { x: 8, y: ih - 8, anchor: "start", color: "#f87171", text: "崩坏区 · 低胜率低舒适" },
+    { x: iw - 8, y: ih - 8, anchor: "end", color: "#60a5fa", text: "自由区 · 低胜率高舒适" }
+  ];
+  qLabels.forEach(ql => {
+    g.append("text").attr("x", ql.x).attr("y", ql.y).attr("text-anchor", ql.anchor)
+      .attr("fill", ql.color).attr("fill-opacity", 0.82).attr("font-size", 10.2).attr("font-weight", 700)
+      .style("pointer-events", "none").text(ql.text);
+  });
+
+  const pts = rows.map(d => ({ ...d, cx: x(d.bd.total), cy: y(d.win_rate) }));
+  const selected = AppState.selectedBuild;
+
+  // 箭头定义（普通 / 高亮）
+  const defs = svg.append("defs");
+  [["overviewArrow", "#94a3b8"], ["overviewArrowHi", "#e2e8f0"]].forEach(([id, color]) => {
+    defs.append("marker").attr("id", id).attr("viewBox", "0 0 10 10")
+      .attr("refX", 9).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6)
+      .attr("markerUnits", "userSpaceOnUse").attr("orient", "auto")
+      .append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", color);
+  });
+
+  // 演进轨迹箭头
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const dx = b.cx - a.cx, dy = b.cy - a.cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist <= 20) continue;
+    const ux = dx / dist, uy = dy / dist;
+    const hi = a.build_id === selected || b.build_id === selected;
+    const aOffset = (a.build_id === selected ? 7 : 5.4) + 2.0;
+    const bOffset = (b.build_id === selected ? 7 : 5.4) + 2.6;
+    const sx = a.cx + ux * aOffset, sy = a.cy + uy * aOffset;
+    const ex = b.cx - ux * bOffset, ey = b.cy - uy * bOffset;
+    g.append("path").attr("d", `M${sx},${sy} L${ex},${ey}`)
+      .attr("fill", "none").attr("stroke", hi ? "#cbd5e1" : "#94a3b8")
+      .attr("stroke-opacity", hi ? 0.88 : 0.5)
+      .attr("stroke-width", hi ? 2 : 1.5)
+      .attr("marker-end", `url(#${hi ? "overviewArrowHi" : "overviewArrow"})`)
+      .style("pointer-events", "none");
+  }
+
+  // Wilson CI 竖线
+  pts.forEach(d => {
+    if (!d.win_rate_ci) return;
+    const sel = d.build_id === selected;
+    const y0 = y(d.win_rate_ci[0]), y1 = y(d.win_rate_ci[1]);
+    const stroke = sel ? "rgba(255,255,255,0.45)" : "rgba(203,213,225,0.22)";
+    g.append("line").attr("x1", d.cx).attr("x2", d.cx).attr("y1", y1).attr("y2", y0)
+      .attr("stroke", stroke).attr("stroke-width", sel ? 1.25 : 1).style("pointer-events", "none");
+    [y0, y1].forEach(yy => {
+      g.append("line").attr("x1", d.cx - 3.2).attr("x2", d.cx + 3.2).attr("y1", yy).attr("y2", yy)
+        .attr("stroke", stroke).attr("stroke-width", sel ? 1.15 : 0.9).style("pointer-events", "none");
+    });
+  });
+
+  const bindTip = (sel, d) => {
+    sel.style("cursor", "pointer")
+      .on("mouseenter", (event) => showTip(overviewTooltipHtml(d), event))
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip)
+      .on("click", () => selectBuild(d.build_id));
+  };
+
+  // 数据点（选中点最后绘制置顶）
+  const sortedPts = [...pts].sort((a, b) => {
+    const sa = a.build_id === selected ? 1 : 0;
+    const sb = b.build_id === selected ? 1 : 0;
+    return sa - sb;
+  });
+  sortedPts.forEach(d => {
+    const sel = d.build_id === selected;
+    if (sel) {
+      g.append("circle").attr("cx", d.cx).attr("cy", d.cy).attr("r", 12)
+        .attr("fill", "rgba(52,211,153,0.10)").attr("stroke", "rgba(52,211,153,0.5)")
+        .attr("stroke-width", 1.2).style("pointer-events", "none");
+    }
+    const dot = g.append("circle").attr("cx", d.cx).attr("cy", d.cy)
+      .attr("r", sel ? 7 : 5.4)
+      .attr("fill", sel ? "#ffffff" : "#cbd5e1")
+      .attr("stroke", sel ? "#34d399" : "#0b1118")
+      .attr("stroke-width", sel ? 2.4 : 1.5);
+    bindTip(dot, d);
+  });
+
+  // 版本标签：贪心避让，避免密集区文字互相压盖
+  const estTextW = (text, fs) => {
+    let w = 0;
+    for (const ch of String(text)) {
+      if (/[\u3000-\u9fff\uff00-\uffef]/.test(ch)) w += fs;
+      else if (ch === "." || ch === " " || ch === "·") w += fs * 0.36;
+      else if (ch === "v" || ch === "i" || ch === "l") w += fs * 0.32;
+      else w += fs * 0.58;
+    }
+    return w;
+  };
+  const overlapArea = (a, b, pad = 2.5) => {
+    const ox = Math.min(a.x1, b.x1 + pad) - Math.max(a.x0, b.x0 - pad);
+    const oy = Math.min(a.y1, b.y1 + pad) - Math.max(a.y0, b.y0 - pad);
+    return ox > 0 && oy > 0 ? ox * oy : 0;
+  };
+  const boxForText = (xPos, yPos, anchor, text, fs) => {
+    const w = estTextW(text, fs);
+    const left = anchor === "start" ? xPos : (anchor === "end" ? xPos - w : xPos - w / 2);
+    return { x0: left, y0: yPos - fs, x1: left + w, y1: yPos + 2.5 };
+  };
+
+  const fixedBoxes = [];
+  qLabels.forEach(ql => {
+    fixedBoxes.push(boxForText(ql.x, ql.y, ql.anchor, ql.text, 10.2));
+  });
+  const pointBoxes = pts.map(d => ({
+    x0: d.cx - 8, x1: d.cx + 8, y0: d.cy - 8, y1: d.cy + 8
+  }));
+  const placedBoxes = [];
+  const labelOrder = [...pts].sort((a, b) => {
+    const sa = a.build_id === selected ? 1 : 0;
+    const sb = b.build_id === selected ? 1 : 0;
+    return sa - sb;
+  });
+
+  labelOrder.forEach(d => {
+    const sel = d.build_id === selected;
+    const fs = sel ? 11.2 : 10.4;
+    const gap = (sel ? 7 : 5.4) + 4.2;
+    const candidates = [
+      { anchor: "middle", dx: 0, dy: -(gap + 3) },
+      { anchor: "start", dx: gap + 2, dy: 4 },
+      { anchor: "end", dx: -(gap + 2), dy: 4 },
+      { anchor: "middle", dx: 0, dy: gap + 12 },
+      { anchor: "start", dx: gap, dy: -(gap - 1) },
+      { anchor: "end", dx: -gap, dy: -(gap - 1) },
+      { anchor: "start", dx: gap, dy: gap + 10 },
+      { anchor: "end", dx: -gap, dy: gap + 10 }
+    ];
+    let best = null;
+    candidates.forEach((c, idx) => {
+      const tx = d.cx + c.dx, ty = d.cy + c.dy;
+      const bx = boxForText(tx, ty, c.anchor, d.build_id, fs);
+      let penalty = idx * 0.02;
+      if (bx.x0 < 2) penalty += (2 - bx.x0) * 5000;
+      if (bx.x1 > iw - 2) penalty += (bx.x1 - (iw - 2)) * 5000;
+      if (bx.y0 < 2) penalty += (2 - bx.y0) * 5000;
+      if (bx.y1 > ih - 2) penalty += (bx.y1 - (ih - 2)) * 5000;
+      fixedBoxes.forEach(fb => { penalty += overlapArea(bx, fb) * 8; });
+      pointBoxes.forEach(pb => { penalty += overlapArea(bx, pb, 0.5) * 12; });
+      placedBoxes.forEach(pb => { penalty += overlapArea(bx, pb) * 20; });
+      if (!best || penalty < best.penalty) {
+        best = { ...c, tx, ty, fs, penalty, box: bx };
+      }
+    });
+    placedBoxes.push(best.box);
+    const lbl = g.append("text")
+      .attr("x", best.tx).attr("y", best.ty)
+      .attr("text-anchor", best.anchor)
+      .attr("fill", sel ? "#ffffff" : "#cbd5e1")
+      .attr("font-size", best.fs)
+      .attr("font-weight", sel ? 800 : 600)
+      .style("paint-order", "stroke").style("stroke", "#0b1118")
+      .style("stroke-width", "3px").style("stroke-linejoin", "round")
+      .text(d.build_id);
+    bindTip(lbl, d);
+  });
+}
+
+function renderOverviewComposition(rows) {
+  const box = d3.select("#chart-overview-composition").html("");
+  const W = getWidth("#chart-overview-composition", 360);
+  const H = 414;
+  const m = { top: 36, right: 4, bottom: 24, left: 54 };
+  const rowH = 42;
+  const rowsH = rows.length * rowH;
+  const selected = AppState.selectedBuild;
+  const colGap = 30;
+  const available = Math.max(180, W - m.left - m.right) - colGap;
+  const comfortW = available * 0.58;
+  const winX0 = comfortW + colGap;
+  const winW = available * 0.42;
+  const winMax = Math.max(25, Math.ceil((d3.max(rows, d => d.win_rate) * 1.15) / 5) * 5);
+  const winTicks = d3.ticks(0, winMax, 3);
+  const barH = 20;
+  const barY = i => i * rowH + (rowH - barH) / 2;
+  const winBarH = 14;
+  const winBarY = i => i * rowH + (rowH - winBarH) / 2;
+
+  const svg = createSvg(box, W, H);
+  const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+  const x = d3.scaleLinear().domain([0, 100]).range([0, comfortW]);
+  const xWin = d3.scaleLinear().domain([0, winMax]).range([winX0, winX0 + winW]);
+  const xMean = d3.mean(rows, d => d.bd.total);
+  const winMean = d3.mean(rows, d => d.win_rate);
+
+  // 列标题
+  const headerStyle = sel => sel
+    .attr("fill", "#8a9cb2").attr("font-size", 10).attr("font-weight", 700)
+    .style("pointer-events", "none");
+  headerStyle(g.append("text")).attr("x", -m.left + 6).attr("y", -20).attr("text-anchor", "start").text("版本");
+  headerStyle(g.append("text")).attr("x", comfortW / 2).attr("y", -20).attr("text-anchor", "middle").text("贡献（分）");
+  headerStyle(g.append("text")).attr("x", winX0 + winW / 2).attr("y", -20).attr("text-anchor", "middle").text("胜率");
+
+  // 行背景（点击/悬停命中区）
+  rows.forEach((d, i) => {
+    const sel = d.build_id === selected;
+    const bg = g.append("rect")
+      .attr("x", -m.left + 2).attr("y", i * rowH + 2)
+      .attr("width", W - 4).attr("height", rowH - 4).attr("rx", 6)
+      .attr("fill", sel ? "rgba(255,255,255,0.055)" : "transparent")
+      .attr("stroke", sel ? "rgba(255,255,255,0.20)" : "transparent")
+      .attr("stroke-width", 1)
+      .style("cursor", "pointer");
+    bg.on("mouseenter", (event) => showTip(overviewTooltipHtml(d), event))
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip)
+      .on("click", () => selectBuild(d.build_id));
+    g.append("rect").attr("x", winX0).attr("y", winBarY(i))
+      .attr("width", winW).attr("height", winBarH).attr("rx", 2)
+      .attr("fill", "#152130").style("pointer-events", "none");
+  });
+
+  // 纵向网格 + 平均参考线
+  [25, 50, 75, 100].forEach(v => {
+    g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 0).attr("y2", rowsH)
+      .attr("stroke", "#1d2938").attr("stroke-dasharray", "3,3").style("pointer-events", "none");
+  });
+  winTicks.slice(1).forEach(v => {
+    g.append("line").attr("x1", xWin(v)).attr("x2", xWin(v)).attr("y1", 0).attr("y2", rowsH)
+      .attr("stroke", "#1d2938").attr("stroke-dasharray", "3,3").style("pointer-events", "none");
+  });
+  g.append("line").attr("x1", x(xMean)).attr("x2", x(xMean)).attr("y1", 0).attr("y2", rowsH)
+    .attr("stroke", "rgba(226,232,240,0.34)").attr("stroke-dasharray", "4,4").style("pointer-events", "none");
+  g.append("line").attr("x1", xWin(winMean)).attr("x2", xWin(winMean)).attr("y1", 0).attr("y2", rowsH)
+    .attr("stroke", "rgba(226,232,240,0.34)").attr("stroke-dasharray", "4,4").style("pointer-events", "none");
+
+  const colorMap = Object.fromEntries(DIM_META.map(dm => [dm.key, dm.color]));
+  const scoreKeyByKey = Object.fromEntries(DIM_META.map(dm => [dm.key, dm]));
+
+  // 左列：贡献堆叠条；右列：胜率条（同高同宽列，等重视觉权重）
+  const stackGen = d3.stack().keys(AppState.dimOrder).value((d, key) => d.bd.contrib[key]);
   const stacked = stackGen(rows);
-  const colorMap = Object.fromEntries(DIM_META.map(d => [d.key, d.color]));
-  const labelMap = Object.fromEntries(DIM_META.map(d => [d.key, d.label]));
-
   stacked.forEach(layer => {
     const k = layer.key;
-    gBot.selectAll(`rect.seg-${k}`).data(layer).join("rect")
-      .attr("x", d => x(d.data.build_id)).attr("width", x.bandwidth())
-      .attr("y", d => yBot(d[1])).attr("height", d => Math.max(0, yBot(d[0]) - yBot(d[1])))
+    const dm = scoreKeyByKey[k];
+    g.selectAll(`rect.comp-${k}`).data(layer).join("rect")
+      .attr("x", d => x(d[0]))
+      .attr("width", d => Math.max(0, x(d[1]) - x(d[0])))
+      .attr("y", (_, i) => barY(i))
+      .attr("height", barH)
       .attr("fill", colorMap[k])
-      .attr("opacity", d => d.data.build_id === AppState.selectedBuild ? 0.96 : 0.74)
+      .attr("stroke", "#0b1118").attr("stroke-width", 0.7)
+      .attr("opacity", d => d.data.build_id === selected ? 0.98 : 0.78)
       .style("cursor", "pointer")
       .on("mouseenter", (event, d) => {
         const r = d.data;
         showTip(`
-          <div class="tt-title">${r.build_id} · 综合舒适度 ${fmt1(r.bd.total)} 分</div>
-          <div class="tt-row"><span class="tt-k">当前色块贡献</span><span class="tt-v" style="color:${colorMap[k]}">${labelMap[k]} (+${fmt1(r.bd.contrib[k])}分)</span></div>
-          <div class="tt-row"><span class="tt-k">四维子分</span><span class="tt-v">${fmt1(r.bd.scores.weak)} / ${fmt1(r.bd.scores.wipe)} / ${fmt1(r.bd.scores.smith)} / ${fmt1(r.bd.scores.skip)}</span></div>
-          <div class="tt-row"><span class="tt-k">同期 A10 胜率</span><span class="tt-v">${fmt1(r.win_rate)}% (n=${r.sample_runs})</span></div>
+          <div class="tt-title">${r.build_id} · ${dm.label}</div>
+          <div class="tt-row"><span class="tt-k">维度子分</span><span class="tt-v" style="color:${dm.color}">${fmt1(r.bd.scores[k])} 分</span></div>
+          <div class="tt-row"><span class="tt-k">当前权重</span><span class="tt-v">${r.bd.pcts[k]}%</span></div>
+          <div class="tt-row"><span class="tt-k">加权贡献</span><span class="tt-v">+${fmt1(r.bd.contrib[k])} 分</span></div>
+          <div class="tt-row"><span class="tt-k">原始指标值</span><span class="tt-v">${r[dm.field]}${dm.unit}</span></div>
+          <div class="tt-row"><span class="tt-k">综合体验分</span><span class="tt-v" style="color:var(--green)">${fmt1(r.bd.total)} 分</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
@@ -1676,22 +1948,47 @@ function renderOverviewMain() {
       .on("click", (_, d) => selectBuild(d.data.build_id));
   });
 
-  const selRow = rows.find(d => d.build_id === AppState.selectedBuild);
-  if (selRow) {
-    gBot.append("rect")
-      .attr("x", x(selRow.build_id) - 2).attr("y", yBot(selRow.bd.total) - 2)
-      .attr("width", x.bandwidth() + 4).attr("height", botH - yBot(selRow.bd.total) + 2)
-      .attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-width", 2).attr("rx", 3)
+  rows.forEach((d, i) => {
+    const sel = d.build_id === selected;
+    const cyText = barY(i) + barH / 2 + 3.6;
+    const winEnd = Math.max(winX0, xWin(d.win_rate));
+    g.append("rect").attr("x", winX0).attr("y", winBarY(i))
+      .attr("width", Math.max(0, winEnd - winX0)).attr("height", winBarH).attr("rx", 2)
+      .attr("fill", sel ? "#ffffff" : "#cbd5e1").attr("opacity", sel ? 1 : 0.82)
       .style("pointer-events", "none");
-  }
+    if (sel) {
+      g.append("rect")
+        .attr("x", 0).attr("y", barY(i) - 1.5)
+        .attr("width", Math.max(0, x(d.bd.total))).attr("height", barH + 3)
+        .attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-width", 1.1)
+        .attr("rx", 3).attr("opacity", 0.85).style("pointer-events", "none");
+    }
+    const txt = (xPos, anchor, str, extra) => {
+      let t = g.append("text").attr("x", xPos).attr("y", cyText).attr("text-anchor", anchor)
+        .attr("font-size", 10.3).style("pointer-events", "none")
+        .style("font-variant-numeric", "tabular-nums")
+        .text(str);
+      return extra(t);
+    };
+    txt(-m.left + 6, "start", d.build_id, t => t
+      .attr("fill", sel ? "#ffffff" : "#b7c5d6").attr("font-weight", sel ? 800 : 600));
+    const barEnd = Math.max(0, x(d.bd.total));
+    const totalOverflow = barEnd + 6 + 30 > comfortW - 2;
+    txt(totalOverflow ? Math.max(barEnd - 5, 6) : barEnd + 6, totalOverflow ? "end" : "start", `${fmt1(d.bd.total)}`, t => t
+      .attr("fill", sel || totalOverflow ? "#ffffff" : "#e2e8f0").attr("font-weight", 700));
+    const winOverflow = winEnd + 6 + 34 > winX0 + winW - 2;
+    txt(winOverflow ? Math.max(winEnd - 5, winX0 + 6) : winEnd + 6, winOverflow ? "end" : "start", `${fmt1(d.win_rate)}%`, t => t
+      .attr("fill", winOverflow ? "#0b1118" : (sel ? "#ffffff" : "#cbd5e1")).attr("font-weight", winOverflow ? 800 : 700));
+  });
 
-  gBot.selectAll("text.bar-tot").data(rows).join("text")
-    .attr("x", d => x(d.build_id) + x.bandwidth() / 2)
-    .attr("y", d => yBot(d.bd.total) - 8)
-    .attr("text-anchor", "middle")
-    .attr("fill", d => d.build_id === AppState.selectedBuild ? "#ffffff" : "#e2e8f0")
-    .attr("font-size", 11.8).attr("font-weight", 800)
-    .text(d => `${fmt1(d.bd.total)}分`);
+  // 双列横轴刻度
+  const axisY = rowsH + 4;
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${axisY})`)
+    .call(d3.axisBottom(x).tickValues([0, 25, 50, 75, 100]).tickFormat(d => `${d}`).tickSizeOuter(0));
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${axisY})`)
+    .call(d3.axisBottom(xWin).tickValues(winTicks).tickFormat(d => `${d}%`).tickSizeOuter(0));
 }
 
 function renderOverviewRoseAndFormula() {
@@ -3507,6 +3804,22 @@ async function init() {
         if (AppState.activeTab === "overview") renderOverview();
       });
     });
+
+    function syncDimLegend() {
+      const bar = document.querySelector(".overview-head .legend-bar");
+      if (!bar) return;
+      const items = new Map(Array.from(bar.querySelectorAll(".dim-legend")).map(el => [el.dataset.dim, el]));
+      AppState.dimOrder.forEach(k => { const el = items.get(k); if (el) bar.appendChild(el); });
+    }
+
+    d3.selectAll(".overview-head .dim-legend").on("click", function () {
+      const key = this.dataset.dim;
+      if (!key || AppState.dimOrder[0] === key) return;
+      AppState.dimOrder = [key, ...AppState.dimOrder.filter(k => k !== key)];
+      syncDimLegend();
+      if (AppState.activeTab === "overview") renderOverview();
+    });
+    syncDimLegend();
 
     d3.select("#resetWeightsBtn").on("click", () => {
       AppState.weights = { weak: 1, wipe: 1, smith: 1, skip: 1 };

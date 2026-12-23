@@ -22,7 +22,7 @@
       --red: #f87171;
       --orange: #fb923c;
       --slate: #64748b;
-      --sidebar-w: 274px;
+      --hdr-h: 52px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,200 +36,276 @@
       background-attachment: fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.45;
+      line-height: 1.4;
       overflow-x: hidden;
     }
 
-    @media (min-width: 1700px) {
-      html { font-size: 15.5px; }
-      :root { --sidebar-w: 282px; }
-    }
     @media (min-width: 2100px) {
-      html { font-size: 16.5px; }
-      :root { --sidebar-w: 298px; }
+      html { font-size: 16px; }
     }
 
-    .app-shell { display: flex; min-height: 100vh; width: 100%; }
-
-    aside.sidebar {
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: var(--sidebar-w);
-      background: linear-gradient(180deg, rgba(16, 24, 35, 0.98) 0%, rgba(12, 19, 28, 0.99) 100%);
-      border-right: 1px solid var(--border);
+    /* ============================================================
+       顶部 52px 紧凑控制栏（Cockpit Header）
+    ============================================================ */
+    .cockpit-header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      height: var(--hdr-h);
+      width: 100%;
+      padding: 0 14px;
+      background: rgba(11, 18, 27, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
       display: flex;
-      flex-direction: column;
-      padding: 15px 14px;
-      overflow-y: auto;
-      z-index: 40;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .brand {
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
-      position: relative;
+    .cockpit-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex-shrink: 1;
     }
-    .brand::after {
-      content: "";
-      position: absolute;
-      left: 0; bottom: -1px;
-      width: 58px; height: 2px;
-      background: linear-gradient(90deg, var(--green), rgba(52, 211, 153, 0));
-      border-radius: 2px;
-    }
-    .brand h1 { font-size: 1.06rem; font-weight: 800; letter-spacing: 0.35px; color: var(--text); }
-    .brand-meta { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .rq-card {
-      margin-top: 9px;
-      padding: 7px 9px;
-      border-radius: 7px;
-      background: rgba(52, 211, 153, 0.06);
-      border: 1px solid rgba(52, 211, 153, 0.2);
-      border-left: 2.5px solid var(--green);
-      font-size: 0.69rem;
-      line-height: 1.4;
-      color: #c5d4e6;
-    }
-    .rq-title {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: 0.4px;
-      margin-bottom: 2px;
+    .cockpit-brand h1 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pill {
-      font-size: 0.71rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.14);
       color: var(--green);
       border: 1px solid rgba(52, 211, 153, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-
     .pill.blue {
       background: rgba(96, 165, 250, 0.14);
       color: var(--blue);
       border-color: rgba(96, 165, 250, 0.35);
     }
 
-    .side-sec-title {
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.6px;
-      margin: 11px 0 6px;
+    .cockpit-controls {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .ctrl-scope-badge {
-      font-size: 0.65rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .ctrl-scope-badge.off {
-      background: rgba(148, 163, 184, 0.15);
-      color: #94a3b8;
-    }
-
-    .nav-list { display: flex; flex-direction: column; gap: 4px; }
-
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: #b7c5d6;
-      border: 1px solid transparent;
+    .ver-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px 3px 9px;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
+      background: rgba(20, 30, 43, 0.92);
+      border: 1px solid var(--border);
     }
-
-    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
-    .nav-btn.active {
-      background: rgba(52, 211, 153, 0.13);
-      color: var(--green);
-      border-color: rgba(52, 211, 153, 0.42);
-    }
-
-    .nav-tag {
-      font-size: 0.67rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
+    .ver-ctrl-lbl {
+      font-size: 0.71rem;
       color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
     }
-
-    .nav-btn.active .nav-tag {
-      background: rgba(52, 211, 153, 0.2);
-      color: var(--green);
-    }
-
     select.ver-select {
-      width: 100%;
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 0.86rem;
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       outline: none;
     }
-
     select.ver-select:focus { border-color: var(--green); }
-    .ver-hint { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+
+    .mini-ver-btn {
+      background: rgba(15, 23, 35, 0.88);
+      color: #b7c5d6;
+      border: 1px solid #2b3c52;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .mini-ver-btn:hover { color: #ffffff; border-color: #64748b; }
+    .mini-ver-btn.low.active {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+    .mini-ver-btn.high.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--green);
+      color: #a7f3d0;
+    }
+
+    /* 交互式综合分胶囊与悬浮面板 */
+    .score-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(20, 30, 43, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(16, 185, 129, 0.16);
+      transition: all 0.15s ease;
+    }
+    .score-pill-btn:hover,
+    .score-pill-btn.open {
+      border-color: #6ee7b7;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(27, 40, 56, 0.98));
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
+      color: #ffffff;
+    }
+    .score-pill-num {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-pill-denom { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .score-pill-sep { color: #475569; }
+    .score-pill-sub { font-size: 0.73rem; color: #a7f3d0; }
+
+    .hdr-story-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26) 0%, rgba(245, 158, 11, 0.22) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 14px rgba(16, 185, 129, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .hdr-story-btn:hover {
+      transform: translateY(-1px);
+      border-color: #6ee7b7;
+      box-shadow: 0 5px 20px rgba(52, 211, 153, 0.34);
+    }
+
+    .score-popover {
+      display: none;
+      position: fixed;
+      top: 58px;
+      right: 16px;
+      z-index: 230;
+      width: min(780px, calc(100vw - 24px));
+      background: rgba(12, 19, 29, 0.98);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .score-popover.open {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      animation: panelFadeIn 150ms ease-out;
+    }
+    .score-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-pop-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pop-close {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .score-pop-close:hover { border-color: var(--green); color: #ffffff; }
+    .score-pop-body {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .score-pop-left {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .score-pop-right {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
 
     .control-box {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 10px 11px;
-      transition: opacity 0.15s;
+      padding: 11px 12px;
     }
-
-    .control-box.inactive {
-      opacity: 0.42;
-      pointer-events: none;
-      filter: grayscale(0.35);
-    }
-
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px;
-      background: var(--bg);
+      background: #080d14;
       padding: 3px;
       border-radius: 7px;
       margin-bottom: 10px;
     }
-
     .mode-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 5px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 6px;
       border-radius: 5px;
       cursor: pointer;
     }
-
     .mode-btn.active { background: var(--surface-2); color: var(--green); }
 
     .slider-item { margin-bottom: 8px; }
@@ -237,14 +313,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       margin-bottom: 3px;
     }
-
     .slider-label { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
     .swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
     .slider-val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-
     input[type="range"] { width: 100%; height: 4px; accent-color: var(--green); cursor: pointer; }
 
     .reset-row {
@@ -253,7 +327,7 @@
       align-items: center;
       gap: 6px;
       margin-top: 6px;
-      padding-top: 6px;
+      padding-top: 7px;
       border-top: 1px dashed #253447;
     }
 
@@ -262,14 +336,14 @@
       color: #cbd5e1;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 0.73rem;
+      padding: 3px 8px;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: all 0.12s ease;
     }
-
     .btn-xs:hover { border-color: var(--green); color: var(--text); }
     .btn-xs.active {
       background: rgba(52, 211, 153, 0.16);
@@ -277,88 +351,185 @@
       color: var(--green);
     }
 
-    .side-footer {
-      margin-top: auto;
-      padding-top: 11px;
-      font-size: 0.71rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+    /* 合并卡片内联双视角切换器 */
+    .seg-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #0b1118;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .seg-btn:hover { color: #e2e8f0; }
+    .seg-btn.active {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
     }
 
-    main.workspace {
-      margin-left: var(--sidebar-w);
-      flex: 1;
+    /* ============================================================
+       主驾驶舱双层全屏网格（Cockpit Main）
+    ============================================================ */
+    main.cockpit-main {
+      width: 100%;
       min-width: 0;
-      min-height: 100vh;
-      padding: clamp(12px, 1.35vw, 22px);
+      padding: 10px 12px 24px;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      gap: 10px;
+      min-height: calc(100vh - var(--hdr-h));
     }
 
     .legacy-banner {
       display: none;
       width: 100%;
-      max-width: none;
-      margin-bottom: 12px;
-      padding: 9px 14px;
+      padding: 7px 12px;
       border-radius: 8px;
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: #fde68a;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    @keyframes panelFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tab-panel {
-      display: none;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      flex: 1;
+    .cockpit-upper {
+      display: grid;
+      grid-template-columns: 42fr 58fr;
+      gap: 10px;
       min-height: 0;
+      width: 100%;
     }
 
-    .tab-panel.active {
+    .cockpit-lower {
       display: flex;
       flex-direction: column;
-      animation: panelFadeIn 180ms ease-out;
+      gap: 8px;
+      min-height: 0;
+      width: 100%;
     }
 
-    .takeaway-bar {
-      flex: 0 0 auto;
+    /* 桌面宽屏：严格双层撑满一屏（上 47% / 下 53%），无大片黑边 */
+    @media (min-width: 1180px) and (min-height: 760px) {
+      body:not(.story-mode) {
+        overflow: hidden;
+      }
+      body:not(.story-mode) main.cockpit-main {
+        height: calc(100vh - var(--hdr-h));
+        padding: 10px 12px;
+        display: grid;
+        grid-template-rows: 47fr 53fr;
+        gap: 10px;
+        overflow: hidden;
+      }
+      body:not(.story-mode) main.cockpit-main.has-legacy {
+        grid-template-rows: auto 46fr 54fr;
+      }
+      body:not(.story-mode) .cockpit-upper,
+      body:not(.story-mode) .cockpit-lower {
+        height: 100%;
+        min-height: 0;
+      }
+    }
+
+    /* 下半屏 36px 紧凑维度联动条 */
+    .dock-bar {
+      flex: 0 0 36px;
+      min-height: 36px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      background: linear-gradient(90deg, rgba(52, 211, 153, 0.12) 0%, rgba(20, 30, 43, 0.88) 46%, rgba(16, 24, 35, 0.8) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      border-left: 3px solid var(--green);
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, rgba(16, 24, 35, 0.96) 0%, rgba(19, 30, 44, 0.94) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.24);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      font-size: 0.82rem;
+    }
+    .dock-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dock-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: rgba(11, 17, 24, 0.65);
+      border: 1px solid transparent;
+      color: #9fb0c6;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .dock-tab-btn:hover {
+      background: var(--surface-2);
+      color: #f1f5f9;
+      border-color: #33475e;
+    }
+    .dock-tab-btn.active {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.58);
+      color: #ecfdf5;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.18);
+    }
+    .dock-verdict {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+    }
+    .dock-tab-btn.active .dock-verdict.v-green { background: rgba(52, 211, 153, 0.22); color: #6ee7b7; }
+    .dock-tab-btn.active .dock-verdict.v-blue { background: rgba(96, 165, 250, 0.22); color: #bfdbfe; }
+    .dock-tab-btn.active .dock-verdict.v-purple { background: rgba(167, 139, 250, 0.22); color: #e9d5ff; }
+    .dock-tab-btn.active .dock-verdict.v-red { background: rgba(248, 113, 113, 0.22); color: #fecaca; }
+
+    .dock-takeaway {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      font-size: 0.77rem;
       color: #dce6f2;
-      line-height: 1.45;
+      overflow: hidden;
+    }
+    .dock-takeaway .takeaway-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .takeaway-tag {
       flex-shrink: 0;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 2px 7px;
+      letter-spacing: 0.3px;
+      padding: 1px 6px;
       border-radius: 4px;
       background: rgba(52, 211, 153, 0.18);
       color: var(--green);
       border: 1px solid rgba(52, 211, 153, 0.35);
     }
-
-    .takeaway-text { min-width: 0; }
     .takeaway-text strong { color: #ffffff; font-weight: 700; }
     .takeaway-text .hl-green { color: var(--green); font-weight: 700; }
     .takeaway-text .hl-amber { color: var(--amber); font-weight: 700; }
@@ -367,26 +538,63 @@
     .takeaway-text .hl-purple { color: var(--purple); font-weight: 700; }
     .takeaway-text .hl-blue { color: var(--blue); font-weight: 700; }
 
-    .row { display: grid; gap: 12px; margin-bottom: 12px; min-height: 0; }
-    .row:last-child { margin-bottom: 0; }
-    .row-2-eq { grid-template-columns: 1fr 1fr; }
-    .row-2-wide-l { grid-template-columns: 1.18fr 1fr; }
-    .row-2-wide-r { grid-template-columns: 1fr 1.32fr; }
-    .row-overview-bot { grid-template-columns: 0.88fr 1.12fr; }
-    .row-smith-top { grid-template-columns: 1.55fr 0.85fr; }
-    .row-3 { grid-template-columns: repeat(3, 1fr); }
-    .flex-fill { flex: 1 1 0; min-height: 0; }
-    .flex-fill-lg { flex: 1.24 1 0; min-height: 0; }
-    .flex-fill-sm { flex: 0.92 1 0; min-height: 0; }
-    .flex-fixed { flex: 0 0 auto; }
+    /* 下半屏 3 列不等宽证据坞 */
+    .dock-body {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dim-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      gap: 10px;
+      min-height: 0;
+    }
+    .dim-panel.active {
+      display: grid;
+      animation: panelFadeIn 150ms ease-out;
+    }
+    #dim-weak.active  { grid-template-columns: 3.4fr 3.6fr 3fr; }
+    #dim-smith.active { grid-template-columns: 3.5fr 2.1fr 4.4fr; }
+    #dim-skip.active  { grid-template-columns: 3.2fr 3.4fr 3.4fr; }
+    #dim-wipe.active  { grid-template-columns: 3.4fr 4.0fr 2.6fr; }
+
+    /* 桑基图内置单行传导摘要条 */
+    .sankey-summary-strip {
+      flex: 0 0 auto;
+      margin-top: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(11, 17, 24, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+    }
+    .sankey-sum-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .sankey-sum-sep { color: #33475e; }
 
     .filter-chip {
       display: none;
       align-items: center;
-      gap: 5px;
-      font-size: 0.7rem;
+      gap: 4px;
+      font-size: 0.67rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
       background: rgba(248, 113, 113, 0.16);
       color: #fecaca;
@@ -397,152 +605,159 @@
     .filter-chip:hover { background: rgba(248, 113, 113, 0.28); color: #ffffff; }
 
     .diag-note {
-      margin-top: 9px;
-      padding: 8px 10px;
+      margin-top: 7px;
+      padding: 7px 9px;
       border-radius: 6px;
       background: rgba(52, 211, 153, 0.06);
       border: 1px solid rgba(52, 211, 153, 0.18);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .card {
       background: linear-gradient(180deg, rgba(22, 33, 47, 0.94) 0%, rgba(18, 27, 40, 0.96) 100%);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
+      border-radius: 9px;
+      padding: 9px 12px;
       position: relative;
       min-width: 0;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.25);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 6px 20px rgba(0, 0, 0, 0.24);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     .card:hover {
       border-color: rgba(52, 211, 153, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     .card-head {
+      flex: 0 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 4px;
       flex-wrap: wrap;
     }
-
-    .card-title-wrap { min-width: 0; }
+    .card-title-wrap { min-width: 0; flex: 1; }
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 5px;
+      line-height: 1.25;
     }
-
     .scope-tag {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 600;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       background: rgba(148, 163, 184, 0.14);
       color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      white-space: nowrap;
     }
-
     .scope-tag.linked {
       background: rgba(52, 211, 153, 0.13);
       color: var(--green);
       border-color: rgba(52, 211, 153, 0.35);
     }
-
-    .card-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-    .card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-sub {
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-top: 1px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
 
     .info-trigger {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: rgba(96, 165, 250, 0.1);
       color: var(--blue);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.34);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.72rem;
+      padding: 2px 8px;
+      font-size: 0.69rem;
       font-weight: 600;
       cursor: help;
+      white-space: nowrap;
     }
-
     .info-popover {
       display: none;
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       right: 0;
       width: min(330px, 76vw);
       background: rgba(11, 17, 24, 0.98);
       border: 1px solid #3a4f69;
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.75rem;
+      padding: 9px 11px;
+      font-size: 0.74rem;
       font-weight: 400;
       color: #d6e0ec;
-      line-height: 1.55;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      z-index: 80;
+      line-height: 1.5;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
+      z-index: 260;
+      white-space: normal;
+      text-align: left;
     }
-
+    .info-trigger.pop-left .info-popover {
+      left: 0;
+      right: auto;
+    }
     .info-trigger:hover .info-popover,
     .info-trigger:focus .info-popover { display: block; }
 
     .legend-bar {
+      flex: 0 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 13px;
-      font-size: 0.75rem;
+      gap: 9px;
+      font-size: 0.69rem;
       color: #b7c5d6;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
-
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .legend-diamond {
-      width: 8px; height: 8px; display: inline-block;
+      width: 7px; height: 7px; display: inline-block;
       transform: rotate(45deg); border: 2px solid var(--amber); background: rgba(11, 17, 24, 0.35);
     }
-    .legend-line { width: 16px; height: 2.5px; display: inline-block; border-radius: 2px; }
-
-    .rose-formula-grid {
-      display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      gap: 12px;
-      align-items: center;
-      flex: 1;
-      min-height: 0;
-    }
+    .legend-line { width: 14px; height: 2px; display: inline-block; border-radius: 2px; }
 
     .formula-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 0.78rem;
+      padding: 10px 11px;
+      font-size: 0.76rem;
     }
-
     .formula-score-big {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      margin-bottom: 7px;
+      gap: 7px;
+      margin-bottom: 6px;
     }
-
     .formula-score-big .num {
-      font-size: 2.05rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: var(--green);
       line-height: 1;
@@ -550,82 +765,16 @@
       text-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
       font-variant-numeric: tabular-nums;
     }
-
-    .subscore-bars { margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .subbar-row { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 7px; font-size: 0.73rem; }
-    .subbar-track { height: 7px; background: #1c2838; border-radius: 4px; position: relative; overflow: visible; }
-    .subbar-fill { height: 100%; border-radius: 4px; }
-    .subbar-avg { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #ffffff; opacity: 0.85; }
-
     .formula-eq {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid #1f2d3e;
       border-radius: 6px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       color: #d6e0ec;
-      line-height: 1.55;
+      line-height: 1.5;
     }
-
-    .kpi-grid-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      flex: 1;
-      align-content: center;
-    }
-
-    .kpi-tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.14s, transform 0.14s, background 0.14s;
-    }
-
-    .kpi-tile:hover {
-      border-color: var(--green);
-      background: var(--surface-2);
-      transform: translateY(-1px);
-    }
-
-    .kpi-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .kpi-dir {
-      font-size: 0.65rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .kpi-val { font-size: 1.44rem; font-weight: 800; letter-spacing: -0.3px; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
-    .kpi-meta { font-size: 0.71rem; color: var(--muted); margin-bottom: 4px; }
-
-    .stat-strip-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 14px;
-    }
-
-    .stat-strip-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    .stat-strip-val { font-size: 1.22rem; font-weight: 800; margin: 3px 0; font-variant-numeric: tabular-nums; }
-    .stat-strip-sub { font-size: 0.73rem; color: #b7c5d6; line-height: 1.45; }
 
     .chart-wrap {
       width: 100%;
@@ -634,23 +783,35 @@
       align-items: center;
       justify-content: center;
       flex: 1 1 0;
-      min-height: 150px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .boss-hint-foot {
+      flex: 0 0 auto;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: rgba(15, 23, 35, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
     }
 
     .empty-msg {
       color: var(--muted);
-      font-size: 0.82rem;
-      padding: 28px 16px;
+      font-size: 0.8rem;
+      padding: 20px 14px;
       text-align: center;
       border: 1px dashed #2b3c52;
       border-radius: 8px;
       width: 100%;
     }
 
-    /* 配合 viewBox 实现窄视口无损等比缩放、不向右溢出 */
     svg { display: block; width: 100%; height: auto; overflow: visible; }
     .axis path, .axis line { stroke: #2f4056; }
-    .axis text { fill: #9fb0c6; font-size: 11.2px; }
+    .axis text { fill: #9fb0c6; font-size: 10.6px; }
     .grid line { stroke: #1d2938; stroke-dasharray: 3, 3; }
     .grid path { stroke: none; }
 
@@ -658,26 +819,24 @@
       position: fixed;
       pointer-events: none;
       opacity: 0;
-      z-index: 300;
+      z-index: 320;
       background: rgba(11, 17, 24, 0.97);
       border: 1px solid #3c526e;
       border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.77rem;
+      padding: 8px 11px;
+      font-size: 0.76rem;
       color: var(--text);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       max-width: 310px;
       transition: opacity 0.08s ease;
     }
-
     #tooltip .tt-title {
       font-weight: 700;
       color: var(--green);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       padding-bottom: 4px;
       border-bottom: 1px solid #253447;
     }
-
     #tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 2px 0; }
     #tooltip .tt-k { color: var(--muted); }
     #tooltip .tt-v { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -693,14 +852,18 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 1020px) {
-      .app-shell { flex-direction: column; }
-      aside.sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-      .nav-list { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; }
-      main.workspace { margin-left: 0; width: 100%; min-height: auto; }
-      .tab-panel { margin: 0; }
-      .row-2-eq, .row-2-wide-l, .row-2-wide-r, .row-overview-bot, .row-smith-top, .row-3, .rose-formula-grid { grid-template-columns: 1fr; }
+    /* 窄屏或低高视口平滑降级为可垂直滚动布局 */
+    @media (max-width: 1179px), (max-height: 759px) {
+      .cockpit-header { height: auto; padding: 8px 12px; flex-wrap: wrap; }
+      .cockpit-upper { grid-template-columns: 1fr; }
+      #dim-weak.active, #dim-smith.active, #dim-skip.active, #dim-wipe.active {
+        grid-template-columns: 1fr;
+      }
+      .dock-bar { height: auto; flex-wrap: wrap; padding: 7px 10px; }
+      .dock-takeaway { justify-content: flex-start; }
+      .dock-takeaway .takeaway-text { white-space: normal; }
+      .chart-wrap { min-height: 260px; overflow: visible; }
+      .score-pop-body { grid-template-columns: 1fr; }
     }
 
     /* ============================================================
@@ -737,15 +900,18 @@
     .story-shell { display: none; width: 100%; }
     .story-next-wrap { display: none; }
 
-    body.story-mode { --story-bar-h: 54px; }
-    body.story-mode aside.sidebar { display: none !important; }
-    body.story-mode main.workspace {
-      margin-left: 0 !important;
+    body.story-mode { --story-bar-h: 54px; overflow-y: auto; }
+    body.story-mode .cockpit-header { display: none !important; }
+    body.story-mode main.cockpit-main {
+      display: flex !important;
+      flex-direction: column;
+      height: auto !important;
+      overflow: visible !important;
       width: 100%;
       padding: 0 clamp(14px, 1.8vw, 28px) 24px;
       min-height: 100vh;
     }
-    body.story-mode.story-hide-panels main.workspace {
+    body.story-mode.story-hide-panels main.cockpit-main {
       padding: 0 !important;
       min-height: 100vh;
     }
@@ -754,22 +920,45 @@
       flex-direction: column;
       flex: 0 0 auto;
     }
-    body.story-mode .tab-panel.active,
-    body.story-mode .tab-panel.active .flex-fill,
-    body.story-mode .tab-panel.active .flex-fill-lg,
-    body.story-mode .tab-panel.active .flex-fill-sm {
-      flex: 0 0 auto;
-      min-height: auto;
-    }
-    body.story-mode .tab-panel.active .chart-wrap {
+    body.story-mode .chart-wrap {
       flex: 0 0 auto;
       min-height: 0;
       height: auto;
       align-items: flex-start;
+      overflow: visible;
     }
-    body.story-mode.story-hide-panels .tab-panel,
-    body.story-mode.story-hide-panels .tab-panel.active {
+    body.story-mode.story-hide-panels .cockpit-upper,
+    body.story-mode.story-hide-panels .cockpit-lower {
       display: none !important;
+    }
+    body.story-mode.story-view-dim .cockpit-upper,
+    body.story-mode.story-view-dim .dock-bar {
+      display: none !important;
+    }
+    body.story-mode.story-view-dim .cockpit-lower {
+      display: flex;
+      flex: 0 0 auto;
+    }
+    body.story-mode.story-view-dim .dim-panel.active {
+      height: auto;
+    }
+    body.story-mode.story-view-overview .cockpit-lower,
+    body.story-mode.story-view-overview #card-sankey-main {
+      display: none !important;
+    }
+    body.story-mode.story-view-overview .cockpit-upper {
+      display: grid;
+      grid-template-columns: 1fr;
+      flex: 0 0 auto;
+    }
+    body.story-mode.story-view-sankey .cockpit-lower,
+    body.story-mode.story-view-sankey #card-overview-main {
+      display: none !important;
+    }
+    body.story-mode.story-view-sankey .cockpit-upper {
+      display: grid;
+      grid-template-columns: 1fr;
+      flex: 0 0 auto;
     }
     body.story-mode.story-hide-panels .story-next-wrap {
       display: flex;
@@ -2045,410 +2234,305 @@
 </head>
 <body>
 
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="brand">
-      <h1>《杀戮尖塔2》猎人舒适度分析</h1>
-      <div class="brand-meta">
-        <span class="pill" id="metaRunsBadge">加载中...</span>
-        <span class="pill blue" id="metaModeBadge">A10 单人标准局</span>
+<!-- ===== 顶部 52px 紧凑驾驶舱控制栏（自由分析模式） ===== -->
+<header class="cockpit-header" id="cockpitHeader">
+  <div class="cockpit-brand">
+    <h1>《杀戮尖塔2》· 猎人 A10 体验分析</h1>
+    <span class="pill" id="metaRunsBadge">加载中...</span>
+    <span class="info-trigger pop-left" tabindex="0">ⓘ 研究问题
+      <div class="info-popover">
+        <strong>核心研究问题：</strong>探究猎人 A10 胜率呈 U 型低谷后回暖的真实成因——检验前期掉血、一层火堆运营、中后期卡池选牌与三层 Boss 哪一环才是核心瓶颈。<br/><br/>
+        <strong>样本口径：</strong><span id="metaModeNote">Spire Codex 公开 A10 单人标准局</span>
       </div>
+    </span>
+  </div>
+
+  <div class="cockpit-controls">
+    <div class="ver-ctrl-group">
+      <span class="ver-ctrl-lbl">当前版本</span>
+      <select id="versionSelect" class="ver-select" aria-label="选择查看版本"></select>
+      <button class="mini-ver-btn low" id="btnQuickLow" type="button" title="一键跳转低谷版本">低谷 v0.106.x</button>
+      <button class="mini-ver-btn high" id="btnQuickLatest" type="button" title="一键跳转最新版本">最新 v0.115.0</button>
     </div>
 
-    <button class="story-entry-btn" id="btnEnterStory" type="button">
-      <span class="story-entry-icon">🎮</span>
-      <span class="story-entry-body">
-        <span class="story-entry-title">进入实战剧情演示</span>
-        <span class="story-entry-sub">按单局爬塔时间轴沉浸演播</span>
-      </span>
-      <span class="story-entry-arrow">→</span>
+    <button class="score-pill-btn" id="btnScorePopover" type="button" aria-expanded="false">
+      <span>综合分</span>
+      <span class="score-pill-num" id="hdrScoreVal">--</span>
+      <span class="score-pill-denom">/ 100 ▾</span>
+      <span class="score-pill-sep">·</span>
+      <span class="score-pill-sub">权重与画像</span>
     </button>
 
-    <div class="rq-card">
-      <div class="rq-title">研究问题</div>
-      探究猎人 A10 胜率呈 U 型低谷后回暖的真实成因——检验前期掉血、火堆运营、卡池选牌与三层 Boss 哪一环才是核心瓶颈。
+    <button class="hdr-story-btn" id="btnEnterStory" type="button">🎮 实战剧情演示</button>
+  </div>
+</header>
+
+<!-- ===== 交互式综合分、花瓣画像与权重悬浮面板（点击顶栏胶囊展开） ===== -->
+<div class="score-popover" id="scorePopover" role="dialog" aria-label="综合体验分权重与四维画像">
+  <div class="score-pop-head">
+    <div class="score-pop-title">
+      <span>四维体验画像与综合分权重控制台</span>
+      <span class="scope-tag linked">当前版本 · <span class="cur-ver"></span></span>
     </div>
-
-    <div class="side-sec-title">分析视图导航</div>
-    <nav class="nav-list" id="navList">
-      <button class="nav-btn active" data-tab="overview">
-        <span>总览 · 综合体验分</span><span class="nav-tag">现象定位</span>
-      </button>
-      <button class="nav-btn" data-tab="sankey">
-        <span>路径流 · 单局走向</span><span class="nav-tag" id="navSankeyTag">链条追踪</span>
-      </button>
-      <button class="nav-btn" data-tab="weak">
-        <span>1. 一层小怪掉血</span><span class="nav-tag">假设① 证伪</span>
-      </button>
-      <button class="nav-btn" data-tab="wipe">
-        <span>2. 三层满血翻车</span><span class="nav-tag">假设② 证实</span>
-      </button>
-      <button class="nav-btn" data-tab="smith">
-        <span>3. 一层火堆敲牌</span><span class="nav-tag">假设③ 证实</span>
-      </button>
-      <button class="nav-btn" data-tab="skip">
-        <span>4. 一层中后期跳牌</span><span class="nav-tag">假设④ 修正</span>
-      </button>
-    </nav>
-
-    <div class="side-sec-title">当前查看版本</div>
-    <select id="versionSelect" class="ver-select"></select>
-    <div class="ver-hint">切换后，下方带绿标的详情图会跟着变</div>
-
-    <div class="side-sec-title">
-      <span>综合分权重控制台</span>
-      <span class="ctrl-scope-badge" id="ctrlScopeBadge">总览生效</span>
+    <button class="score-pop-close" id="btnCloseScorePopover" type="button">收起 ×</button>
+  </div>
+  <div class="score-pop-body">
+    <div class="score-pop-left">
+      <div class="chart-wrap" id="chart-overview-rose" style="height:248px;flex:none;overflow:visible;"></div>
+      <div class="formula-box" id="formulaPanel"></div>
     </div>
-    <div class="control-box" id="controlBox">
-      <div class="mode-switch">
-        <button class="mode-btn active" id="scaleFixedBtn">统一评分尺</button>
-        <button class="mode-btn" id="scaleRelBtn">版本内对比尺</button>
-      </div>
-
-      <div class="slider-item">
-        <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
-          <span class="slider-val" id="pct-weak">25%</span>
+    <div class="score-pop-right">
+      <div class="control-box" id="controlBox">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="scaleFixedBtn" type="button">统一评分尺</button>
+          <button class="mode-btn" id="scaleRelBtn" type="button">版本内对比尺</button>
         </div>
-        <input type="range" id="w-weak" min="0" max="3" step="0.1" value="1" />
-      </div>
 
-      <div class="slider-item">
-        <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
-          <span class="slider-val" id="pct-wipe">25%</span>
-        </div>
-        <input type="range" id="w-wipe" min="0" max="3" step="0.1" value="1" />
-      </div>
-
-      <div class="slider-item">
-        <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
-          <span class="slider-val" id="pct-smith">25%</span>
-        </div>
-        <input type="range" id="w-smith" min="0" max="3" step="0.1" value="1" />
-      </div>
-
-      <div class="slider-item">
-        <div class="slider-head">
-          <span class="slider-label"><span class="swatch" style="background:var(--purple)"></span>一层选牌顺手度</span>
-          <span class="slider-val" id="pct-skip">25%</span>
-        </div>
-        <input type="range" id="w-skip" min="0" max="3" step="0.1" value="1" />
-      </div>
-
-      <div class="reset-row">
-        <span style="font-size:0.68rem;color:var(--green);line-height:1.3;" id="weightSumHint">拖动滑块自动按比例换算（共100%）</span>
-        <button class="btn-xs" id="resetWeightsBtn">重置等权</button>
-      </div>
-    </div>
-
-    <div class="side-footer" id="sideFooter">
-      数据来源：Spire Codex 公开对局<br/>
-      样本口径：A10 单人标准局
-    </div>
-  </aside>
-
-  <main class="workspace" id="workspace">
-    <!-- ===== 实战剧情演示模式顶栏与交互舞台（复用下方真实 D3 板块 DOM） ===== -->
-    <div id="storyShell" class="story-shell">
-      <header class="story-header" id="storyHeader">
-        <div class="story-header-left">
-          <span class="story-mode-badge">🎮 实战剧情演示</span>
-        </div>
-        <nav class="story-stepper" id="storyStepper" aria-label="剧情进度">
-          <button class="story-step-btn" data-step="0" type="button">1. 一层弱怪</button>
-          <span class="story-step-sep">→</span>
-          <button class="story-step-btn" data-step="1" type="button">2. 一层火堆</button>
-          <span class="story-step-sep">→</span>
-          <button class="story-step-btn" data-step="2" type="button">3. 一层选牌</button>
-          <span class="story-step-sep">→</span>
-          <button class="story-step-btn" data-step="3" type="button">过场 · 穿越二层</button>
-          <span class="story-step-sep">→</span>
-          <button class="story-step-btn" data-step="4" type="button">4. 三层 Boss</button>
-          <span class="story-step-sep">→</span>
-          <button class="story-step-btn" data-step="5" type="button">5. 体验总结</button>
-        </nav>
-        <div class="story-header-right">
-          <div class="story-quick-vers" aria-label="快捷版本对比">
-            <button class="story-quick-ver-btn low" id="btnStoryQuickLow" data-ver="v0.106.x" type="button">📉 低谷 v0.106.x</button>
-            <button class="story-quick-ver-btn high" id="btnStoryQuickHigh" data-ver="v0.115.0" type="button">📈 回暖 v0.115.0</button>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span class="slider-label"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
+            <span class="slider-val" id="pct-weak">25%</span>
           </div>
-          <span class="story-ver-wrap">
-            <span>版本</span>
-            <select id="storyVersionSelect" class="ver-select story-ver-select" aria-label="切换版本"></select>
+          <input type="range" id="w-weak" min="0" max="3" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span class="slider-label"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
+            <span class="slider-val" id="pct-wipe">25%</span>
+          </div>
+          <input type="range" id="w-wipe" min="0" max="3" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span class="slider-label"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
+            <span class="slider-val" id="pct-smith">25%</span>
+          </div>
+          <input type="range" id="w-smith" min="0" max="3" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span class="slider-label"><span class="swatch" style="background:var(--purple)"></span>一层选牌顺手度</span>
+            <span class="slider-val" id="pct-skip">25%</span>
+          </div>
+          <input type="range" id="w-skip" min="0" max="3" step="0.1" value="1" />
+        </div>
+
+        <div class="reset-row">
+          <span style="font-size:0.68rem;color:var(--green);line-height:1.3;" id="weightSumHint">拖动滑块自动按比例换算（共100%）</span>
+          <button class="btn-xs" id="resetWeightsBtn" type="button">重置等权</button>
+        </div>
+      </div>
+      <div class="diag-note" style="margin-top:0;">
+        <strong>标尺口径：</strong>统一评分尺按固定机制区间映射（弱怪均伤 1.5～5.5血、三层满血翻车 0%～60%、一层敲牌 35%～75%、第4抓起跳牌 5%～30%）；版本内对比尺按实测极值外扩 20%。点击花瓣扇形可直达对应微观证据维度。
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="cockpit-main" id="workspace">
+  <!-- ===== 实战剧情演示模式顶栏与交互舞台（复用下方真实 D3 图表容器） ===== -->
+  <div id="storyShell" class="story-shell">
+    <header class="story-header" id="storyHeader">
+      <div class="story-header-left">
+        <span class="story-mode-badge">🎮 实战剧情演示</span>
+      </div>
+      <nav class="story-stepper" id="storyStepper" aria-label="剧情进度">
+        <button class="story-step-btn" data-step="0" type="button">1. 一层弱怪</button>
+        <span class="story-step-sep">→</span>
+        <button class="story-step-btn" data-step="1" type="button">2. 一层火堆</button>
+        <span class="story-step-sep">→</span>
+        <button class="story-step-btn" data-step="2" type="button">3. 一层选牌</button>
+        <span class="story-step-sep">→</span>
+        <button class="story-step-btn" data-step="3" type="button">过场 · 穿越二层</button>
+        <span class="story-step-sep">→</span>
+        <button class="story-step-btn" data-step="4" type="button">4. 三层 Boss</button>
+        <span class="story-step-sep">→</span>
+        <button class="story-step-btn" data-step="5" type="button">5. 体验总结</button>
+      </nav>
+      <div class="story-header-right">
+        <div class="story-quick-vers" aria-label="快捷版本对比">
+          <button class="story-quick-ver-btn low" id="btnStoryQuickLow" data-ver="v0.106.x" type="button">📉 低谷 v0.106.x</button>
+          <button class="story-quick-ver-btn high" id="btnStoryQuickHigh" data-ver="v0.115.0" type="button">📈 回暖 v0.115.0</button>
+        </div>
+        <span class="story-ver-wrap">
+          <span>版本</span>
+          <select id="storyVersionSelect" class="ver-select story-ver-select" aria-label="切换版本"></select>
+        </span>
+        <button class="story-exit-btn" id="btnExitStory" type="button">📊 退出剧情 · 自由探索驾驶舱</button>
+      </div>
+    </header>
+    <div id="storyStageHost"></div>
+  </div>
+
+  <div class="legacy-banner" id="legacyBanner">
+    检测到当前加载的是旧版精简 JSON（缺桑基图 / 老4角同口径基准 / 选牌顺位等字段），页面已自动开启兼容模式。请在项目根目录重新运行最新版 <code>python analyze_data.py</code> 生成完整数据集。
+  </div>
+
+  <!-- ===== 上半屏：宏观版本演变双轨图（42%） + 单局路径流向桑基中枢（58%） ===== -->
+  <section class="cockpit-upper" id="cockpitUpper">
+    <article class="card" id="card-overview-main">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-title">
+            宏观演变：A10 胜率走势（上）与四维体验分（下）
+            <span class="scope-tag dyn-ver-scope">跨版本对比</span>
+          </div>
+          <div class="card-sub">点击任意版本柱或折线点，联动切换右侧桑基与下方全部微观证据</div>
+        </div>
+        <div class="card-actions">
+          <span class="info-trigger" tabindex="0">ⓘ 口径说明
+            <div class="info-popover">
+              <strong>统一评分尺（默认）：</strong>一层小怪均伤 [1.5, 5.5]血、高血进三层Boss翻车率 [0%, 60%]、一层敲牌率 [35%, 75%]、第4抓起跳牌率 [5%, 30%]，线性映射至 0～100 分。<br/><br/>
+              <strong>统计说明：</strong>上轨浅带为 95% Wilson 置信区间；点击顶栏「综合分 · 权重与画像」可自定义四维权重与切换版本内对比尺。
+            </div>
           </span>
-          <button class="story-exit-btn" id="btnExitStory" type="button">📊 退出剧情 · 自由探索仪表盘</button>
         </div>
-      </header>
-      <div id="storyStageHost"></div>
+      </div>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-line" style="background:#f8fafc"></span>A10 胜率±CI</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>选牌顺手度</span>
+      </div>
+      <div class="chart-wrap" id="chart-overview-main"></div>
+    </article>
+
+    <article class="card" id="card-sankey-main">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-title">
+            单局路径中枢：<span id="sankeyScopeTitle">全量汇总</span>
+          </div>
+          <div class="card-sub">点击顶部 4 个阶段标题或任意节点，同步切换下方微观证据坞；默认高亮“前期大掉血”路径</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-xs active" id="btnSankeyAll" type="button">全量 6,400 局</button>
+          <button class="btn-xs" id="btnSankeyVer" type="button">当前版 (<span class="cur-ver"></span>)</button>
+          <button class="btn-xs" id="btnSankeyEndgame" type="button">仅看三层决战局</button>
+          <button class="btn-xs active" id="btnSankeyHiWeak" type="button">高亮高损开局</button>
+          <span class="info-trigger" tabindex="0">ⓘ 口径说明
+            <div class="info-popover" id="sankeyPopoverText">
+              <strong>全量流量守恒：</strong>四列节点加总均等于当前视图样本总量，流带按统一流量比例尺等厚绘制。<br/><br/>
+              <strong>观察性说明：</strong>各阶段流向反映观察性关联，受前期血量与构筑成型度等混杂因素影响；点击四列标题或节点即可联动下钻对应微观证据。
+            </div>
+          </span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="chart-sankey"></div>
+      <div class="sankey-summary-strip" id="sankeySummaryStrip">加载传导摘要...</div>
+    </article>
+  </section>
+
+  <!-- ===== 下半屏：微观证据坞（36px 维度切换与动态结论 + 3 列不等宽细分视图） ===== -->
+  <section class="cockpit-lower" id="cockpitLower">
+    <div class="dock-bar" id="dockBar">
+      <nav class="dock-tabs" id="dockTabs" aria-label="微观证据维度">
+        <button class="dock-tab-btn active" data-dim="weak" type="button">
+          <span>① 一层弱怪战损</span><span class="dock-verdict v-green">假设证伪</span>
+        </button>
+        <button class="dock-tab-btn" data-dim="smith" type="button">
+          <span>② 一层火堆敲牌</span><span class="dock-verdict v-blue">假设证实</span>
+        </button>
+        <button class="dock-tab-btn" data-dim="skip" type="button">
+          <span>③ 一层中后期跳牌</span><span class="dock-verdict v-purple">假设修正</span>
+        </button>
+        <button class="dock-tab-btn" data-dim="wipe" type="button">
+          <span>④ 三层高血暴毙</span><span class="dock-verdict v-red">假设证实</span>
+        </button>
+      </nav>
+      <div class="dock-takeaway" id="dockTakeaway">
+        <span class="takeaway-tag">核心结论</span>
+        <span class="takeaway-text">数据加载中...</span>
+      </div>
     </div>
 
-    <div class="legacy-banner" id="legacyBanner">
-      检测到当前加载的是旧版精简 JSON（缺桑基图 / 老4角同口径基准 / 选牌顺位等字段），页面已自动开启兼容模式。请在项目根目录重新运行最新版 <code>python analyze_data.py</code> 生成完整数据集。
-    </div>
-
-    <!-- ===== 板块 0：总览 ===== -->
-    <section id="tab-overview" class="tab-panel active">
-      <div class="takeaway-bar" id="takeaway-overview"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="card flex-fill-lg" style="margin-bottom:12px;">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <div class="card-title">
-              猎人 A10 胜率走势（上）与综合体验分拆解（下）
-              <span class="scope-tag dyn-ver-scope">跨版本对比</span>
-            </div>
-            <div class="card-sub">上半看胜率（浅带为统计误差范围），下半看四项体验得分合计；点击任意版本查看下方详情</div>
-          </div>
-          <div class="card-actions">
-            <span class="info-trigger" tabindex="0">ⓘ 口径说明
-              <div class="info-popover">
-                <strong>统一评分尺（默认，固定机制标尺）：</strong><br/>
-                一层小怪均伤 [1.5, 5.5]血、高血进三层Boss翻车率 [0%, 60%]、一层敲牌率 [35%, 75%]、第4抓起跳牌率 [5%, 30%]，线性映射至 0～100 分。<br/><br/>
-                <strong>版本内对比尺（相对极差标尺）：</strong>按各版本实测极值外扩 20% 映射，便于做版本间敏感性对照。<br/><br/>
-                <strong>统计说明：</strong>上轨浅带为 95% Wilson 置信区间；左侧四项滑块实时自动归一化，合计恒为 100%。
-              </div>
-            </span>
-          </div>
-        </div>
-        <div class="legend-bar">
-          <span class="legend-item"><span class="legend-line" style="background:#f8fafc"></span>上：A10 胜率（浅带为误差范围）</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>一层少掉血</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>三层防翻车</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>一层多敲牌</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>选牌顺手度</span>
-        </div>
-        <div class="chart-wrap" id="chart-overview-main"></div>
-      </div>
-
-      <div class="row row-overview-bot flex-fill-sm">
-        <div class="card">
+    <div class="dock-body" id="dockBody">
+      <!-- 维度 ①：一层弱怪战损（3.4fr / 3.6fr / 3fr） -->
+      <div class="dim-panel active" id="dim-weak">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                四项体验画像与综合分拆解
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                一层弱怪均伤：猎人 vs 老4角色
+                <span class="scope-tag dyn-ver-scope">跨版本</span>
               </div>
-              <div class="card-sub">左图按面积展示四项得分与跨版本均线（点扇形直达对应板块），右图呈现加权算式与长短板诊断</div>
-            </div>
-          </div>
-          <div class="rose-formula-grid">
-            <div class="chart-wrap" id="chart-overview-rose"></div>
-            <div class="formula-box" id="formulaPanel"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                四项核心体验速览与走势
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
-              </div>
-              <div class="card-sub">小折线展示 <span class="dyn-ver-range">首版 → 末版</span> 起止变化，点击任意卡片进入对应详情</div>
-            </div>
-          </div>
-          <div class="kpi-grid-2x2" id="kpiGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 板块 1：单局路径流向桑基图 ===== -->
-    <section id="tab-sankey" class="tab-panel">
-      <div class="takeaway-bar" id="takeaway-sankey"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="card flex-fill" style="margin-bottom:12px;">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <div class="card-title">
-              单局走向追踪：<span id="sankeyScopeTitle">全量汇总</span>
-            </div>
-            <div class="card-sub">追踪每一局从开局掉血、第一个火堆、一层选牌到最终结局的走向；默认标红“前期大掉血”对局，点击任意方块可锁定路径</div>
-          </div>
-          <div class="card-actions">
-            <button class="btn-xs active" id="btnSankeyAll">全量汇总</button>
-            <button class="btn-xs" id="btnSankeyVer">仅看本版 (<span class="cur-ver"></span>)</button>
-            <button class="btn-xs" id="btnSankeyEndgame">只看打到三层Boss的局</button>
-            <button class="btn-xs active" id="btnSankeyHiWeak">标红：前期大掉血</button>
-            <span class="info-trigger" tabindex="0">ⓘ 口径说明
-              <div class="info-popover" id="sankeyPopoverText">
-                <strong>全量流量守恒：</strong>四列节点加总均等于当前视图样本总量，流带按统一流量比例尺等厚绘制。<br/><br/>
-                <strong>观察性说明：</strong>各阶段流向反映观察性关联，受前期血量与构筑成型度等混杂因素影响；切换“只看打到三层Boss的局”后，下方 3 张结论卡会同步更新。
-              </div>
-            </span>
-          </div>
-        </div>
-        <div class="chart-wrap" id="chart-sankey"></div>
-      </div>
-      <div class="row row-3 flex-fixed" id="sankeyInsights"></div>
-    </section>
-
-    <!-- ===== 板块 2：弱怪池战损 ===== -->
-    <section id="tab-weak" class="tab-panel">
-      <div class="takeaway-bar" id="takeaway-weak"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="row row-2-wide-l flex-fill">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                一层前3场小怪平均掉血：猎人 vs 其他4位老角色
-                <span class="scope-tag dyn-ver-scope">跨版本对比</span>
-              </div>
-              <div class="card-sub">灰带为其他4位老角色的掉血区间，灰线为他们的综合均值；点击版本切换右侧详情</div>
+              <div class="card-sub">灰带为老4角区间、灰线为加权均值；点击版本联动切换</div>
             </div>
             <div class="card-actions">
-              <button class="btn-xs" id="btnToggleFool">叠加“愚者”对照</button>
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+              <button class="btn-xs" id="btnToggleFool" type="button">叠加“愚者”</button>
+              <span class="info-trigger" tabindex="0">ⓘ 口径
                 <div class="info-popover">
-                  <strong>同口径按场次加权：</strong>灰线为铁甲战士、故障机器人、亡灵契约师、储君 4 位老角色在 A10 单人标准局中的一层弱怪池加权均伤，已通过官方角色白名单过滤 Mod 角色。<br/><br/>
-                  <strong>为何剥离“愚者”：</strong>新角色愚者自 v0.113.x 登场且弱怪掉血偏低，若直接混入会造成构成偏差、人为拉低后三版基准线；可点左侧按钮单独叠加对照。
+                  <strong>同口径按场次加权：</strong>灰线为铁甲战士、故障机器人、亡灵契约师、储君 4 位老角色在 A10 单人标准局中的一层弱怪池加权均伤，已过滤 Mod 角色。<br/><br/>
+                  <strong>为何剥离“愚者”：</strong>新角色愚者自 v0.113.x 登场且弱怪掉血偏低，混入会拉低后三版基准线；可点击按钮单独叠加对照。
                 </div>
               </span>
             </div>
           </div>
           <div class="legend-bar" id="weakTrendLegend"></div>
           <div class="chart-wrap" id="chart-weak-trend"></div>
-        </div>
+        </article>
 
-        <div class="card">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                单局一层打小怪总掉血分布（上：通关局 / 下：战败局）
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                单局弱怪总掉血镜像分布
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub" id="beeswarmSub">每个点代表一局，白线是中位数，黄线右面是开局掉血 ≥15 的坐牢局</div>
+              <div class="card-sub" id="beeswarmSub">上通关 / 下战败，黄线右面是 ≥15 血坐牢局</div>
             </div>
             <div class="card-actions">
-              <button class="btn-xs" id="btnWeakHi15">仅高亮 ≥15血坐牢局</button>
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+              <button class="btn-xs" id="btnWeakHi15" type="button">仅高亮 ≥15血</button>
+              <span class="info-trigger" tabindex="0">ⓘ 口径
                 <div class="info-popover">
-                  <strong>镜像点阵与等比抽样：</strong>为避免 800 局点阵过密重叠，按总掉血与胜负分层等比抽样展示（每版约 220 局），上下轨采用统一纵轴比例尺镜像排布，完整保留分布形态与中位数。
+                  <strong>镜像点阵与等比抽样：</strong>按总掉血与胜负分层等比抽样（每版约 220 局），上下轨采用统一纵轴比例尺镜像排布，完整保留分布形态与中位数。
                 </div>
               </span>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>上：通关局</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>下：战败局</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>上：通关</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>下：战败</span>
             <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>15血坐牢线</span>
-            <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>各组中位数</span>
+            <span class="legend-item"><span class="legend-line" style="background:#ffffff"></span>中位数</span>
           </div>
           <div class="chart-wrap" id="chart-weak-beeswarm"></div>
-        </div>
-      </div>
+        </article>
 
-      <div class="row row-2-wide-r flex-fill">
-        <div class="card">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                各官方角色一层打小怪平均掉血排行
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                <span id="weakRightTitle">官方角色一层弱怪排行</span>
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">同为 A10 单人标准局，柱子越短说明打前3场小怪越省血</div>
-            </div>
-          </div>
-          <div class="chart-wrap" id="chart-weak-chars"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                一层各小怪平均掉血排行（附单场最多掉血）
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
-              </div>
-              <div class="card-sub">柱子越长代表平均越疼，右侧标出样本里单场最多掉血与遇到次数</div>
-            </div>
-          </div>
-          <div class="chart-wrap" id="chart-weak-encounters"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 板块 3：三层高血暴毙 ===== -->
-    <section id="tab-wipe" class="tab-panel">
-      <div class="takeaway-bar" id="takeaway-wipe"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="row row-2-wide-l flex-fill">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                满血状态（≥80%）进三层 Boss 还是翻车了多少？
-                <span class="scope-tag dyn-ver-scope">跨版本对比</span>
-              </div>
-              <div class="card-sub">竖线是统计误差范围，横轴下方 n 为高血进 Boss 的有效局数（已排除中途放弃局）</div>
+              <div class="card-sub" id="weakRightSub">同为 A10 标准局，柱越短越省血，虚线为猎人基准</div>
             </div>
             <div class="card-actions">
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
-                <div class="info-popover">
-                  <strong>95% Wilson 置信区间：</strong>黄色竖线代表二项比例的 95% Wilson 置信区间，用来衡量单版本高血进场样本量（n ≈ 115～168 局）下的抽样误差。<br/><br/>
-                  <strong>筛选口径：</strong>以进入三层首个 Boss 房前一层的剩余血量 ≥80% 界定高血状态，分子与分母均已剔除中途主动放弃的对局。
-                </div>
-              </span>
+              <div class="seg-toggle" role="tablist" aria-label="弱怪明细视角">
+                <button class="seg-btn active" id="btnWeakRightChars" type="button">官方角色对比</button>
+                <button class="seg-btn" id="btnWeakRightEncs" type="button">具体小怪排行</button>
+              </div>
             </div>
           </div>
-          <div class="legend-bar">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>满血翻车率</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>统计误差范围</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red);border:2px solid #fff;"></span>白边 = 当前查看版本</span>
-          </div>
-          <div class="chart-wrap" id="chart-wipe-trend"></div>
-        </div>
+          <div class="chart-wrap" id="chart-weak-right"></div>
+        </article>
+      </div>
 
-        <div class="card">
+      <!-- 维度 ②：一层火堆敲牌（3.5fr / 2.1fr / 4.4fr） -->
+      <div class="dim-panel" id="dim-smith">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                进三层 Boss 前血量分布对比
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
-                <button class="filter-chip" id="bossEntriesChip" title="点击取消筛选"></button>
+                一层火堆选择演变：敲牌 vs 睡觉
+                <span class="scope-tag dyn-ver-scope">跨版本</span>
               </div>
-              <div class="card-sub" id="wipeEntriesSub">方框代表中间一半对局的血量范围，白线是中位数，蓝色区域为 ≥80% 健康血线</div>
-            </div>
-            <div class="card-actions">
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
-                <div class="info-popover">
-                  <strong>箱线图统计定义：</strong>方框为四分位距（Q1～Q3），白线为中位数，左右须线按 1.5×IQR 规则延伸；背景半透明圆点为抽样单局血量，悬停方框可查看具体分位数。“Boss房中途放弃”单列展示，不计入左侧翻车率。
-                </div>
-              </span>
-            </div>
-          </div>
-          <div class="chart-wrap" id="chart-wipe-entries"></div>
-        </div>
-      </div>
-
-      <div class="card flex-fixed">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <div class="card-title">
-              哪些三层 Boss 最容易把高血猎人送走？
-              <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
-              <button class="filter-chip" id="bossFilterChip" title="点击取消筛选"></button>
-            </div>
-            <div class="card-sub">红色为 ≥80% 满血翻车，冷灰为残血战败；点击任意 Boss 行可联动高亮上方血量分布散点</div>
-          </div>
-        </div>
-        <div class="legend-bar">
-          <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>≥80% 满血翻车局数</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--slate)"></span>低于 80% 残血战败局数</span>
-        </div>
-        <div class="chart-wrap" id="chart-wipe-bosses" style="min-height:165px;"></div>
-      </div>
-    </section>
-
-    <!-- ===== 板块 4：一层火堆锻造 ===== -->
-    <section id="tab-smith" class="tab-panel">
-      <div class="takeaway-bar" id="takeaway-smith"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="row row-smith-top flex-fill">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                一层火堆都在干嘛：敲牌 vs 睡觉
-                <span class="scope-tag dyn-ver-scope">跨版本对比</span>
-              </div>
-              <div class="card-sub" id="smithTrendSub">白色虚线为 50% 分水岭，对比各版本一层火堆敲牌与睡觉的比例变化</div>
+              <div class="card-sub" id="smithTrendSub">白色虚线为 50% 分水岭；点击任意版本柱切换全局版本</div>
             </div>
           </div>
           <div class="legend-bar">
@@ -2457,139 +2541,191 @@
             <span class="legend-item"><span class="legend-line" style="background:#ffffff;border-top:2px dashed #ffffff;height:0;"></span>50% 分水岭</span>
           </div>
           <div class="chart-wrap" id="chart-smith-trend"></div>
-        </div>
+        </article>
 
-        <div class="card">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                第一个火堆“敲牌”还是“睡觉”，结局差多少？
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                首火堆雪球对比
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">这不只是火堆选择的影响，也反映了前期血量与牌运的滚雪球效应</div>
+              <div class="card-sub">反映血量与牌运滚雪球关联</div>
             </div>
             <div class="card-actions">
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+              <span class="info-trigger" tabindex="0">ⓘ 口径
                 <div class="info-popover">
-                  <strong>观察性分组与混杂因素：</strong>前期打怪掉血少、发牌顺的对局更有资本在第一个火堆选择敲牌，而前期残血的对局往往被迫睡觉。此处呈现的是观察性分组关联与后续滚雪球走势，并非单纯因果效应。
+                  <strong>观察性分组与混杂因素：</strong>前期掉血少、发牌顺的对局更有资本在首火堆敲牌，而前期残血局往往被迫睡觉。此处呈现观察性关联与滚雪球走势，并非单纯因果效应。
                 </div>
               </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-smith-snowball"></div>
-        </div>
-      </div>
+        </article>
 
-      <div class="card flex-fill">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <div class="card-title">
-              各版本对比：首火堆敲牌组 vs 睡觉组胜率差
-              <span class="scope-tag dyn-ver-scope">跨版本对比</span>
-            </div>
-            <div class="card-sub">蓝色代表敲牌组胜率更高，橙色代表睡觉组胜率更高；悬停行可预览联动上方火堆柱，点击切换版本</div>
-          </div>
-        </div>
-        <div class="legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>首火堆敲牌组胜率</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--orange)"></span>首火堆睡觉组胜率</span>
-        </div>
-        <div class="chart-wrap" id="chart-smith-dumbbell"></div>
-      </div>
-    </section>
-
-    <!-- ===== 板块 5：一层第4抓起跳过率 ===== -->
-    <section id="tab-skip" class="tab-panel">
-      <div class="takeaway-bar" id="takeaway-skip"><span class="takeaway-tag">核心结论</span><span class="takeaway-text">数据加载中...</span></div>
-      <div class="row row-2-eq flex-fill">
-        <div class="card">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层第 4 抓起跳牌率跨版本走势
-                <span class="scope-tag dyn-ver-scope">跨版本对比</span>
+                跨 8 版本对比：首火堆敲牌组 vs 睡觉组胜率差
+                <span class="scope-tag dyn-ver-scope">跨版本</span>
               </div>
-              <div class="card-sub">紫柱为各版中后期跳牌率，白竖线为统计误差范围，虚线为 8 版本均值；点击任意柱子切换右侧卡牌榜</div>
+              <div class="card-sub">悬停任意版本行同步高亮左列对应火堆柱，点击切换全局版本</div>
             </div>
           </div>
           <div class="legend-bar">
-            <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>一层中后期跳牌率</span>
-            <span class="legend-item"><span class="legend-line" style="background:#e2e8f0"></span>误差范围 (95% CI)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>8版本均值</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>首火堆敲牌组胜率</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--orange)"></span>首火堆睡觉组胜率</span>
           </div>
-          <div class="chart-wrap" id="chart-skip-trend"></div>
-        </div>
+          <div class="chart-wrap" id="chart-smith-dumbbell"></div>
+        </article>
+      </div>
 
-        <div class="card">
+      <!-- 维度 ③：一层中后期跳牌（3.2fr / 3.4fr / 3.4fr） -->
+      <div class="dim-panel" id="dim-skip">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                一层中后期大家最不想抓的 Top 12 牌
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                <span id="skipLeftTitle">一层第 4 抓起跳牌率走势</span>
+                <span class="scope-tag" id="skipLeftScope">8版本对比</span>
               </div>
-              <div class="card-sub" id="skipCardSub">已过滤出现次数过少的冷门牌，按稳健拒抓表现排序（白线为误差范围）；括号为 (拒X/Y)</div>
+              <div class="card-sub" id="skipLeftSub">纯净单轨跳牌率 ± 95% CI 与 8 版均值，点击柱切换版本</div>
             </div>
             <div class="card-actions">
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+              <div class="seg-toggle" role="tablist" aria-label="跳牌趋势视角">
+                <button class="seg-btn active" id="btnSkipLeftTrend" type="button">8版本跳牌走势</button>
+                <button class="seg-btn" id="btnSkipLeftOrder" type="button">按抓牌顺位曲线</button>
+              </div>
+            </div>
+          </div>
+          <div class="legend-bar" id="skipLeftLegend">
+            <span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>第4抓起跳牌率</span>
+            <span class="legend-item"><span class="legend-line" style="background:#e2e8f0"></span>95% CI</span>
+            <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>8版均值</span>
+          </div>
+          <div class="chart-wrap" id="chart-skip-left"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-title">
+                一层中后期最常拒抓 Top 12
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
+              </div>
+              <div class="card-sub" id="skipCardSub">按 95% Wilson 下界稳健排序，括号为 (拒X/Y)</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径
                 <div class="info-popover">
-                  <strong>稳健排序方法：</strong>仅纳入一层第 4 抓起出现次数达标的卡牌（通常 ≥50 次），按 <strong>95% Wilson 置信下界</strong>排序以压制小样本偶然极值；白线为 95% Wilson 置信区间，悬停单行可查看完整统计值。
+                  <strong>稳健排序方法：</strong>仅纳入一层第 4 抓起出现次数达标的卡牌（通常 ≥50 次），按 <strong>95% Wilson 置信下界</strong>排序压制小样本极值；白线为 95% CI，整行悬停看完整统计。
                 </div>
               </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-skip-cards"></div>
-        </div>
-      </div>
+        </article>
 
-      <div class="row row-2-eq flex-fill">
-        <div class="card">
+        <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="card-title">
-                为什么从第 4 次选牌开始算跳牌率？
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
+                一层中后期最抢手必抓 Top 12
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
               </div>
-              <div class="card-sub">前 3 场小怪大家基本见牌就拿来渡过前期，从第 4 抓起跳过率稳定上升，因此以第 4 抓为界</div>
-            </div>
-          </div>
-          <div class="legend-bar">
-            <span class="legend-item"><span class="legend-line" style="background:var(--purple)"></span>当前版本 (<span class="cur-ver"></span>)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>跨版本平均线</span>
-            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>统计分界线（第4抓起）</span>
-          </div>
-          <div class="chart-wrap" id="chart-skip-order"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="card-title">
-                一层中后期大家最抢着抓的 Top 12 牌
-                <span class="scope-tag linked">随版本联动 · <span class="cur-ver"></span></span>
-              </div>
-              <div class="card-sub" id="pickCardSub">已过滤出现次数过少的冷门牌，按稳健抓取表现排序（白线为误差范围）；括号为 (抓X/Y)</div>
+              <div class="card-sub" id="pickCardSub">按 95% Wilson 下界稳健排序，括号为 (抓X/Y)</div>
             </div>
             <div class="card-actions">
-              <span class="info-trigger" tabindex="0">ⓘ 口径说明
+              <span class="info-trigger" tabindex="0">ⓘ 口径
                 <div class="info-popover">
-                  <strong>稳健排序方法：</strong>与上方拒抓榜同口径镜像对照，按 <strong>95% Wilson 置信下界</strong>排序以排除小样本偶然极值；白线为 95% Wilson 置信区间，悬停单行可查看完整数据。
+                  <strong>稳健排序方法：</strong>与拒抓榜同口径镜像对照，按 <strong>95% Wilson 置信下界</strong>排序以排除小样本偶然极值；白线为 95% CI，整行悬停看完整数据。
                 </div>
               </span>
             </div>
           </div>
           <div class="chart-wrap" id="chart-pick-cards"></div>
-        </div>
+        </article>
       </div>
-    </section>
 
-    <div class="story-next-wrap" id="storyNextWrap">
-      <button class="story-arrow-btn" id="storyNextBtn" type="button">
-        <img class="story-arrow-img" src="assets/story/btn_arrow_red.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('arrow-fallback');" />
-        <span class="story-arrow-label" id="storyNextLabel">前进</span>
-      </button>
+      <!-- 维度 ④：三层高血暴毙（3.4fr / 4.0fr / 2.6fr） -->
+      <div class="dim-panel" id="dim-wipe">
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-title">
+                ≥80% 高血进三层 Boss 暴毙率
+                <span class="scope-tag dyn-ver-scope">跨版本</span>
+              </div>
+              <div class="card-sub">95% Wilson CI（已剔除中途放弃局），下方 n 为有效高血局数</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径
+                <div class="info-popover">
+                  <strong>95% Wilson 置信区间：</strong>黄色竖线衡量单版本高血进场样本量（n ≈ 115～168 局）下的抽样误差。<br/><br/>
+                  <strong>筛选口径：</strong>进入三层首个 Boss 前剩余血量 ≥80% 界定高血状态，分子与分母均已剔除中途主动放弃局。
+                </div>
+              </span>
+            </div>
+          </div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>满血翻车率</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>95% CI</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--red);border:2px solid #fff;"></span>当前版</span>
+          </div>
+          <div class="chart-wrap" id="chart-wipe-trend"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-title">
+                进三层 Boss 前血量分布箱线图
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
+                <button class="filter-chip" id="bossEntriesChip" title="点击取消筛选" type="button"></button>
+              </div>
+              <div class="card-sub" id="wipeEntriesSub">方框 Q1～Q3、白线中位数，蓝区 ≥80% 健康血线；单列中途放弃</div>
+            </div>
+            <div class="card-actions">
+              <span class="info-trigger" tabindex="0">ⓘ 口径
+                <div class="info-popover">
+                  <strong>箱线图统计定义：</strong>方框为四分位距（Q1～Q3），白线为中位数，须线按 1.5×IQR 延伸；悬停方框看分位数。“Boss房中途放弃”单列展示，不计入左侧翻车率。
+                </div>
+              </span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-wipe-entries"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-title">
+                三层 Boss 战败结构
+                <span class="scope-tag linked"><span class="cur-ver"></span></span>
+                <button class="filter-chip" id="bossFilterChip" title="点击取消筛选" type="button"></button>
+              </div>
+              <div class="card-sub">红=高血翻车 / 灰=残血战败</div>
+            </div>
+          </div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch" style="background:var(--red)"></span>≥80%高血</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--slate)"></span>残血战败</span>
+          </div>
+          <div class="chart-wrap" id="chart-wipe-bosses"></div>
+          <div class="boss-hint-foot">点击任意 Boss 行，联动高亮中间箱线图散点</div>
+        </article>
+      </div>
     </div>
-  </main>
-</div>
+  </section>
+
+  <div class="story-next-wrap" id="storyNextWrap">
+    <button class="story-arrow-btn" id="storyNextBtn" type="button">
+      <img class="story-arrow-img" src="assets/story/btn_arrow_red.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('arrow-fallback');" />
+      <span class="story-arrow-label" id="storyNextLabel">前进</span>
+    </button>
+  </div>
+</main>
 
 <div id="tooltip"></div>
 
@@ -2624,7 +2760,13 @@ const DIM_META = [
 const AppState = {
   data: null,
   activeTab: "overview",
+  activeDim: "weak",
+  weakRightView: "chars",
+  skipLeftView: "trend",
+  scorePopoverOpen: false,
   selectedBuild: null,
+  troughBuild: null,
+  latestBuild: null,
   scaleMode: "fixed",
   sankeyScope: "all",
   sankeyEndgame: false,
@@ -2659,9 +2801,15 @@ function showTip(html, event) {
 function hideTip() { tooltip.style("opacity", 0); }
 function fmt1(v) { return v == null || Number.isNaN(Number(v)) ? "-" : Number(v).toFixed(1); }
 
-function getWidth(selector, minW = 320) {
+function isCockpitWidescreen() {
+  return !(typeof StoryState !== "undefined" && StoryState.active)
+    && window.innerWidth >= 1180 && window.innerHeight >= 760;
+}
+
+function getWidth(selector, minW = 240) {
   const el = document.querySelector(selector);
-  return Math.max(minW, Math.floor(el ? el.clientWidth : minW));
+  const cw = el ? Math.floor(el.clientWidth) : 0;
+  return cw >= 120 ? cw : Math.max(minW, cw);
 }
 
 function getDynamicHeight(ratio, minH, maxH) {
@@ -2672,19 +2820,26 @@ function getDynamicHeight(ratio, minH, maxH) {
 function getChartHeight(selector, minH, maxH, fallbackRatio = 0.35) {
   const el = document.querySelector(selector);
   const measured = el ? Math.floor(el.clientHeight) : 0;
+  if (isCockpitWidescreen() && measured >= 120) {
+    return Math.max(120, Math.min(maxH, measured - 2));
+  }
   if (measured >= minH) return Math.min(maxH, measured);
   return getDynamicHeight(fallbackRatio, minH, maxH);
 }
 
-function setTakeaway(id, html) {
-  d3.select(`#${id} .takeaway-text`).html(html);
+function setDockTakeaway(html) {
+  d3.select("#dockTakeaway .takeaway-text").html(html);
 }
 
 function createSvg(box, W, H) {
-  return box.append("svg")
+  const svg = box.append("svg")
     .attr("viewBox", `0 0 ${W} ${H}`)
     .attr("width", W)
     .attr("height", H);
+  if (isCockpitWidescreen()) {
+    svg.style("width", "100%").style("height", `${H}px`).style("max-height", "100%");
+  }
+  return svg;
 }
 
 function drawVersionXAxis(parentG, xScale, iw, count, yPos) {
@@ -2849,12 +3004,74 @@ function updateWeightUI() {
   d3.select("#weightSumHint").text(`拖动滑块自动按比例换算（共${sum}%）`);
 }
 
-function updateControlBoxState() {
-  const isOverview = AppState.activeTab === "overview";
-  d3.select("#controlBox").classed("inactive", !isOverview);
-  d3.select("#ctrlScopeBadge")
-    .classed("off", !isOverview)
-    .text(isOverview ? "总览生效" : "仅总览页生效");
+function updateScorePill() {
+  if (!AppState.data) return;
+  const rows = AppState.data.summary || [];
+  const cur = rows.find(d => d.build_id === AppState.selectedBuild) || rows[rows.length - 1];
+  if (cur) {
+    const bd = computeBreakdown(cur);
+    d3.select("#hdrScoreVal").text(fmt1(bd.total));
+  }
+  d3.select("#btnQuickLow").classed("active", AppState.selectedBuild === AppState.troughBuild);
+  d3.select("#btnQuickLatest").classed("active", AppState.selectedBuild === AppState.latestBuild);
+}
+
+function toggleScorePopover(forceOpen = null) {
+  const next = forceOpen == null ? !AppState.scorePopoverOpen : !!forceOpen;
+  AppState.scorePopoverOpen = next;
+  d3.select("#scorePopover").classed("open", next);
+  d3.select("#btnScorePopover")
+    .classed("open", next)
+    .attr("aria-expanded", next ? "true" : "false");
+  if (next && AppState.data) {
+    requestAnimationFrame(() => renderOverviewRoseAndFormula());
+  }
+}
+
+function setActiveDim(dimKey, syncSankey = true) {
+  const validDims = ["weak", "smith", "skip", "wipe"];
+  if (!validDims.includes(dimKey)) return;
+  AppState.activeDim = dimKey;
+  d3.selectAll("#dockTabs .dock-tab-btn").classed("active", function () { return this.dataset.dim === dimKey; });
+  d3.selectAll(".dim-panel").classed("active", false);
+  d3.select(`#dim-${dimKey}`).classed("active", true);
+  hideTip();
+  if (typeof StoryState !== "undefined" && StoryState.active) {
+    renderDim(dimKey);
+    return;
+  }
+  if (syncSankey) updateSankeyStageHighlight();
+  renderDim(dimKey);
+}
+
+function renderDim(dimKey) {
+  if (!AppState.data) return;
+  d3.selectAll(".cur-ver").text(AppState.selectedBuild);
+  d3.selectAll(`#dim-${dimKey} .chart-wrap`).html("");
+  switch (dimKey) {
+    case "weak":  renderWeakTab(); break;
+    case "smith": renderSmithTab(); break;
+    case "skip":  renderSkipTab(); break;
+    case "wipe":  renderWipeTab(); break;
+  }
+}
+
+function renderCockpit() {
+  if (!AppState.data) return;
+  d3.selectAll(".cur-ver").text(AppState.selectedBuild);
+  updateScorePill();
+  d3.selectAll("#dockTabs .dock-tab-btn").classed("active", function () { return this.dataset.dim === AppState.activeDim; });
+  d3.selectAll(".dim-panel").classed("active", false);
+  d3.select(`#dim-${AppState.activeDim}`).classed("active", true);
+
+  d3.select("#chart-overview-main").html("");
+  d3.select("#chart-sankey").html("");
+  d3.selectAll(`#dim-${AppState.activeDim} .chart-wrap`).html("");
+
+  renderOverviewMain();
+  renderSankeyTab();
+  renderDim(AppState.activeDim);
+  if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
 }
 
 function selectBuild(ver) {
@@ -2863,27 +3080,44 @@ function selectBuild(ver) {
   d3.select("#versionSelect").property("value", ver);
   d3.select("#storyVersionSelect").property("value", ver);
   d3.selectAll(".cur-ver").text(ver);
+  updateScorePill();
+
   if (typeof StoryState !== "undefined" && StoryState.active) {
     renderStoryView(false);
     if (!StoryState.expanded && getStoryStepTab(StoryState.step)) {
       renderCurrentTab();
     }
+    if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
     return;
   }
-  renderCurrentTab();
+
+  d3.select("#chart-overview-main").html("");
+  renderOverviewMain();
+  if (AppState.sankeyScope === "version") {
+    d3.select("#chart-sankey").html("");
+    renderSankeyTab();
+  } else {
+    updateSankeyStageHighlight();
+  }
+  renderDim(AppState.activeDim);
+  if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
 }
 
 function activateTabDom(tabId) {
   AppState.activeTab = tabId;
-  d3.selectAll(".nav-btn").classed("active", function () { return this.dataset.tab === tabId; });
-  d3.selectAll(".tab-panel").classed("active", false);
-  d3.select(`#tab-${tabId}`).classed("active", true);
-  updateControlBoxState();
+  const dimSet = new Set(["weak", "smith", "skip", "wipe"]);
+  if (dimSet.has(tabId)) {
+    AppState.activeDim = tabId;
+    d3.selectAll("#dockTabs .dock-tab-btn").classed("active", function () { return this.dataset.dim === tabId; });
+    d3.selectAll(".dim-panel").classed("active", false);
+    d3.select(`#dim-${tabId}`).classed("active", true);
+  }
   hideTip();
 }
 
 function switchTab(tabId) {
   if (typeof StoryState !== "undefined" && StoryState.active) {
+    toggleScorePopover(false);
     const tabToStep = { weak: 0, smith: 1, skip: 2, wipe: 4 };
     if (tabId === "overview" || tabId === "sankey") {
       StoryState.act5Tab = tabId;
@@ -2895,58 +3129,52 @@ function switchTab(tabId) {
       return;
     }
   }
-  activateTabDom(tabId);
-  renderCurrentTab();
+  if (["weak", "smith", "skip", "wipe"].includes(tabId)) {
+    toggleScorePopover(false);
+    setActiveDim(tabId, true);
+  }
 }
 
 function renderCurrentTab() {
   if (!AppState.data) return;
+  if (!(typeof StoryState !== "undefined" && StoryState.active)) {
+    renderCockpit();
+    return;
+  }
   d3.selectAll(".cur-ver").text(AppState.selectedBuild);
-  // 先清空当前页图表容器，使 CSS Flex 计算出纯净视口槽位高度再绘制 SVG
-  d3.selectAll(`#tab-${AppState.activeTab} .chart-wrap`).html("");
-  switch (AppState.activeTab) {
-    case "overview": renderOverview(); break;
-    case "sankey":   renderSankeyTab(); break;
-    case "weak":     renderWeakTab(); break;
-    case "wipe":     renderWipeTab(); break;
-    case "smith":    renderSmithTab(); break;
-    case "skip":     renderSkipTab(); break;
+  updateScorePill();
+  const tab = AppState.activeTab;
+  if (tab === "overview") {
+    d3.select("#chart-overview-main").html("");
+    renderOverviewMain();
+    if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
+  } else if (tab === "sankey") {
+    d3.select("#chart-sankey").html("");
+    renderSankeyTab();
+  } else if (["weak", "smith", "skip", "wipe"].includes(tab)) {
+    renderDim(tab);
   }
 }
 
 /* ============================================================
-   总览页：上下双轨主图 + 面积等比花瓣图 + 线性子分条 + KPI
+   宏观总览：上下双轨主图 + 悬浮花瓣图与公式
 ============================================================ */
 function renderOverview() {
-  const summary = AppState.data.summary;
-  const rows = summary.map(d => ({ ...d, bd: computeBreakdown(d) }));
-  const cur = rows.find(d => d.build_id === AppState.selectedBuild) || rows[rows.length - 1];
-  const minWin = rows.reduce((a, b) => (b.win_rate < a.win_rate ? b : a), rows[0]);
-  const latest = rows[rows.length - 1];
-  const ranked = [...rows].sort((a, b) => b.bd.total - a.bd.total);
-  const rankIdx = ranked.findIndex(r => r.build_id === cur.build_id) + 1;
-  const scaleTag = AppState.scaleMode === "fixed" ? "统一评分尺" : "版本内对比尺";
-  const rankText = rankIdx === 1
-    ? `位列 ${rows.length} 版<span class="hl-green">第 1（全周期最高）</span>`
-    : `位列 ${rows.length} 版第 <strong>${rankIdx}</strong>`;
-  setTakeaway(
-    "takeaway-overview",
-    `${rows.length} 版本胜率呈 U 型走势：<strong>${minWin.build_id}</strong> 探底 <span class="hl-red">${fmt1(minWin.win_rate)}%</span> 后逐步回暖至 <strong>${latest.build_id}</strong> 的 <span class="hl-green">${fmt1(latest.win_rate)}%</span>；当前 <strong>${cur.build_id}</strong> 综合体验分 <span class="hl-green">${fmt1(cur.bd.total)} 分</span>（${scaleTag}），${rankText}。`
-  );
+  updateScorePill();
   renderOverviewMain();
-  renderOverviewRoseAndFormula();
-  renderKpiTiles();
+  if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
 }
 
 function renderOverviewMain() {
   const summary = AppState.data.summary;
   const rows = summary.map(d => ({ ...d, bd: computeBreakdown(d) }));
 
-  const W = getWidth("#chart-overview-main", 520);
-  const m = { top: 30, right: 24, bottom: 38, left: 52 };
-  const gapH = 26;
-  const boxH = getChartHeight("#chart-overview-main", 360, 680, 0.44);
-  const totalInner = Math.max(260, boxH - m.top - m.bottom - gapH);
+  const W = getWidth("#chart-overview-main", 420);
+  const compact = isCockpitWidescreen();
+  const m = { top: compact ? 22 : 28, right: 18, bottom: compact ? 30 : 38, left: 46 };
+  const gapH = compact ? 20 : 26;
+  const boxH = getChartHeight("#chart-overview-main", 260, 560, 0.42);
+  const totalInner = Math.max(170, boxH - m.top - m.bottom - gapH);
   const topH = Math.round(totalInner * 0.37);
   const botH = totalInner - topH;
   const H = m.top + topH + gapH + botH + m.bottom;
@@ -3114,15 +3342,15 @@ function renderOverviewRoseAndFormula() {
   const avgScores = {};
   DIM_META.forEach(dm => { avgScores[dm.key] = d3.mean(summary, r => getSubScores(r)[dm.key]); });
 
-  const W = getWidth("#chart-overview-rose", 240);
-  const H = getChartHeight("#chart-overview-rose", 240, 420, 0.28);
+  const W = getWidth("#chart-overview-rose", 320);
+  const H = 248;
   const cx = W / 2, cy = H / 2 - 7;
   const rIn = 22;
-  const R = Math.max(58, Math.min(W, H - 28) / 2 - 48);
+  const R = Math.max(58, Math.min(W - 44, H - 30) / 2 - 34);
   const scoreToR = s => Math.sqrt(rIn * rIn + (Math.max(0, Math.min(100, s)) / 100) * (R * R - rIn * rIn));
 
   const box = d3.select("#chart-overview-rose").html("");
-  const svg = createSvg(box, W, H);
+  const svg = box.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H).style("width", "100%").style("height", `${H}px`);
   const g = svg.append("g").attr("transform", `translate(${cx},${cy})`);
 
   [25, 50, 75, 100].forEach(lvl => {
@@ -3200,83 +3428,38 @@ function renderOverviewRoseAndFormula() {
   d3.select("#formulaPanel").html(`
     <div class="formula-score-big">
       <span class="num">${fmt1(bd.total)}</span>
-      <span style="font-size:0.82rem;color:var(--muted);">/ 100 分（${cur.build_id} · ${scaleTag}）</span>
+      <span style="font-size:0.8rem;color:var(--muted);">/ 100 分（${cur.build_id} · ${scaleTag}）</span>
     </div>
     <div class="formula-eq">
       综合分 = ${eqParts[0]} + ${eqParts[1]}<br/>
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ ${eqParts[2]} + ${eqParts[3]} = <strong style="color:#fff;">${fmt1(bd.total)}分</strong>
     </div>
     <div class="diag-note">
-      <strong>本版诊断：</strong>长板为<span style="color:${bestDim.color};font-weight:700;">「${bestDim.label}」</span>（${fmt1(bd.scores[bestDim.key])}分），相对短板在<span style="color:${weakDim.color};font-weight:700;">「${weakDim.label}」</span>（${fmt1(bd.scores[weakDim.key])}分）；点击左侧扇形可直达对应拆解页。
+      <strong>本版诊断：</strong>长板为<span style="color:${bestDim.color};font-weight:700;">「${bestDim.label}」</span>（${fmt1(bd.scores[bestDim.key])}分），相对短板在<span style="color:${weakDim.color};font-weight:700;">「${weakDim.label}」</span>（${fmt1(bd.scores[weakDim.key])}分）；点击上方花瓣扇形直达对应维度。
     </div>
   `);
 }
 
-function renderKpiTiles() {
-  const summary = AppState.data.summary;
-  const cur = summary.find(d => d.build_id === AppState.selectedBuild) || summary[summary.length - 1];
-  const first = summary[0], last = summary[summary.length - 1];
-
-  const baseMeta = cur.other4_weak_dmg != null
-    ? `其他4位老角色均值 ${cur.other4_weak_dmg} 血 | ≥15血坐牢局占 ${fmt1(cur.weak_15plus_rate)}%`
-    : `单局总掉血 ${cur.sample_weak_total_dmg ?? "-"} 血 | ≥15血坐牢局占 ${fmt1(cur.weak_15plus_rate)}%`;
-
-  const cfgs = [
-    {
-      tab: "weak", label: "1. 一层打小怪掉血", dir: "越低越舒服", color: "#34d399", field: "sample_weak_dmg", unit: "血",
-      val: `${cur.sample_weak_dmg} 血`, meta: baseMeta
-    },
-    {
-      tab: "wipe", label: "2. 高血进三层Boss翻车率", dir: "越低越舒服", color: "#fbbf24", field: "act3_high_hp_wipe_rate", unit: "%",
-      val: `${fmt1(cur.act3_high_hp_wipe_rate)}%`,
-      meta: `翻车 ${cur.act3_high_hp_wipes}/${cur.act3_high_hp_entries} 局（≥80%血有效完赛）`
-    },
-    {
-      tab: "smith", label: "3. 一层火堆敲牌率", dir: "越高越舒服", color: "#60a5fa", field: "act1_smith_rate", unit: "%",
-      val: `${fmt1(cur.act1_smith_rate)}%`,
-      meta: `敲牌 ${cur.act1_smith_cnt} 次 / 睡觉 ${cur.act1_heal_cnt} 次`
-    },
-    {
-      tab: "skip", label: "4. 一层中后期跳牌率", dir: "越低越舒服", color: "#a78bfa", field: "act1_late_skip_rate", unit: "%",
-      val: `${fmt1(cur.act1_late_skip_rate)}%`,
-      meta: `跳过 ${cur.act1_late_skips}/${cur.act1_late_rewards} 次选牌（第4抓起）`
-    }
-  ];
-
-  const grid = d3.select("#kpiGrid").html("");
-  cfgs.forEach(c => {
-    const tile = grid.append("div").attr("class", "kpi-tile").on("click", () => switchTab(c.tab));
-    const head = tile.append("div").attr("class", "kpi-head");
-    head.append("span").text(c.label);
-    const rightG = head.append("span").style("display", "inline-flex").style("gap", "6px").style("align-items", "center");
-    rightG.append("span").attr("class", "kpi-dir").text(c.dir);
-    rightG.append("span").style("color", c.color).text("→");
-
-    tile.append("div").attr("class", "kpi-val").style("color", c.color).text(c.val);
-    tile.append("div").attr("class", "kpi-meta").text(c.meta);
-
-    const sw = 240, sh = 46;
-    const svg = tile.append("svg").attr("viewBox", `0 0 ${sw} ${sh}`).style("height", "46px");
-    const sx = d3.scalePoint().domain(summary.map(d => d.build_id)).range([44, sw - 46]);
-    const vals = summary.map(d => d[c.field]).filter(v => v != null);
-    const sy = d3.scaleLinear().domain([d3.min(vals) * 0.92, d3.max(vals) * 1.08]).range([sh - 10, 10]);
-
-    svg.append("path").datum(summary).attr("fill", "none").attr("stroke", c.color).attr("stroke-width", 2)
-      .attr("d", d3.line().x(d => sx(d.build_id)).y(d => sy(d[c.field])));
-    svg.selectAll("circle").data(summary).join("circle")
-      .attr("cx", d => sx(d.build_id)).attr("cy", d => sy(d[c.field]))
-      .attr("r", d => d.build_id === AppState.selectedBuild ? 4.2 : 2.3)
-      .attr("fill", d => d.build_id === AppState.selectedBuild ? "#fff" : c.color);
-
-    const fmtEnd = v => c.unit === "%" ? `${fmt1(v)}%` : `${v}`;
-    svg.append("text").attr("x", 2).attr("y", sy(first[c.field]) + 3.5).attr("fill", "#8a9cb2").attr("font-size", 9.5).text(fmtEnd(first[c.field]));
-    svg.append("text").attr("x", sw - 2).attr("y", sy(last[c.field]) + 3.5).attr("text-anchor", "end").attr("fill", c.color).attr("font-size", 9.5).attr("font-weight", 700).text(fmtEnd(last[c.field]));
+/* ============================================================
+   单局路径流向桑基图（全站视觉中枢：可点击 4 阶段标题 + 单行传导摘要）
+============================================================ */
+function updateSankeyStageHighlight() {
+  const stageDims = ["weak", "smith", "skip", "wipe"];
+  const inStory = typeof StoryState !== "undefined" && StoryState.active;
+  d3.selectAll("#chart-sankey g.sankey-stage-hdr").each(function () {
+    const idx = Number(this.dataset.stage);
+    const isAct = !inStory && stageDims[idx] === AppState.activeDim;
+    const grp = d3.select(this);
+    grp.select("rect.stage-pill-bg")
+      .attr("fill", isAct ? "rgba(52, 211, 153, 0.2)" : "rgba(20, 30, 43, 0.9)")
+      .attr("stroke", isAct ? "#34d399" : "rgba(148, 163, 184, 0.28)");
+    grp.select("text.stage-pill-txt")
+      .attr("fill", isAct ? "#ecfdf5" : "#a9bad0");
+    grp.select("rect.stage-active-bar")
+      .attr("opacity", isAct ? 1 : 0);
   });
 }
 
-/* ============================================================
-   板块 1：单局路径流向桑基图（锁定校验 + 防胶囊压柱 + 动态卡片）
-============================================================ */
 function renderSankeyTab() {
   const box = d3.select("#chart-sankey").html("");
   let payload;
@@ -3289,14 +3472,13 @@ function renderSankeyTab() {
 
   if (!payload || !payload.nodes?.length) {
     box.append("div").attr("class", "empty-msg").text("当前 JSON 缺少桑基图数据，请重新运行最新版 python analyze_data.py 后刷新。");
-    d3.select("#sankeyInsights").html("");
+    d3.select("#sankeySummaryStrip").html("暂无路径传导数据");
     return;
   }
 
   const nodes = payload.nodes.map(n => ({ ...n, inLinks: [], outLinks: [], value: 0 }));
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
 
-  // 防止切换“三层决战局”或版本后，已锁定的节点在当前子图中不存在导致整图变灰
   if (AppState.sankeyFocusNode && !nodeMap.has(AppState.sankeyFocusNode)) {
     AppState.sankeyFocusNode = null;
     d3.select("#btnSankeyHiWeak").classed("active", false);
@@ -3315,24 +3497,25 @@ function renderSankeyTab() {
 
   const totalFlow = d3.sum(nodes.filter(n => n.stage === 0), n => n.value) || 1;
   const vCnt = AppState.data.meta.version_count;
-  const scopeLabel = AppState.sankeyScope === "all" ? `全 ${vCnt} 版本汇总` : `${AppState.selectedBuild} 单版本`;
+  const scopeLabel = AppState.sankeyScope === "all" ? `全 ${vCnt} 版` : `${AppState.selectedBuild}`;
   const modeLabel = AppState.sankeyEndgame
-    ? `打到三层Boss的局 (${totalFlow.toLocaleString()} 局)`
-    : `全部对局 (${totalFlow.toLocaleString()} 局)`;
+    ? `三层决战局 (${totalFlow.toLocaleString()}局)`
+    : `${totalFlow.toLocaleString()}局`;
   d3.select("#sankeyScopeTitle").text(`${scopeLabel} · ${modeLabel}`);
 
-  // 提高最小坐标宽并按比例收紧左右边距，中等视口下胶囊不会压到下一列节点柱
-  const W = getWidth("#chart-sankey", 840);
-  const H = getChartHeight("#chart-sankey", 460, 980, 0.66);
-  const sideM = Math.min(176, Math.max(150, Math.round(W * 0.16)));
-  const m = { top: 34, right: sideM, bottom: 18, left: sideM };
+  const compact = isCockpitWidescreen();
+  const W = getWidth("#chart-sankey", 640);
+  const H = getChartHeight("#chart-sankey", 340, 740, 0.56);
+  const sideM = Math.min(168, Math.max(126, Math.round(W * 0.155)));
+  const m = { top: 40, right: sideM, bottom: 10, left: sideM };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
   const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const stageTitles = ["① 开局小怪掉血", "② 第一个火堆", "③ 一层中后期跳牌", "④ 最终结局"];
+  const stageTitles = ["① 一层弱怪", "② 一层首火堆", "③ 一层第4抓起", "④ 三层终局"];
+  const stageDims = ["weak", "smith", "skip", "wipe"];
   const nodeColors = {
     w_low: SEMANTIC_COLORS.weak, w_mid: SEMANTIC_COLORS.wipeScore, w_high: SEMANTIC_COLORS.highWipe, w_none: SEMANTIC_COLORS.lowWipe,
     r_smith: SEMANTIC_COLORS.smith, r_heal: SEMANTIC_COLORS.heal, r_none: SEMANTIC_COLORS.lowWipe,
@@ -3340,19 +3523,77 @@ function renderSankeyTab() {
     e_win: SEMANTIC_COLORS.weak, e_high_wipe: SEMANTIC_COLORS.highWipe, e_low_wipe: SEMANTIC_COLORS.lowWipe, e_mid_die: SEMANTIC_COLORS.midDie
   };
 
-  const nodeW = 18;
+  const nodeW = compact ? 15 : 18;
   const colX = [0, iw / 3 - nodeW / 2, (iw * 2) / 3 - nodeW / 2, iw - nodeW];
 
   stageTitles.forEach((title, s) => {
-    g.append("text").attr("x", colX[s] + nodeW / 2).attr("y", -12)
-      .attr("text-anchor", "middle").attr("fill", "#9fb0c6").attr("font-size", 12).attr("font-weight", 700).text(title);
+    const dimKey = stageDims[s];
+    const inStory = typeof StoryState !== "undefined" && StoryState.active;
+    const isAct = !inStory && dimKey === AppState.activeDim;
+    const hdrG = g.append("g")
+      .attr("class", "sankey-stage-hdr")
+      .attr("data-stage", s)
+      .style("cursor", "pointer")
+      .on("mouseenter", function () {
+        d3.select(this).select("rect.stage-pill-bg")
+          .attr("stroke", "#6ee7b7")
+          .attr("fill", "rgba(52, 211, 153, 0.24)");
+      })
+      .on("mouseleave", function () {
+        updateSankeyStageHighlight();
+      })
+      .on("click", () => {
+        if (typeof StoryState !== "undefined" && StoryState.active) {
+          switchTab(dimKey);
+        } else {
+          setActiveDim(dimKey, true);
+        }
+      });
+
+    const tEl = hdrG.append("text")
+      .attr("class", "stage-pill-txt")
+      .attr("x", colX[s] + nodeW / 2)
+      .attr("y", -18)
+      .attr("text-anchor", "middle")
+      .attr("fill", isAct ? "#ecfdf5" : "#a9bad0")
+      .attr("font-size", compact ? 10.8 : 11.8)
+      .attr("font-weight", 700)
+      .text(title);
+
+    const tw = tEl.node().getComputedTextLength();
+    const pw = tw + 18;
+    const ph = 22;
+    const rawCx = colX[s] + nodeW / 2;
+    const clampedCx = Math.max(-m.left + pw / 2 + 4, Math.min(iw + m.right - pw / 2 - 4, rawCx));
+    tEl.attr("x", clampedCx);
+
+    hdrG.insert("rect", "text")
+      .attr("class", "stage-pill-bg")
+      .attr("x", clampedCx - pw / 2)
+      .attr("y", -33)
+      .attr("width", pw)
+      .attr("height", ph)
+      .attr("rx", 6)
+      .attr("fill", isAct ? "rgba(52, 211, 153, 0.2)" : "rgba(20, 30, 43, 0.9)")
+      .attr("stroke", isAct ? "#34d399" : "rgba(148, 163, 184, 0.28)")
+      .attr("stroke-width", 1.2);
+
+    hdrG.append("rect")
+      .attr("class", "stage-active-bar")
+      .attr("x", clampedCx - pw / 2 + 4)
+      .attr("y", -11)
+      .attr("width", pw - 8)
+      .attr("height", 3)
+      .attr("rx", 1.5)
+      .attr("fill", "#34d399")
+      .attr("opacity", isAct ? 1 : 0);
   });
 
-  const gap = 16;
+  const gap = Math.max(8, Math.min(15, Math.floor(ih / 24)));
   const cols = [0, 1, 2, 3].map(s => nodes.filter(n => n.stage === s));
   const pxPerUnit = d3.min(cols, col => {
     const sumV = d3.sum(col, n => n.value) || 1;
-    const availH = Math.max(80, ih - Math.max(0, col.length - 1) * gap);
+    const availH = Math.max(70, ih - Math.max(0, col.length - 1) * gap);
     return availH / sumV;
   });
 
@@ -3388,7 +3629,7 @@ function renderSankeyTab() {
     });
   });
 
-  const minLabelGap = 35;
+  const minLabelGap = Math.max(26, Math.min(34, Math.floor(ih / 9.2)));
   cols.forEach(col => {
     col.forEach(n => { n.labelY = n.y0 + n.h / 2; });
     for (let i = 1; i < col.length; i++) {
@@ -3396,8 +3637,8 @@ function renderSankeyTab() {
         col[i].labelY = col[i - 1].labelY + minLabelGap;
       }
     }
-    if (col.length && col[col.length - 1].labelY > ih - 14) {
-      col[col.length - 1].labelY = ih - 14;
+    if (col.length && col[col.length - 1].labelY > ih - 12) {
+      col[col.length - 1].labelY = ih - 12;
       for (let i = col.length - 2; i >= 0; i--) {
         if (col[i + 1].labelY - col[i].labelY < minLabelGap) {
           col[i].labelY = col[i + 1].labelY - minLabelGap;
@@ -3454,7 +3695,7 @@ function renderSankeyTab() {
     .on("mouseenter", (event, n) => {
       applyRibbonStyle(n.id, null);
       showTip(`
-        <div class="tt-title">${n.name}（点击锁定/取消高亮）</div>
+        <div class="tt-title">${n.name}（点击锁定高亮并下钻该阶段）</div>
         <div class="tt-row"><span class="tt-k">包含对局数</span><span class="tt-v">${n.value.toLocaleString()} 局</span></div>
         <div class="tt-row"><span class="tt-k">占当前视图样本</span><span class="tt-v">${(n.value / totalFlow * 100).toFixed(1)}%</span></div>
       `, event);
@@ -3464,49 +3705,59 @@ function renderSankeyTab() {
     .on("click", (_, n) => {
       AppState.sankeyFocusNode = AppState.sankeyFocusNode === n.id ? null : n.id;
       d3.select("#btnSankeyHiWeak").classed("active", AppState.sankeyFocusNode === "w_high");
-      renderSankeyTab();
+      const dimKey = stageDims[n.stage];
+      if (!(typeof StoryState !== "undefined" && StoryState.active) && dimKey) {
+        AppState.activeDim = dimKey;
+        renderSankeyTab();
+        setActiveDim(dimKey, false);
+      } else {
+        renderSankeyTab();
+      }
     });
 
+  const lblMainSize = compact ? 10.2 : 11.2;
+  const lblSubSize = compact ? 9.3 : 10.2;
   nodeG.each(function (n) {
     const el = d3.select(this);
     const nodeMidY = n.y0 + n.h / 2;
     const cy = n.labelY;
     const pct = (n.value / totalFlow * 100).toFixed(1);
     const l1 = n.name, l2 = `${n.value.toLocaleString()}局 (${pct}%)`;
-    const shifted = Math.abs(cy - nodeMidY) > 7;
+    const shifted = Math.abs(cy - nodeMidY) > 6;
 
     if (n.stage === 0) {
       if (shifted) {
-        el.append("line").attr("x1", n.x0).attr("y1", nodeMidY).attr("x2", n.x0 - 8).attr("y2", cy)
+        el.append("line").attr("x1", n.x0).attr("y1", nodeMidY).attr("x2", n.x0 - 7).attr("y2", cy)
           .attr("stroke", "#64748b").attr("stroke-width", 1);
       }
-      el.append("text").attr("x", n.x0 - 10).attr("y", cy - 2).attr("text-anchor", "end")
-        .attr("fill", "#e8eef5").attr("font-size", 11.2).attr("font-weight", 700).text(l1);
-      el.append("text").attr("x", n.x0 - 10).attr("y", cy + 12).attr("text-anchor", "end")
-        .attr("fill", "#8a9cb2").attr("font-size", 10.2).text(l2);
+      el.append("text").attr("x", n.x0 - 8).attr("y", cy - 1.5).attr("text-anchor", "end")
+        .attr("fill", "#e8eef5").attr("font-size", lblMainSize).attr("font-weight", 700).text(l1);
+      el.append("text").attr("x", n.x0 - 8).attr("y", cy + 10.5).attr("text-anchor", "end")
+        .attr("fill", "#8a9cb2").attr("font-size", lblSubSize).text(l2);
     } else if (n.stage === 3) {
       if (shifted) {
-        el.append("line").attr("x1", n.x1).attr("y1", nodeMidY).attr("x2", n.x1 + 8).attr("y2", cy)
+        el.append("line").attr("x1", n.x1).attr("y1", nodeMidY).attr("x2", n.x1 + 7).attr("y2", cy)
           .attr("stroke", "#64748b").attr("stroke-width", 1);
       }
-      el.append("text").attr("x", n.x1 + 10).attr("y", cy - 2).attr("text-anchor", "start")
-        .attr("fill", "#e8eef5").attr("font-size", 11.2).attr("font-weight", 700).text(l1);
-      el.append("text").attr("x", n.x1 + 10).attr("y", cy + 12).attr("text-anchor", "start")
-        .attr("fill", "#8a9cb2").attr("font-size", 10.2).text(l2);
+      el.append("text").attr("x", n.x1 + 8).attr("y", cy - 1.5).attr("text-anchor", "start")
+        .attr("fill", "#e8eef5").attr("font-size", lblMainSize).attr("font-weight", 700).text(l1);
+      el.append("text").attr("x", n.x1 + 8).attr("y", cy + 10.5).attr("text-anchor", "start")
+        .attr("fill", "#8a9cb2").attr("font-size", lblSubSize).text(l2);
     } else {
       const pillG = el.append("g").style("pointer-events", "none");
-      const tx = n.x1 + 8;
+      const tx = n.x1 + 7;
       if (shifted) {
         pillG.append("line").attr("x1", n.x1).attr("y1", nodeMidY).attr("x2", tx).attr("y2", cy)
           .attr("stroke", "#64748b").attr("stroke-width", 1);
       }
-      const t1 = pillG.append("text").attr("x", tx + 6).attr("y", cy - 2)
-        .attr("fill", "#f1f5f9").attr("font-size", 10.8).attr("font-weight", 700).text(l1);
-      const t2 = pillG.append("text").attr("x", tx + 6).attr("y", cy + 11)
-        .attr("fill", "#9fb0c6").attr("font-size", 9.8).text(l2);
-      const bw = Math.max(t1.node().getComputedTextLength(), t2.node().getComputedTextLength()) + 12;
-      pillG.insert("rect", "text").attr("x", tx).attr("y", cy - 14).attr("width", bw).attr("height", 30)
-        .attr("rx", 5).attr("fill", "rgba(11, 17, 24, 0.9)").attr("stroke", "rgba(148, 163, 184, 0.28)");
+      const t1 = pillG.append("text").attr("x", tx + 5).attr("y", cy - 1.5)
+        .attr("fill", "#f1f5f9").attr("font-size", compact ? 9.8 : 10.8).attr("font-weight", 700).text(l1);
+      const t2 = pillG.append("text").attr("x", tx + 5).attr("y", cy + 9.5)
+        .attr("fill", "#9fb0c6").attr("font-size", compact ? 8.9 : 9.8).text(l2);
+      const bw = Math.max(t1.node().getComputedTextLength(), t2.node().getComputedTextLength()) + 10;
+      const bh = compact ? 25 : 29;
+      pillG.insert("rect", "text").attr("x", tx).attr("y", cy - (compact ? 12 : 14)).attr("width", bw).attr("height", bh)
+        .attr("rx", 4).attr("fill", "rgba(11, 17, 24, 0.9)").attr("stroke", "rgba(148, 163, 184, 0.28)");
     }
   });
 
@@ -3525,73 +3776,51 @@ function renderSankeyTab() {
   };
 
   const activeSt = calcStats(payload);
-  const altPayload = AppState.sankeyScope === "all"
-    ? (AppState.sankeyEndgame ? AppState.data.details[AppState.selectedBuild]?.sankey_endgame : AppState.data.details[AppState.selectedBuild]?.sankey)
-    : (AppState.sankeyEndgame ? AppState.data.overall_sankey_endgame : AppState.data.overall_sankey);
-  const altSt = calcStats(altPayload);
-
-  const filterBadge = AppState.sankeyEndgame ? `${scopeLabel} · 打到三层Boss的局` : scopeLabel;
-  setTakeaway(
-    "takeaway-sankey",
-    `当前视图（<strong>${filterBadge}</strong>，共 ${totalFlow.toLocaleString()} 局）中，开局打小怪掉血 ≥15 的局有 <span class="hl-red">${activeSt.highHeal}%</span> 在首火堆被迫睡觉（低掉血局仅 <span class="hl-green">${activeSt.lowHeal}%</span>）；所有死在三层 Boss 的局里，<span class="hl-amber">${activeSt.share}%</span>（${activeSt.hiW}/${activeSt.dead} 局）属于 ≥80% 满血翻车。`
-  );
-  const otherHint = AppState.sankeyScope === "all"
-    ? `当前查看版本 ${AppState.selectedBuild} 为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`
-    : `全 ${vCnt} 版本汇总为 ${altSt.share}% (${altSt.hiW}/${altSt.dead} 局)`;
-
-  const highSkipHigher = activeSt.highSkipWin === "-" || activeSt.lowSkipWin === "-"
-    || Number(activeSt.highSkipWin) >= Number(activeSt.lowSkipWin);
-  const skipCardTitle = highSkipHigher
-    ? `② 跳牌多反而胜率更高？（${filterBadge}）`
-    : `② 这一组里，跳牌多胜率略低（${filterBadge}）`;
-  const skipCardSub = highSkipHigher
-    ? "跳牌多不一定是发牌员搞心态，很多时候是因为卡组已经成型或老玩家主动精简牌库、不乱拿废牌（受构筑成型度混杂影响）。"
-    : "在当前筛选子集里，多拿牌过渡的对局胜率稍占上风；但跳牌仍同时混杂着“牌池不顺”与“主动控牌库厚度”两种情况。";
-
-  d3.select("#sankeyInsights").html(`
-    <div class="stat-strip-card">
-      <div class="stat-strip-label">① 开局被打残，首火堆有多容易被迫睡觉？（${filterBadge}）</div>
-      <div class="stat-strip-val" style="color:var(--orange);">${activeSt.highHeal}% <span style="font-size:0.84rem;color:var(--muted);">vs 低掉血局 ${activeSt.lowHeal}%</span></div>
-      <div class="stat-strip-sub">开局打小怪掉血 ≥15 的局，走到第一个火堆被迫睡觉的比例远高于低掉血局（与上方走势图实时同步）。</div>
-    </div>
-    <div class="stat-strip-card">
-      <div class="stat-strip-label">${skipCardTitle}</div>
-      <div class="stat-strip-val" style="color:var(--purple);">${activeSt.highSkipWin}% <span style="font-size:0.84rem;color:var(--muted);">vs 低跳牌局 ${activeSt.lowSkipWin}%</span></div>
-      <div class="stat-strip-sub">${skipCardSub}</div>
-    </div>
-    <div class="stat-strip-card">
-      <div class="stat-strip-label">③ 死在三层 Boss 的局里，有多少是满血翻车？（${filterBadge}）</div>
-      <div class="stat-strip-val" style="color:var(--red);">${activeSt.share}% <span style="font-size:0.84rem;color:var(--muted);">(${activeSt.hiW}/${activeSt.dead} 局)</span></div>
-      <div class="stat-strip-sub">${otherHint}；这里算的是“所有死在三层 Boss 的局里满血占几成”，和板块 2 里“满血进门的人有多少翻车”的分母不同。</div>
-    </div>
+  d3.select("#sankeySummaryStrip").html(`
+    <span class="sankey-sum-item">高损首火堆睡觉 <strong style="color:var(--orange)">${activeSt.highHeal}%</strong> <span style="color:var(--muted)">vs 低损 ${activeSt.lowHeal}%</span></span>
+    <span class="sankey-sum-sep">|</span>
+    <span class="sankey-sum-item">高跳过胜率 <strong style="color:var(--purple)">${activeSt.highSkipWin}%</strong> <span style="color:var(--muted)">vs 低跳过 ${activeSt.lowSkipWin}%</span></span>
+    <span class="sankey-sum-sep">|</span>
+    <span class="sankey-sum-item">三层Boss满血翻车占 <strong style="color:var(--red)">${activeSt.share}%</strong> <span style="color:var(--muted)">(${activeSt.hiW}/${activeSt.dead}局)</span></span>
   `);
 }
 
 /* ============================================================
-   板块 2：弱怪池战损（愚者顶层菱形 + 统一比例尺镜像点阵）
+   维度 ①：一层弱怪战损（3 列：趋势 + 镜像点阵 + 角色/小怪合并切换）
 ============================================================ */
+function renderWeakRightChart() {
+  const isChars = AppState.weakRightView === "chars";
+  d3.select("#btnWeakRightChars").classed("active", isChars);
+  d3.select("#btnWeakRightEncs").classed("active", !isChars);
+  d3.select("#weakRightTitle").text(isChars ? "官方角色一层弱怪排行" : "一层各弱怪均伤与最高掉血");
+  d3.select("#weakRightSub").text(isChars
+    ? "同为 A10 标准局，柱越短越省血，虚线为猎人基准"
+    : "按热力渐变标出单场均伤，右侧胶囊为单场最高掉血与场次");
+  d3.select("#chart-weak-right").html("");
+  if (isChars) renderWeakChars("#chart-weak-right");
+  else renderWeakEncounters("#chart-weak-right");
+}
+
 function renderWeakTab() {
   const cur = AppState.data.summary.find(d => d.build_id === AppState.selectedBuild);
   if (cur) {
     const baseStr = cur.other4_weak_dmg != null
-      ? `明显低于其他4位老角色均值 <span class="hl-blue">${cur.other4_weak_dmg} 血</span>`
-      : `单局累计平均掉血 <strong>${cur.sample_weak_total_dmg ?? "-"} 血</strong>`;
-    setTakeaway(
-      "takeaway-weak",
-      `<strong>${cur.build_id}</strong> 猎人一层前 3 场小怪场均掉血 <span class="hl-green">${cur.sample_weak_dmg} 血</span>，${baseStr}——前期清怪并非短板，真正风险集中在 <span class="hl-amber">${fmt1(cur.weak_15plus_rate)}%</span> 的 ≥15 血开局坐牢局。`
+      ? `远低于老 4 角均值 <span class="hl-blue">${cur.other4_weak_dmg} 血</span>`
+      : `单局累计均伤 <strong>${cur.sample_weak_total_dmg ?? "-"} 血</strong>`;
+    setDockTakeaway(
+      `<strong>${cur.build_id}</strong> 一层弱怪单战均伤 <span class="hl-green">${cur.sample_weak_dmg} 血</span>（${baseStr}）——前期清怪非短板，风险集中在 <span class="hl-amber">${fmt1(cur.weak_15plus_rate)}%</span> 的 ≥15 血坐牢局。`
     );
   }
   renderWeakTrend();
   renderWeakMirroredDots();
-  renderWeakChars();
-  renderWeakEncounters();
+  renderWeakRightChart();
 }
 
 function renderWeakTrend() {
   const summary = AppState.data.summary;
-  const W = getWidth("#chart-weak-trend", 400);
-  const H = getChartHeight("#chart-weak-trend", 280, 560, 0.37);
-  const m = { top: 24, right: 76, bottom: 40, left: 46 };
+  const W = getWidth("#chart-weak-trend", 300);
+  const H = getChartHeight("#chart-weak-trend", 260, 560, 0.37);
+  const m = { top: 20, right: 66, bottom: 34, left: 40 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -3758,9 +3987,9 @@ function renderWeakMirroredDots() {
   const sampleNote = totalN > runs.length ? `（抽样展示 ${runs.length}/${totalN} 局）` : `（共 ${runs.length} 局）`;
   d3.select("#beeswarmSub").text(`每个点代表一局，白线是中位数，黄线右面是开局掉血 ≥15 的坐牢局（占 ${fmt1(curRow?.weak_15plus_rate)}%）${sampleNote}`);
 
-  const W = getWidth("#chart-weak-beeswarm", 380);
-  const H = getChartHeight("#chart-weak-beeswarm", 280, 560, 0.37);
-  const m = { top: 24, right: 18, bottom: 36, left: 68 };
+  const W = getWidth("#chart-weak-beeswarm", 300);
+  const H = getChartHeight("#chart-weak-beeswarm", 260, 560, 0.37);
+  const m = { top: 20, right: 14, bottom: 32, left: 62 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -3895,9 +4124,9 @@ function renderWeakMirroredDots() {
   }
 }
 
-function renderWeakChars() {
+function renderWeakChars(selector = "#chart-weak-right") {
   const chars = AppState.data.details[AppState.selectedBuild]?.per_char_weak || [];
-  const box = d3.select("#chart-weak-chars").html("");
+  const box = d3.select(selector).html("");
   if (!chars.length) { box.append("div").attr("class", "empty-msg").text("当前 JSON 缺少全角色同口径弱怪基准数据"); return; }
 
   const CHAR_COLORS = {
@@ -3910,9 +4139,10 @@ function renderWeakChars() {
   };
 
   const maxCharLen = d3.max(chars, d => d.name.length) || 5;
-  const W = getWidth("#chart-weak-chars", 320);
-  const H = Math.max(chars.length * 40 + 48, getChartHeight("#chart-weak-chars", 250, 520, 0.34));
-  const m = { top: 22, right: 118, bottom: 28, left: Math.min(165, Math.max(86, maxCharLen * 13 + 22)) };
+  const W = getWidth(selector, 300);
+  const baseH = getChartHeight(selector, 240, 560, 0.36);
+  const H = isCockpitWidescreen() ? baseH : Math.max(chars.length * 38 + 44, baseH);
+  const m = { top: 20, right: 108, bottom: 26, left: Math.min(130, Math.max(76, maxCharLen * 12 + 18)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -3977,15 +4207,16 @@ function renderWeakChars() {
     });
 }
 
-function renderWeakEncounters() {
+function renderWeakEncounters(selector = "#chart-weak-right") {
   const encs = (AppState.data.details[AppState.selectedBuild]?.weak_encounters || []).slice(0, 10);
-  const box = d3.select("#chart-weak-encounters").html("");
+  const box = d3.select(selector).html("");
   if (!encs.length) { box.append("div").attr("class", "empty-msg").text("暂无弱怪明细数据"); return; }
 
   const maxChars = d3.max(encs, d => d.name.length) || 6;
-  const W = getWidth("#chart-weak-encounters", 400);
-  const H = Math.max(encs.length * 32 + 42, getChartHeight("#chart-weak-encounters", 250, 520, 0.34));
-  const m = { top: 10, right: 192, bottom: 28, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
+  const W = getWidth(selector, 320);
+  const baseH = getChartHeight(selector, 260, 560, 0.36);
+  const H = isCockpitWidescreen() ? baseH : Math.max(encs.length * 30 + 38, baseH);
+  const m = { top: 8, right: 168, bottom: 26, left: Math.min(126, Math.max(84, maxChars * 12 + 16)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4051,11 +4282,10 @@ function renderWipeTab() {
       ? [...bosses].sort((a, b) => (b.high_hp_wipes - a.high_hp_wipes) || (b.all_wipes - a.all_wipes))[0]
       : null;
     const bossStr = topBoss
-      ? `头号杀手为「<strong>${topBoss.name}</strong>」，单靠它就送走了 <span class="hl-red">${topBoss.high_hp_wipes} 局</span>满血猎人（占该 Boss 总战败的 ${topBoss.all_wipes ? (topBoss.high_hp_wipes / topBoss.all_wipes * 100).toFixed(1) : "0.0"}%）。`
-      : `暂无分 Boss 明细记录。`;
-    setTakeaway(
-      "takeaway-wipe",
-      `<strong>${cur.build_id}</strong> 满血（≥80%）进三层 Boss 仍有 <span class="hl-red">${fmt1(cur.act3_high_hp_wipe_rate)}%</span>（${cur.act3_high_hp_wipes}/${cur.act3_high_hp_entries} 局）翻车；${bossStr}`
+      ? `头号杀手「<strong>${topBoss.name}</strong>」送走 <span class="hl-red">${topBoss.high_hp_wipes} 局</span>满血猎人（占其总战败 ${topBoss.all_wipes ? (topBoss.high_hp_wipes / topBoss.all_wipes * 100).toFixed(1) : "0.0"}%）。`
+      : "";
+    setDockTakeaway(
+      `<strong>${cur.build_id}</strong> ≥80% 高血进三层 Boss 仍有 <span class="hl-red">${fmt1(cur.act3_high_hp_wipe_rate)}%</span>（${cur.act3_high_hp_wipes}/${cur.act3_high_hp_entries} 局）暴毙；${bossStr}`
     );
   }
   renderWipeTrend();
@@ -4065,9 +4295,9 @@ function renderWipeTab() {
 
 function renderWipeTrend() {
   const summary = AppState.data.summary;
-  const W = getWidth("#chart-wipe-trend", 400);
-  const H = getChartHeight("#chart-wipe-trend", 320, 680, 0.48);
-  const m = { top: 24, right: 22, bottom: 60, left: 46 };
+  const W = getWidth("#chart-wipe-trend", 320);
+  const H = getChartHeight("#chart-wipe-trend", 280, 620, 0.42);
+  const m = { top: 22, right: 18, bottom: 52, left: 42 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4162,9 +4392,9 @@ function renderWipeEntries() {
   const cats = allCats.filter(c => (grouped.get(c)?.length || 0) > 0);
 
   const hasLongCat = cats.includes("Boss房中途放弃");
-  const W = getWidth("#chart-wipe-entries", 380);
-  const H = getChartHeight("#chart-wipe-entries", 320, 680, 0.48);
-  const m = { top: 26, right: 20, bottom: 36, left: hasLongCat ? 136 : 118 };
+  const W = getWidth("#chart-wipe-entries", 340);
+  const H = getChartHeight("#chart-wipe-entries", 280, 620, 0.42);
+  const m = { top: 24, right: 16, bottom: 32, left: hasLongCat ? 128 : 110 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4261,27 +4491,29 @@ function renderWipeBosses() {
   const box = d3.select("#chart-wipe-bosses").html("");
   if (!bosses.length) { box.append("div").attr("class", "empty-msg").text("暂无三层 Boss 致死记录"); return; }
 
-  const maxChars = d3.max(bosses, d => d.name.length) || 6;
-  const W = getWidth("#chart-wipe-bosses", 460);
-  const H = Math.max(165, Math.min(195, bosses.length * 46 + 44));
-  const m = { top: 8, right: 76, bottom: 28, left: Math.min(165, Math.max(96, maxChars * 13 + 22)) };
-  const iw = W - m.left - m.right;
+  const maxChars = d3.max(bosses, d => d.name.length) || 5;
+  const W = getWidth("#chart-wipe-bosses", 240);
+  const availH = getChartHeight("#chart-wipe-bosses", 220, 560, 0.36);
+  const H = isCockpitWidescreen() ? availH : Math.max(200, Math.min(340, bosses.length * 64 + 44));
+  const m = { top: 14, right: 52, bottom: 26, left: Math.min(98, Math.max(66, maxChars * 12 + 16)) };
+  const iw = Math.max(80, W - m.left - m.right);
   const ih = H - m.top - m.bottom;
 
   const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const y = d3.scaleBand().domain(bosses.map(d => d.name)).range([0, ih]).padding(0.32);
-  const x = d3.scaleLinear().domain([0, d3.max(bosses, d => d.all_wipes) * 1.12]).range([0, iw]);
+  const y = d3.scaleBand().domain(bosses.map(d => d.name)).range([0, ih]).padding(0.38);
+  const x = d3.scaleLinear().domain([0, d3.max(bosses, d => d.all_wipes) * 1.15]).range([0, iw]);
 
-  g.append("g").attr("class", "grid").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(6).tickSize(-ih).tickFormat(""));
-  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(6).tickFormat(d => `${d}局`));
+  g.append("g").attr("class", "grid").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(4).tickSize(-ih).tickFormat(""));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(4).tickFormat(d => `${d}局`));
   g.append("g").attr("class", "axis").call(d3.axisLeft(y));
 
   bosses.forEach(d => {
     const by = y(d.name), bh = y.bandwidth();
     const lowW = d.low_hp_wipes ?? Math.max(0, d.all_wipes - d.high_hp_wipes);
-    const pct = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(1) : "0.0";
+    const pct = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(0) : "0";
+    const pct1 = d.all_wipes ? (d.high_hp_wipes / d.all_wipes * 100).toFixed(1) : "0.0";
     const redPx = x(d.high_hp_wipes);
     const grayPx = x(lowW);
     const isSelBoss = AppState.selectedBoss === d.name;
@@ -4290,8 +4522,8 @@ function renderWipeBosses() {
     const rowG = g.append("g").style("cursor", "pointer");
     const showBossTip = event => {
       showTip(`
-        <div class="tt-title">${d.name}（点击联动上方血量分布）</div>
-        <div class="tt-row"><span class="tt-k">≥80% 满血翻车</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct}%)</span></div>
+        <div class="tt-title">${d.name}（点击联动高亮中间箱线图）</div>
+        <div class="tt-row"><span class="tt-k">≥80% 满血翻车</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct1}%)</span></div>
         <div class="tt-row"><span class="tt-k">低于 80% 残血战败</span><span class="tt-v">${lowW} 局</span></div>
         <div class="tt-row"><span class="tt-k">该 Boss 总战败</span><span class="tt-v">${d.all_wipes} 局</span></div>
       `, event);
@@ -4305,8 +4537,8 @@ function renderWipeBosses() {
     };
 
     rowG.append("rect")
-      .attr("x", -m.left + 4).attr("y", by - 4).attr("width", W - 8).attr("height", bh + 8).attr("rx", 5)
-      .attr("fill", isSelBoss ? "rgba(248, 113, 113, 0.1)" : "transparent")
+      .attr("x", -m.left + 2).attr("y", by - 4).attr("width", W - 4).attr("height", bh + 8).attr("rx", 5)
+      .attr("fill", isSelBoss ? "rgba(248, 113, 113, 0.12)" : "transparent")
       .attr("stroke", isSelBoss ? "#ffffff" : "none").attr("stroke-width", isSelBoss ? 1.5 : 0);
 
     rowG.append("rect").attr("x", 0).attr("y", by).attr("width", redPx).attr("height", bh)
@@ -4315,32 +4547,29 @@ function renderWipeBosses() {
     rowG.append("rect").attr("x", redPx).attr("y", by).attr("width", grayPx).attr("height", bh)
       .attr("fill", SEMANTIC_COLORS.lowWipe).attr("opacity", isDimmed ? 0.35 : 0.92).attr("rx", 2);
 
-    if (d.high_hp_wipes > 0) {
-      const redLabel = redPx >= 96
-        ? `高血 ${d.high_hp_wipes}局 (${pct}%)`
-        : (redPx >= 48 ? `${d.high_hp_wipes}局 (${pct}%)` : `${d.high_hp_wipes}`);
+    if (d.high_hp_wipes > 0 && redPx >= 18) {
+      const redLabel = redPx >= 64 ? `${d.high_hp_wipes} (${pct}%)` : `${d.high_hp_wipes}`;
       rowG.append("text")
         .attr("x", redPx / 2).attr("y", by + bh / 2 + 4).attr("text-anchor", "middle")
-        .attr("fill", "#1c0a0a").attr("font-size", 10.8).attr("font-weight", 800)
+        .attr("fill", "#1c0a0a").attr("font-size", 10.4).attr("font-weight", 800)
         .attr("opacity", isDimmed ? 0.45 : 1)
         .style("pointer-events", "none")
         .text(redLabel);
     }
 
-    if (lowW > 0 && grayPx >= 28) {
-      const grayLabel = grayPx >= 64 ? `残血 ${lowW}局` : `${lowW}`;
+    if (lowW > 0 && grayPx >= 18) {
       rowG.append("text")
         .attr("x", redPx + grayPx / 2).attr("y", by + bh / 2 + 4).attr("text-anchor", "middle")
-        .attr("fill", "#f1f5f9").attr("font-size", 10.6).attr("font-weight", 600)
+        .attr("fill", "#f1f5f9").attr("font-size", 10.2).attr("font-weight", 700)
         .attr("opacity", isDimmed ? 0.45 : 1)
         .style("pointer-events", "none")
-        .text(grayLabel);
+        .text(`${lowW}`);
     }
 
-    rowG.append("text").attr("x", x(d.all_wipes) + 8).attr("y", by + bh / 2 + 4)
-      .attr("fill", isSelBoss ? "#ffffff" : "#e2e8f0").attr("font-size", 11.2).attr("font-weight", 700)
+    rowG.append("text").attr("x", x(d.all_wipes) + 6).attr("y", by + bh / 2 + 4)
+      .attr("fill", isSelBoss ? "#ffffff" : "#e2e8f0").attr("font-size", 10.6).attr("font-weight", 700)
       .attr("opacity", isDimmed ? 0.5 : 1)
-      .text(`共 ${d.all_wipes} 局`);
+      .text(`${d.all_wipes}局`);
 
     rowG
       .on("mouseenter", showBossTip)
@@ -4374,11 +4603,10 @@ function renderSmithTab() {
   if (cur) {
     const sw = sb?.first_smith?.win_rate, hw = sb?.first_heal?.win_rate;
     const gapStr = (sw != null && hw != null)
-      ? `首火堆敲牌组最终胜率 <span class="hl-blue">${fmt1(sw)}%</span>，${sw >= hw ? `比睡觉组（<span class="hl-orange">${fmt1(hw)}%</span>）高出 <span class="hl-blue">${fmt1(sw - hw)} 个百分点</span>` : `比睡觉组（<span class="hl-orange">${fmt1(hw)}%</span>）低 <span class="hl-orange">${fmt1(hw - sw)} 个百分点</span>`}（含前期血量与牌运滚雪球）。`
+      ? `首火堆敲牌组胜率 <span class="hl-blue">${fmt1(sw)}%</span> vs 睡觉组 <span class="hl-orange">${fmt1(hw)}%</span>（差 <span class="${sw >= hw ? "hl-blue" : "hl-orange"}">${sw >= hw ? "+" : ""}${fmt1(sw - hw)}pp</span>）。`
       : "";
-    setTakeaway(
-      "takeaway-smith",
-      `<strong>${cur.build_id}</strong> 一层火堆敲牌率达 <span class="hl-blue">${fmt1(cur.act1_smith_rate)}%</span>（睡觉 <span class="hl-orange">${fmt1(100 - (cur.act1_smith_rate || 0))}%</span>）；${gapStr}`
+    setDockTakeaway(
+      `<strong>${cur.build_id}</strong> 一层火堆敲牌率 <span class="hl-blue">${fmt1(cur.act1_smith_rate)}%</span>（睡觉 <span class="hl-orange">${fmt1(100 - (cur.act1_smith_rate || 0))}%</span>）；${gapStr}`
     );
   }
   renderSmithTrend();
@@ -4388,9 +4616,9 @@ function renderSmithTab() {
 
 function renderSmithTrend() {
   const summary = AppState.data.summary;
-  const W = getWidth("#chart-smith-trend", 400);
-  const H = getChartHeight("#chart-smith-trend", 280, 560, 0.37);
-  const m = { top: 18, right: 18, bottom: 40, left: 46 };
+  const W = getWidth("#chart-smith-trend", 320);
+  const H = getChartHeight("#chart-smith-trend", 260, 560, 0.37);
+  const m = { top: 14, right: 14, bottom: 36, left: 42 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4468,9 +4696,9 @@ function renderSmithSnowball() {
     { metric: "最终 A10 胜率", first_smith: fs.win_rate ?? 0, first_heal: fh.win_rate ?? 0 }
   ];
 
-  const W = getWidth("#chart-smith-snowball", 280);
-  const H = getChartHeight("#chart-smith-snowball", 280, 560, 0.37);
-  const m = { top: 34, right: 14, bottom: 34, left: 42 };
+  const W = getWidth("#chart-smith-snowball", 210);
+  const H = getChartHeight("#chart-smith-snowball", 260, 560, 0.37);
+  const m = { top: 32, right: 10, bottom: 30, left: 38 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4531,9 +4759,11 @@ function renderSmithDumbbell() {
     };
   });
 
-  const W = getWidth("#chart-smith-dumbbell", 620);
-  const H = Math.max(rows.length * 32 + 42, getChartHeight("#chart-smith-dumbbell", 260, 520, 0.36));
-  const m = { top: 10, right: 248, bottom: 28, left: 78 };
+  const W = getWidth("#chart-smith-dumbbell", 420);
+  const baseH = getChartHeight("#chart-smith-dumbbell", 260, 560, 0.36);
+  const H = isCockpitWidescreen() ? baseH : Math.max(rows.length * 32 + 42, baseH);
+  const compactLbl = W < 560;
+  const m = { top: 8, right: compactLbl ? 168 : 226, bottom: 26, left: 68 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4569,10 +4799,13 @@ function renderSmithDumbbell() {
       .style("pointer-events", "none");
 
     const maxX = x(Math.max(d.smithWin, d.healWin));
-    rowG.append("text").attr("x", maxX + 10).attr("y", cy + 4)
-      .attr("fill", dirColor).attr("font-size", 11).attr("font-weight", 700)
+    const txt = compactLbl
+      ? `${fmt1(d.smithWin)}% vs ${fmt1(d.healWin)}% (${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)}%)`
+      : `敲牌 ${fmt1(d.smithWin)}% vs 睡觉 ${fmt1(d.healWin)}% (${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)}%)`;
+    rowG.append("text").attr("x", maxX + 8).attr("y", cy + 4)
+      .attr("fill", dirColor).attr("font-size", compactLbl ? 10.2 : 10.8).attr("font-weight", 700)
       .style("pointer-events", "none")
-      .text(`敲牌 ${fmt1(d.smithWin)}% vs 睡觉 ${fmt1(d.healWin)}% (${d.gap >= 0 ? "+" : ""}${fmt1(d.gap)}%)`);
+      .text(txt);
 
     rowG
       .on("mouseenter", event => {
@@ -4596,8 +4829,33 @@ function renderSmithDumbbell() {
 }
 
 /* ============================================================
-   板块 5：一层第4抓起跳过率（纯净单轨走势 + 顺位曲线 + 卡牌榜）
+   维度 ③：一层第4抓起跳过率（3 列：趋势/顺位双视角 + 拒抓榜 + 必抓榜）
 ============================================================ */
+function renderSkipLeftChart() {
+  const isTrend = AppState.skipLeftView === "trend";
+  d3.select("#btnSkipLeftTrend").classed("active", isTrend);
+  d3.select("#btnSkipLeftOrder").classed("active", !isTrend);
+  const vCnt = AppState.data?.meta?.version_count || 8;
+  d3.select("#skipLeftTitle").text(isTrend ? "一层第 4 抓起跳牌率走势" : "为什么从第 4 抓起算跳牌率？");
+  d3.select("#skipLeftScope")
+    .classed("linked", !isTrend)
+    .text(isTrend ? `${vCnt}版本对比` : `${AppState.selectedBuild || ""}`);
+  d3.select("#skipLeftSub").text(isTrend
+    ? `纯净单轨跳牌率 ± 95% CI 与 ${vCnt} 版均值，点击柱切换版本`
+    : "前 3 场小怪见牌就拿，第 4 抓起跳过率稳定抬升故以此截断");
+  d3.select("#skipLeftLegend").html(isTrend
+    ? `<span class="legend-item"><span class="swatch" style="background:var(--purple)"></span>第4抓起跳牌率</span>
+       <span class="legend-item"><span class="legend-line" style="background:#e2e8f0"></span>95% CI</span>
+       <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>${vCnt}版均值</span>`
+    : `<span class="legend-item"><span class="legend-line" style="background:var(--purple)"></span>当前版 (${AppState.selectedBuild || ""})</span>
+       <span class="legend-item"><span class="legend-line" style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0;"></span>跨版均值</span>
+       <span class="legend-item"><span class="legend-line" style="background:var(--amber)"></span>第4抓分界</span>`
+  );
+  d3.select("#chart-skip-left").html("");
+  if (isTrend) renderSkipTrendSingleTrack("#chart-skip-left");
+  else renderSkipByOrder("#chart-skip-left");
+}
+
 function renderSkipTab() {
   const cur = AppState.data.summary.find(d => d.build_id === AppState.selectedBuild);
   const det = AppState.data.details[AppState.selectedBuild];
@@ -4605,28 +4863,26 @@ function renderSkipTab() {
     const topSkip = det?.top_skipped_cards?.[0];
     const topPick = det?.top_picked_cards?.[0];
     const cardStr = (topSkip && topPick)
-      ? `大家最不想抓的第 1 名是「<span class="hl-purple">${topSkip.name}</span>」（拒抓 ${fmt1(topSkip.pass_rate)}%），最抢手的第 1 名是「<span class="hl-green">${topPick.name}</span>」（抓取 ${fmt1(topPick.pick_rate)}%）。`
+      ? `最常拒抓「<span class="hl-purple">${topSkip.name}</span>」(${fmt1(topSkip.pass_rate)}%)，最抢手「<span class="hl-green">${topPick.name}</span>」(${fmt1(topPick.pick_rate)}%)。`
       : "";
-    setTakeaway(
-      "takeaway-skip",
-      `<strong>${cur.build_id}</strong> 一层第 4 抓起跳牌率为 <span class="hl-purple">${fmt1(cur.act1_late_skip_rate)}%</span>（同期胜率 ${fmt1(cur.win_rate)}%）；${cardStr}`
+    setDockTakeaway(
+      `<strong>${cur.build_id}</strong> 一层第 4 抓起跳牌率 <span class="hl-purple">${fmt1(cur.act1_late_skip_rate)}%</span>（混杂牌池顺手度与控厚）；${cardStr}`
     );
   }
-  renderSkipTrendSingleTrack();
+  renderSkipLeftChart();
   renderCardRank("#chart-skip-cards", "top_skipped_cards", "pass_rate", "pass_ci", SEMANTIC_COLORS.skip, "#c4b5fd", "拒抓率", true);
-  renderSkipByOrder();
   renderCardRank("#chart-pick-cards", "top_picked_cards", "pick_rate", "pick_ci", SEMANTIC_COLORS.weak, "#6ee7b7", "抓取率", false);
 }
 
-function renderSkipTrendSingleTrack() {
+function renderSkipTrendSingleTrack(selector = "#chart-skip-left") {
   const summary = AppState.data.summary;
-  const W = getWidth("#chart-skip-trend", 380);
-  const H = getChartHeight("#chart-skip-trend", 320, 560, 0.37);
-  const m = { top: 24, right: 82, bottom: 40, left: 46 };
+  const W = getWidth(selector, 300);
+  const H = getChartHeight(selector, 260, 560, 0.37);
+  const m = { top: 22, right: 68, bottom: 36, left: 42 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
-  const box = d3.select("#chart-skip-trend").html("");
+  const box = d3.select(selector).html("");
   const svg = createSvg(box, W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
@@ -4700,9 +4956,10 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
   if (!cards.length) { box.append("div").attr("class", "empty-msg").text("当前 JSON 缺少该卡牌榜单数据"); return; }
 
   const maxChars = d3.max(cards, d => d.name.length) || 5;
-  const W = getWidth(selector, 380);
-  const H = Math.max(cards.length * 28 + 36, getChartHeight(selector, 320, 560, isSkipRank ? 0.37 : 0.34));
-  const m = { top: 8, right: 132, bottom: 28, left: Math.min(148, Math.max(84, maxChars * 13 + 20)) };
+  const W = getWidth(selector, 300);
+  const baseH = getChartHeight(selector, 280, 560, 0.37);
+  const H = isCockpitWidescreen() ? baseH : Math.max(cards.length * 28 + 36, baseH);
+  const m = { top: 6, right: 118, bottom: 26, left: Math.min(118, Math.max(74, maxChars * 12 + 14)) };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4774,15 +5031,15 @@ function renderCardRank(selector, listKey, rateKey, ciKey, stemColor, dotColor, 
   });
 }
 
-function renderSkipByOrder() {
+function renderSkipByOrder(selector = "#chart-skip-left") {
   const curOrder = AppState.data.details[AppState.selectedBuild]?.skip_by_pick_order || [];
   const allOrder = AppState.data.overall_skip_by_order || [];
-  const box = d3.select("#chart-skip-order").html("");
+  const box = d3.select(selector).html("");
   if (!curOrder.length) { box.append("div").attr("class", "empty-msg").text("当前 JSON 缺少按选牌顺位统计数据"); return; }
 
-  const W = getWidth("#chart-skip-order", 380);
-  const H = getChartHeight("#chart-skip-order", 320, 560, 0.34);
-  const m = { top: 24, right: 24, bottom: 36, left: 46 };
+  const W = getWidth(selector, 300);
+  const H = getChartHeight(selector, 260, 560, 0.37);
+  const m = { top: 22, right: 18, bottom: 32, left: 42 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -4855,12 +5112,20 @@ function syncDynamicCopy(data) {
   const firstV = data.versions[0] || "-";
   const lastV = data.versions[data.versions.length - 1] || "-";
 
-  d3.select("#metaRunsBadge").text(`${totalStr} 局 · ${vCnt} 版本`);
-  d3.select("#metaModeBadge").text(`A${data.meta.ascension} 单人标准局`);
+  d3.select("#metaRunsBadge").text(`${totalStr}局 · ${vCnt}版本`);
+  d3.select("#metaModeNote").text(`Spire Codex 公开 A${data.meta.ascension} 单人标准局 · 共 ${totalStr} 局 (${firstV} ~ ${lastV})`);
   d3.select("#btnSankeyAll").text(`全量 ${totalStr} 局`);
-  d3.select("#sideFooter").html(`数据来源：Spire Codex 公开对局<br/>样本口径：A${data.meta.ascension} 单人标准局 · ${totalStr} 局`);
   d3.selectAll(".dyn-ver-scope").text(`${vCnt}版本对比`);
-  d3.selectAll(".dyn-ver-range").text(`${firstV} → ${lastV}`);
+
+  if (data.summary.length) {
+    const minWin = data.summary.reduce((a, b) => (b.win_rate < a.win_rate ? b : a), data.summary[0]);
+    const latest = data.summary[data.summary.length - 1];
+    const prefLow = data.versions.includes("v0.106.x") ? "v0.106.x" : minWin.build_id;
+    AppState.troughBuild = prefLow;
+    AppState.latestBuild = latest.build_id;
+    d3.select("#btnQuickLow").text(`低谷 ${prefLow}`);
+    d3.select("#btnQuickLatest").text(`最新 ${latest.build_id}`);
+  }
 
   if (data.summary.length >= 2) {
     const sFirst = data.summary[0];
@@ -4868,7 +5133,7 @@ function syncDynamicCopy(data) {
     const minRow = data.summary.reduce((a, b) => (a.act1_smith_rate <= b.act1_smith_rate ? a : b));
     const maxRow = data.summary.reduce((a, b) => (a.act1_smith_rate >= b.act1_smith_rate ? a : b));
     d3.select("#smithTrendSub").text(
-      `白色虚线是 50% 分水岭；敲牌率从 ${sFirst.build_id} (${fmt1(sFirst.act1_smith_rate)}%) 变到 ${sLast.build_id} (${fmt1(sLast.act1_smith_rate)}%)，各版本区间 ${fmt1(minRow.act1_smith_rate)}% ~ ${fmt1(maxRow.act1_smith_rate)}%`
+      `50%分水岭；敲牌率 ${sFirst.build_id} (${fmt1(sFirst.act1_smith_rate)}%) → ${sLast.build_id} (${fmt1(sLast.act1_smith_rate)}%)，区间 ${fmt1(minRow.act1_smith_rate)}%～${fmt1(maxRow.act1_smith_rate)}%`
     );
   }
 
@@ -4876,11 +5141,12 @@ function syncDynamicCopy(data) {
     const noneCnt = d3.sum(data.overall_sankey.links.filter(l => l.source === "w_none"), l => l.value);
     d3.select("#sankeyPopoverText").html(`
       <strong>全量流量守恒：</strong>纳入全部 ${totalStr} 局${noneCnt > 0 ? `（含 ${noneCnt.toLocaleString()} 局开局弃局/未遇前3场小怪）` : ""}，四列方块加总相等，流带按统一流量比例尺等厚绘制。<br/><br/>
-      <strong>观察性说明：</strong>各阶段走向存在前期血量与卡组构筑成型度等混杂因素，不代表单向因果；开启“只看打到三层Boss的局”后，下方 3 张结论卡会同步更新。
+      <strong>中枢联动：</strong>点击上方 4 个阶段标题或任意节点，同步切换下方微观证据坞；底部单行摘要实时汇总关键传导比例。
     `);
   }
 
   d3.select("#legacyBanner").style("display", data.isLegacy ? "block" : "none");
+  d3.select("#workspace").classed("has-legacy", !!data.isLegacy);
 }
 
 async function init() {
@@ -4900,30 +5166,92 @@ async function init() {
     storySel.selectAll("option").data(norm.versions).join("option").attr("value", d => d).text(d => d);
     storySel.property("value", AppState.selectedBuild).on("change", function () { selectBuild(this.value); });
 
+    d3.select("#btnQuickLow").on("click", () => {
+      if (AppState.troughBuild) selectBuild(AppState.troughBuild);
+    });
+    d3.select("#btnQuickLatest").on("click", () => {
+      if (AppState.latestBuild) selectBuild(AppState.latestBuild);
+    });
+
+    // 顶栏综合分悬浮面板交互
+    d3.select("#btnScorePopover").on("click", event => {
+      event.stopPropagation();
+      toggleScorePopover();
+    });
+    d3.select("#btnCloseScorePopover").on("click", () => toggleScorePopover(false));
+    document.addEventListener("click", event => {
+      if (!AppState.scorePopoverOpen) return;
+      const pop = document.getElementById("scorePopover");
+      const trig = document.getElementById("btnScorePopover");
+      const storyTrig = document.getElementById("btnSumScorePop");
+      if (pop && !pop.contains(event.target)
+        && (!trig || !trig.contains(event.target))
+        && (!storyTrig || !storyTrig.contains(event.target))) {
+        toggleScorePopover(false);
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && AppState.scorePopoverOpen) toggleScorePopover(false);
+    });
+
+    // 下半屏维度切换
+    d3.selectAll("#dockTabs .dock-tab-btn").on("click", function () {
+      setActiveDim(this.dataset.dim, true);
+    });
+
+    // 弱怪右列双视角切换（官方角色对比 | 具体小怪排行）
+    d3.select("#btnWeakRightChars").on("click", () => {
+      if (AppState.weakRightView === "chars") return;
+      AppState.weakRightView = "chars";
+      renderWeakRightChart();
+    });
+    d3.select("#btnWeakRightEncs").on("click", () => {
+      if (AppState.weakRightView === "encounters") return;
+      AppState.weakRightView = "encounters";
+      renderWeakRightChart();
+    });
+
+    // 跳牌左列双视角切换（8版本跳牌走势 | 按抓牌顺位曲线）
+    d3.select("#btnSkipLeftTrend").on("click", () => {
+      if (AppState.skipLeftView === "trend") return;
+      AppState.skipLeftView = "trend";
+      renderSkipLeftChart();
+    });
+    d3.select("#btnSkipLeftOrder").on("click", () => {
+      if (AppState.skipLeftView === "order") return;
+      AppState.skipLeftView = "order";
+      renderSkipLeftChart();
+    });
+
     initStoryModeEvents();
 
-    d3.selectAll(".nav-btn").on("click", function () { switchTab(this.dataset.tab); });
+    const onWeightOrScaleChange = () => {
+      updateScorePill();
+      d3.select("#chart-overview-main").html("");
+      renderOverviewMain();
+      if (AppState.scorePopoverOpen) renderOverviewRoseAndFormula();
+    };
 
     d3.select("#scaleFixedBtn").on("click", () => {
       if (AppState.scaleMode === "fixed") return;
       AppState.scaleMode = "fixed";
       d3.select("#scaleFixedBtn").classed("active", true);
       d3.select("#scaleRelBtn").classed("active", false);
-      if (AppState.activeTab === "overview") renderOverview();
+      onWeightOrScaleChange();
     });
     d3.select("#scaleRelBtn").on("click", () => {
       if (AppState.scaleMode === "relative") return;
       AppState.scaleMode = "relative";
       d3.select("#scaleRelBtn").classed("active", true);
       d3.select("#scaleFixedBtn").classed("active", false);
-      if (AppState.activeTab === "overview") renderOverview();
+      onWeightOrScaleChange();
     });
 
     DIM_META.forEach(dm => {
       d3.select(`#w-${dm.key}`).on("input", function () {
         AppState.weights[dm.key] = +this.value;
         updateWeightUI();
-        if (AppState.activeTab === "overview") renderOverview();
+        onWeightOrScaleChange();
       });
     });
 
@@ -4931,41 +5259,47 @@ async function init() {
       AppState.weights = { weak: 1, wipe: 1, smith: 1, skip: 1 };
       DIM_META.forEach(dm => d3.select(`#w-${dm.key}`).property("value", 1));
       updateWeightUI();
-      if (AppState.activeTab === "overview") renderOverview();
+      onWeightOrScaleChange();
     });
 
     d3.select("#btnSankeyAll").on("click", () => {
       AppState.sankeyScope = "all";
       d3.select("#btnSankeyAll").classed("active", true);
       d3.select("#btnSankeyVer").classed("active", false);
+      d3.select("#chart-sankey").html("");
       renderSankeyTab();
     });
     d3.select("#btnSankeyVer").on("click", () => {
       AppState.sankeyScope = "version";
       d3.select("#btnSankeyVer").classed("active", true);
       d3.select("#btnSankeyAll").classed("active", false);
+      d3.select("#chart-sankey").html("");
       renderSankeyTab();
     });
     d3.select("#btnSankeyEndgame").on("click", function () {
       AppState.sankeyEndgame = !AppState.sankeyEndgame;
       d3.select(this).classed("active", AppState.sankeyEndgame);
+      d3.select("#chart-sankey").html("");
       renderSankeyTab();
     });
     d3.select("#btnSankeyHiWeak").on("click", function () {
       AppState.sankeyFocusNode = AppState.sankeyFocusNode === "w_high" ? null : "w_high";
       d3.select(this).classed("active", AppState.sankeyFocusNode === "w_high");
+      d3.select("#chart-sankey").html("");
       renderSankeyTab();
     });
 
     d3.select("#btnToggleFool").on("click", function () {
       AppState.showFool = !AppState.showFool;
       d3.select(this).classed("active", AppState.showFool)
-        .text(AppState.showFool ? "隐藏“愚者”对照" : "叠加“愚者”对照");
+        .text(AppState.showFool ? "隐藏“愚者”" : "叠加“愚者”");
+      d3.select("#chart-weak-trend").html("");
       renderWeakTrend();
     });
 
-    d3.select("#btnWeakHi15").on("click", () => {
+    d3.select("#btnWeakHi15").on("click", function () {
       AppState.weakHi15Only = !AppState.weakHi15Only;
+      d3.select(this).classed("active", AppState.weakHi15Only);
       d3.select("#chart-weak-beeswarm").html("");
       renderWeakMirroredDots();
     });
@@ -4983,6 +5317,11 @@ async function init() {
     d3.selectAll(".info-trigger").on("mouseenter focus", function () {
       const pop = this.querySelector(".info-popover");
       if (!pop) return;
+      if (this.classList.contains("pop-left")) {
+        pop.style.left = "0px";
+        pop.style.right = "auto";
+        return;
+      }
       pop.style.right = "0px";
       pop.style.left = "auto";
       requestAnimationFrame(() => {
@@ -5004,11 +5343,11 @@ async function init() {
     });
 
     updateWeightUI();
-    updateControlBoxState();
+    updateScorePill();
     if (window.location.hash === "#story") {
       enterStoryMode(0, false);
     } else {
-      renderCurrentTab();
+      requestAnimationFrame(() => renderCockpit());
     }
   } catch (err) {
     d3.select("#workspace").html(`
@@ -5137,6 +5476,7 @@ function updateStoryChrome() {
 
 function enterStoryMode(startStep = 0, syncHash = true) {
   if (!AppState.data) return;
+  toggleScorePopover(false);
   StoryState.active = true;
   document.body.classList.add("story-mode");
   d3.select("#storyVersionSelect").property("value", AppState.selectedBuild);
@@ -5147,16 +5487,19 @@ function enterStoryMode(startStep = 0, syncHash = true) {
 }
 
 function exitStoryMode(targetTab = null, syncHash = true) {
+  toggleScorePopover(false);
   StoryState.active = false;
   StoryState.animating = false;
-  document.body.classList.remove("story-mode", "story-hide-panels");
+  document.body.classList.remove("story-mode", "story-hide-panels", "story-view-dim", "story-view-overview", "story-view-sankey");
   if (syncHash && window.location.hash === "#story") {
     try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
   }
-  const dest = targetTab || getStoryStepTab(StoryState.step) || AppState.activeTab || "overview";
-  activateTabDom(dest);
+  const dest = targetTab || getStoryStepTab(StoryState.step);
+  if (["weak", "smith", "skip", "wipe"].includes(dest)) {
+    AppState.activeDim = dest;
+  }
   requestAnimationFrame(() => {
-    renderCurrentTab();
+    renderCockpit();
     window.scrollTo({ top: 0, behavior: "instant" });
   });
 }
@@ -5165,6 +5508,7 @@ function goStoryStep(stepIdx, expandScene = true) {
   const clamped = Math.max(0, Math.min(STORY_STEPS.length - 1, stepIdx));
   StoryState.step = clamped;
   StoryState.animating = false;
+  toggleScorePopover(false);
   if (clamped === 5) {
     StoryState.expanded = false;
   } else if (clamped === 3) {
@@ -5187,11 +5531,15 @@ function renderStoryView(shouldRenderChart = true) {
   const step = StoryState.step;
   const tabId = getStoryStepTab(step);
 
+  document.body.classList.remove("story-view-dim", "story-view-overview", "story-view-sankey");
   if (StoryState.expanded || !tabId) {
     document.body.classList.add("story-hide-panels");
   } else {
     document.body.classList.remove("story-hide-panels");
     activateTabDom(tabId);
+    if (tabId === "overview") document.body.classList.add("story-view-overview");
+    else if (tabId === "sankey") document.body.classList.add("story-view-sankey");
+    else document.body.classList.add("story-view-dim");
   }
 
   if (step === 0) host.innerHTML = StoryState.expanded ? buildAct1Scene() : buildAct1Banner();
@@ -5671,8 +6019,9 @@ function buildAct5Summary() {
         <div class="summary-tab-group">
           <button class="summary-tab-btn ${isOverview ? "active" : ""}" id="btnSumOverview" type="button">📈 综合舒适度总览</button>
           <button class="summary-tab-btn ${!isOverview ? "active" : ""}" id="btnSumSankey" type="button">🌊 ${totalStr} 局单局路径桑基图</button>
+          <button class="summary-tab-btn" id="btnSumScorePop" type="button">🌺 四维画像与权重调节</button>
         </div>
-        <button class="summary-enter-dash-btn" id="btnSumEnterDash" type="button">📊 进入完整交互仪表盘 →</button>
+        <button class="summary-enter-dash-btn" id="btnSumEnterDash" type="button">📊 进入自由分析驾驶舱 →</button>
       </div>
     </div>
   `;
@@ -5836,9 +6185,11 @@ function bindStoryStageInteractions() {
   // 第5幕：总结切换与结论卡点击回访
   const btnSumOv = document.getElementById("btnSumOverview");
   const btnSumSk = document.getElementById("btnSumSankey");
+  const btnSumPop = document.getElementById("btnSumScorePop");
   const btnSumDash = document.getElementById("btnSumEnterDash");
   if (btnSumOv) btnSumOv.onclick = () => { StoryState.act5Tab = "overview"; renderStoryView(true); };
   if (btnSumSk) btnSumSk.onclick = () => { StoryState.act5Tab = "sankey"; renderStoryView(true); };
+  if (btnSumPop) btnSumPop.onclick = ev => { ev.stopPropagation(); toggleScorePopover(); };
   if (btnSumDash) btnSumDash.onclick = () => exitStoryMode(StoryState.act5Tab || "overview");
   document.querySelectorAll(".verdict-card[data-jump-step]").forEach(card => {
     card.onclick = () => goStoryStep(Number(card.dataset.jumpStep), false);

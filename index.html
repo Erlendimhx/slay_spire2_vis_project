@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1118'/%3E%3Cpath d='M8 23 L23 8 L25 10 L10 25 Z' fill='%2334d399'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <title>杀戮尖塔2 · 猎人版本游玩舒适度全屏可视化</title>
   <script src="assets/d3.min.js"></script>
   <style>
@@ -736,11 +737,16 @@
     .story-shell { display: none; width: 100%; }
     .story-next-wrap { display: none; }
 
+    body.story-mode { --story-bar-h: 54px; }
     body.story-mode aside.sidebar { display: none !important; }
     body.story-mode main.workspace {
       margin-left: 0 !important;
       width: 100%;
       padding: 0 clamp(14px, 1.8vw, 28px) 24px;
+      min-height: 100vh;
+    }
+    body.story-mode.story-hide-panels main.workspace {
+      padding: 0 !important;
       min-height: 100vh;
     }
     body.story-mode .story-shell {
@@ -768,8 +774,8 @@
     body.story-mode.story-hide-panels .story-next-wrap {
       display: flex;
       position: fixed;
-      right: 24px;
-      bottom: 18px;
+      right: 32px;
+      bottom: 28px;
       z-index: 120;
       align-items: center;
       pointer-events: none;
@@ -789,7 +795,7 @@
       top: 0;
       z-index: 100;
       margin: 0 calc(clamp(14px, 1.8vw, 28px) * -1) 14px;
-      padding: 9px clamp(14px, 1.8vw, 28px);
+      padding: 8px clamp(14px, 1.6vw, 24px);
       background: rgba(10, 16, 24, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(52, 211, 153, 0.24);
@@ -797,8 +803,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+    body.story-mode.story-hide-panels .story-header {
+      margin: 0;
     }
     .story-header-left {
       display: flex;
@@ -868,8 +877,46 @@
     .story-header-right {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .story-quick-vers {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .story-quick-ver-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(20, 30, 43, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .story-quick-ver-btn:hover {
+      color: #ffffff;
+      border-color: rgba(148, 163, 184, 0.65);
+      background: rgba(30, 44, 62, 0.96);
+    }
+    .story-quick-ver-btn.low.active {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: #f87171;
+      color: #fecaca;
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.32);
+    }
+    .story-quick-ver-btn.high.active {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: #34d399;
+      color: #a7f3d0;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.32);
     }
     .story-ver-wrap {
       display: inline-flex;
@@ -880,21 +927,21 @@
     }
     select.story-ver-select {
       width: auto;
-      min-width: 108px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
+      min-width: 102px;
+      padding: 4px 9px;
+      font-size: 0.79rem;
       border-color: rgba(52, 211, 153, 0.35);
     }
     .story-exit-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 7px;
       background: rgba(30, 41, 59, 0.92);
       border: 1px solid #3b526e;
       color: #e2e8f0;
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -906,26 +953,38 @@
       color: #ffffff;
     }
 
-    /* 剧情大舞台容器 */
+    /* 剧情大舞台容器：全出血铺满顶栏以下全部视口 */
     .story-stage-outer {
       width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin-bottom: 12px;
+      align-items: stretch;
+      margin: 0;
     }
     .story-stage {
       position: relative;
-      width: min(100%, 1340px);
-      aspect-ratio: 16 / 9;
-      max-height: calc(100vh - 122px);
-      border-radius: 14px;
+      width: 100%;
+      height: calc(100vh - var(--story-bar-h));
+      min-height: 540px;
+      border-radius: 0;
       overflow: hidden;
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: none;
+      box-shadow: none;
       background-color: #091214;
       user-select: none;
       animation: panelFadeIn 220ms ease-out;
+    }
+    .story-safe-layer {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      max-width: 1440px;
+      height: 100%;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+    .story-safe-layer > * {
+      pointer-events: auto;
     }
     .story-stage-bg {
       position: absolute;
@@ -967,7 +1026,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      width: min(92%, 860px);
+      width: min(92%, 960px);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1027,17 +1086,57 @@
     /* 角色与怪物 HUD */
     .story-hero-wrap {
       position: absolute;
-      left: 16%;
-      bottom: 13%;
+      left: 15%;
+      bottom: 11%;
       z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: clamp(150px, 19%, 255px);
+      width: clamp(165px, 18vw, 260px);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .story-hero-wrap.lunge { transform: translateX(46px) scale(1.04); }
     .story-hero-wrap.hit { animation: storyShake 0.34s ease; }
+
+    .story-hero-ver-tag {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(8, 15, 24, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #d1fae5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+    .story-hero-ver-tag strong { color: #6ee7b7; }
+    .story-hero-ver-tag .hud-dmg-num { color: #fbbf24; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    .hero-dmg-pop {
+      position: absolute;
+      left: 50%;
+      top: 18%;
+      transform: translateX(-50%);
+      z-index: 35;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #fca5a5;
+      white-space: nowrap;
+      text-shadow: 0 0 16px rgba(239, 68, 68, 0.92), 0 3px 8px #000;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-dmg-pop.play { animation: heroDmgPopUp 680ms ease-out forwards; }
+    @keyframes heroDmgPopUp {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.65); }
+      25% { opacity: 1; transform: translate(-50%, -10px) scale(1.15); }
+      75% { opacity: 1; transform: translate(-50%, -32px) scale(1.02); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(0.95); }
+    }
 
     .story-sprite-box {
       position: relative;
@@ -1134,8 +1233,39 @@
       transform: translateX(-50%);
       pointer-events: none;
     }
-    .story-enemy-hud.worm-hud { left: 74.5%; top: 38%; width: 220px; }
-    .story-enemy-hud.boss-hud { left: 74.3%; top: 14%; width: 250px; }
+    .story-enemy-hud.worm-hud { left: 74.5%; top: 37%; width: 220px; }
+    .story-enemy-hud.boss-hud { left: 73.2%; top: 10.5%; width: 280px; gap: 6px; }
+
+    .boss-danger-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+    }
+    .boss-danger-badge.danger-high {
+      background: rgba(127, 29, 29, 0.92);
+      border: 1.5px solid #f87171;
+      color: #fee2e2;
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.52), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .boss-danger-badge.danger-mid {
+      background: rgba(124, 45, 18, 0.9);
+      border: 1.5px solid #fb923c;
+      color: #ffedd5;
+      box-shadow: 0 0 18px rgba(251, 146, 60, 0.42), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .boss-danger-badge.danger-calm {
+      background: rgba(120, 53, 15, 0.9);
+      border: 1.5px solid #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.42), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
 
     .story-intent-badge {
       display: inline-flex;
@@ -1160,8 +1290,8 @@
       margin: 10px 0;
     }
     .story-stage.bg-img-missing .story-enemy-fallback { display: block; }
-    .story-enemy-spacer-worm { height: clamp(86px, 14vw, 165px); }
-    .story-enemy-spacer-boss { height: clamp(190px, 26vw, 330px); }
+    .story-enemy-spacer-worm { height: clamp(150px, 27.5vh, 390px); }
+    .story-enemy-spacer-boss { height: clamp(250px, 51.5vh, 745px); }
     .story-stage.bg-img-missing .story-enemy-spacer-worm,
     .story-stage.bg-img-missing .story-enemy-spacer-boss { height: 12px; }
 
@@ -1273,76 +1403,125 @@
     }
     .story-stage.shake-hit { animation: storyShake 320ms ease; }
 
-    /* 第2幕：火堆选项（真实图标） */
+    /* 第2幕：火堆选项（无笨重黑框，紧贴上方安全区，彻底避开猎手鹿角与绿焰） */
     .campfire-choices {
       position: absolute;
-      top: 19%;
+      top: 13%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 22;
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
       justify-content: center;
-      gap: clamp(22px, 3.6vw, 56px);
-      width: min(90%, 720px);
+      gap: clamp(36px, 6vw, 96px);
+      width: min(92%, 720px);
     }
-    .campfire-card {
+    .campfire-choice {
       position: relative;
-      flex: 1;
-      max-width: 280px;
-      background: rgba(9, 16, 20, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(148, 163, 184, 0.32);
-      border-radius: 14px;
-      padding: 12px 14px 14px;
+      background: transparent;
+      border: none;
+      padding: 0;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       color: #f8fafc;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .campfire-card:hover {
-      transform: translateY(-5px) scale(1.045);
+    .campfire-choice:hover {
+      transform: translateY(-4px) scale(1.045);
     }
-    .campfire-card.rest-card:hover {
-      border-color: #4ade80;
-      box-shadow: 0 0 32px rgba(74, 222, 128, 0.42), 0 14px 28px rgba(0, 0, 0, 0.6);
+    .campfire-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .campfire-card.smith-card {
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.28), 0 12px 24px rgba(0, 0, 0, 0.55);
+    .campfire-icon-img {
+      width: clamp(150px, 15vw, 210px);
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.72));
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
-    .campfire-card.smith-card:hover {
-      border-color: #fde68a;
-      box-shadow: 0 0 42px rgba(251, 191, 36, 0.62), 0 16px 32px rgba(0, 0, 0, 0.65);
+    .campfire-choice.rest-choice:hover .campfire-icon-img {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 22px rgba(74, 222, 128, 0.68)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78));
+    }
+    .campfire-choice.smith-choice .campfire-icon-img {
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.34)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.74));
+    }
+    .campfire-choice.smith-choice:hover .campfire-icon-img {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.8)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.8));
     }
     .campfire-rec-tag {
       position: absolute;
-      top: -11px;
-      right: 12px;
-      font-size: 0.68rem;
-      font-weight: 800;
+      right: 10px;
+      bottom: 12%;
+      z-index: 4;
+      font-size: 0.67rem;
+      font-weight: 900;
       padding: 2px 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #d97706, #f59e0b);
+      background: linear-gradient(90deg, #d97706, #fbbf24);
       color: #1c1003;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45);
+      border: 1px solid #fef3c7;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      pointer-events: none;
     }
-    .campfire-icon-img {
-      width: 100%;
-      max-width: 210px;
-      aspect-ratio: 4 / 3;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
-      transition: transform 0.18s ease;
+    .campfire-icon-fallback { display: none; font-size: 3rem; padding: 14px 0; }
+    .campfire-choice.img-fallback .campfire-icon-fallback { display: block; }
+    .campfire-label-row {
+      margin-top: -6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .campfire-card:hover .campfire-icon-img { transform: scale(1.05); }
-    .campfire-icon-fallback { display: none; font-size: 3rem; padding: 18px 0; }
-    .campfire-card.img-fallback .campfire-icon-fallback { display: block; }
-    .campfire-title { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.5px; }
-    .campfire-sub { font-size: 0.74rem; color: #cbd5e1; text-align: center; }
+    .campfire-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+    }
+    .campfire-title.smith-title { color: #fde68a; }
+    .campfire-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+    .campfire-rate-pill.rest {
+      background: rgba(15, 28, 24, 0.88);
+      border: 1px solid rgba(251, 146, 60, 0.6);
+      color: #fed7aa;
+    }
+    .campfire-rate-pill.smith {
+      background: rgba(24, 22, 12, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      color: #bfdbfe;
+    }
+    .campfire-sub {
+      font-size: 0.73rem;
+      color: #dbe7f5;
+      text-align: center;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(7, 13, 18, 0.58);
+    }
 
     .campfire-fx-glow {
       position: absolute;
@@ -1364,28 +1543,63 @@
       100% { opacity: 0; transform: scale(1.18); }
     }
 
-    /* 第3幕：真实游戏选牌 UI 精确热区容器 */
+    /* 第3幕：真实游戏选牌 UI 双层氛围底 + 精确热区容器 */
     .story-ui-stage {
       display: flex;
       align-items: center;
       justify-content: center;
       background: #060b0f;
     }
+    .story-ui-ambient-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(18px) brightness(0.45);
+      transform: scale(1.06);
+      pointer-events: none;
+      z-index: 1;
+    }
     .story-ui-frame {
       position: relative;
-      width: 100%;
-      max-height: 100%;
+      z-index: 10;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 10px;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.22);
     }
-    .story-ui-frame.loot-ratio { aspect-ratio: 1600 / 725; }
-    .story-ui-frame.pick-ratio { aspect-ratio: 16 / 9; }
+    .story-ui-frame.loot-ratio {
+      aspect-ratio: 1600 / 725;
+      width: min(94%, calc((100vh - var(--story-bar-h)) * 0.90 * 1600 / 725));
+      max-height: 92%;
+    }
+    .story-ui-frame.pick-ratio {
+      aspect-ratio: 16 / 9;
+      height: min(92%, 100%);
+      max-width: 96%;
+      width: auto;
+    }
     .story-ui-img {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .story-tip-metric {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.22);
+      color: #f3e8ff;
+      border: 1px solid rgba(196, 181, 253, 0.55);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .story-hotspot {
       position: absolute;
@@ -1956,6 +2170,10 @@
           <button class="story-step-btn" data-step="5" type="button">5. 体验总结</button>
         </nav>
         <div class="story-header-right">
+          <div class="story-quick-vers" aria-label="快捷版本对比">
+            <button class="story-quick-ver-btn low" id="btnStoryQuickLow" data-ver="v0.106.x" type="button">📉 低谷 v0.106.x</button>
+            <button class="story-quick-ver-btn high" id="btnStoryQuickHigh" data-ver="v0.115.0" type="button">📈 回暖 v0.115.0</button>
+          </div>
           <span class="story-ver-wrap">
             <span>版本</span>
             <select id="storyVersionSelect" class="ver-select story-ver-select" aria-label="切换版本"></select>
@@ -4892,6 +5110,15 @@ const SLASH_ARC_SVG = `
   </svg>
 `;
 
+function syncStoryBarHeight() {
+  const hdr = document.getElementById("storyHeader");
+  if (!hdr) return;
+  const h = Math.round(hdr.getBoundingClientRect().height);
+  if (h > 20) {
+    document.body.style.setProperty("--story-bar-h", `${h}px`);
+  }
+}
+
 function updateStoryChrome() {
   const btns = document.querySelectorAll("#storyStepper .story-step-btn");
   btns.forEach(btn => {
@@ -4899,9 +5126,13 @@ function updateStoryChrome() {
     btn.classList.toggle("active", idx === StoryState.step);
     btn.classList.toggle("done", idx < StoryState.step);
   });
+  document.querySelectorAll(".story-quick-ver-btn[data-ver]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.ver === AppState.selectedBuild);
+  });
   const cfg = STORY_STEPS[StoryState.step] || STORY_STEPS[0];
   const lbl = document.getElementById("storyNextLabel");
   if (lbl) lbl.textContent = cfg.nextLabel;
+  requestAnimationFrame(syncStoryBarHeight);
 }
 
 function enterStoryMode(startStep = 0, syncHash = true) {
@@ -4981,30 +5212,45 @@ function renderStoryView(shouldRenderChart = true) {
 
 /* ---------- 各幕沉浸舞台与折叠横幅模板 ---------- */
 function buildAct1Scene() {
+  const cur = getCurSummaryRow();
+  const curVer = cur.build_id || AppState.selectedBuild || "";
+  const weakTotal = Number(cur.sample_weak_total_dmg) || 0;
   return `
     <div class="story-stage-outer">
       <div class="story-stage bg-forest" id="storyAct1Stage">
         <img class="story-stage-bg" src="${STORY_ASSETS.act1Combat}" alt="一层密林弱怪战"
           onerror="this.style.display='none';this.closest('.story-stage').classList.add('bg-img-missing');" />
         <div class="story-stage-vignette"></div>
-        <div class="story-tip-card">
-          <span class="story-tip-pill">规则科普 · 第一层弱怪池</span>
-          <span>爬塔第一层的前 3 场战斗固定刷新基础「弱怪池」，用来检验角色初始牌组的清怪效率与前期保血能力。</span>
-        </div>
         <button class="story-quick-skip" id="btnStoryRevealDirect" type="button">直接看数据图 →</button>
 
-        <div class="story-hero-wrap" id="storyHero1">
-          <div class="story-sprite-box">
-            <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手"
-              onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
-            <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
+        <div class="story-safe-layer">
+          <div class="story-tip-card">
+            <span class="story-tip-pill">规则科普 · 第一层弱怪池</span>
+            <span>爬塔第一层的前 3 场战斗固定刷新基础「弱怪池」，用来检验角色初始牌组的清怪效率与前期保血能力。</span>
           </div>
-          <div class="story-hp-card">
-            <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full">满血开局</span></div>
-            <div class="story-hp-bar">
-              <div class="story-hp-fill hero-full" style="width:100%;"></div>
-              <div class="story-hp-text">70 / 70</div>
+
+          <div class="story-hero-wrap" id="storyHero1">
+            <div class="hero-dmg-pop" id="storyHeroDmgPop">-${fmt1(weakTotal)} HP</div>
+            <div class="story-sprite-box">
+              <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手"
+                onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
+              <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
             </div>
+            <div class="story-hero-ver-tag" id="storyHero1VerTag">
+              <span><strong>${curVer}</strong> 弱怪池均总损</span>
+              <span class="hud-dmg-num">-${fmt1(weakTotal)} HP</span>
+            </div>
+            <div class="story-hp-card">
+              <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full" id="storyHero1Badge">${curVer} · 满血</span></div>
+              <div class="story-hp-bar">
+                <div class="story-hp-fill hero-full" id="storyHero1HpFill" style="width:100%;"></div>
+                <div class="story-hp-text" id="storyHero1HpText">70 / 70</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-action-center">
+            <button class="story-cta-btn" id="btnAct1Attack" type="button">🗡️ 小刀攻击</button>
           </div>
         </div>
 
@@ -5019,10 +5265,6 @@ function buildAct1Scene() {
               <div class="story-hp-text" id="storyWormHpText">24 / 24</div>
             </div>
           </div>
-        </div>
-
-        <div class="story-action-center">
-          <button class="story-cta-btn" id="btnAct1Attack" type="button">🗡️ 小刀攻击</button>
         </div>
 
         <div class="story-fx-layer">
@@ -5058,35 +5300,52 @@ function buildAct1Banner() {
 }
 
 function buildAct2Scene() {
+  const cur = getCurSummaryRow();
+  const curVer = cur.build_id || AppState.selectedBuild || "";
+  const smithRate = Number(cur.act1_smith_rate) || 0;
+  const restRate = Math.max(0, 100 - smithRate);
   return `
     <div class="story-stage-outer">
       <div class="story-stage bg-campfire" id="storyAct2Stage">
         <img class="story-stage-bg" src="${STORY_ASSETS.campfire}" alt="一层首个火堆"
           onerror="this.style.display='none';this.closest('.story-stage').classList.add('bg-img-missing');" />
         <div class="story-stage-vignette"></div>
-        <div class="story-tip-card">
-          <span class="story-tip-pill amber">规则科普 · 一层首个火堆</span>
-          <span>走到第一个篝火时面临经典抉择：前期掉血多只能「休息」回血续命，血量健康才能「锻造（敲牌）」升级核心牌滚雪球。</span>
-        </div>
         <button class="story-quick-skip" id="btnStoryRevealDirect" type="button">直接看数据图 →</button>
 
-        <div class="campfire-choices">
-          <button class="campfire-card rest-card" id="btnAct2Rest" type="button">
-            <img class="campfire-icon-img" src="${STORY_ASSETS.iconRest}" alt="休息"
-              onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
-            <div class="campfire-icon-fallback">🛏️</div>
-            <div class="campfire-title">🛏️ 休息</div>
-            <div class="campfire-sub">回复 30% 最大生命 · 残血局被迫保命</div>
-          </button>
+        <div class="story-safe-layer">
+          <div class="story-tip-card">
+            <span class="story-tip-pill amber">规则科普 · 一层首个火堆</span>
+            <span>走到第一个篝火时面临经典抉择：前期掉血多只能「休息」回血续命，血量健康才能「锻造（敲牌）」升级核心牌滚雪球。</span>
+          </div>
 
-          <button class="campfire-card smith-card" id="btnAct2Smith" type="button">
-            <span class="campfire-rec-tag">★ 推荐路线</span>
-            <img class="campfire-icon-img" src="${STORY_ASSETS.iconSmith}" alt="锻造"
-              onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
-            <div class="campfire-icon-fallback">🔨</div>
-            <div class="campfire-title" style="color:#fde68a;">🔨 锻造</div>
-            <div class="campfire-sub">升级一张卡牌 · 提升卡组上限滚雪球</div>
-          </button>
+          <div class="campfire-choices" id="storyCampfireChoices">
+            <button class="campfire-choice rest-choice" id="btnAct2Rest" type="button">
+              <div class="campfire-icon-wrap">
+                <img class="campfire-icon-img" src="${STORY_ASSETS.iconRest}" alt="休息"
+                  onerror="this.style.display='none';this.closest('.campfire-choice').classList.add('img-fallback');" />
+                <div class="campfire-icon-fallback">🛏️</div>
+              </div>
+              <div class="campfire-label-row">
+                <span class="campfire-title">休息</span>
+                <span class="campfire-rate-pill rest" id="storyRestRateHud">${curVer} · 休息 ${fmt1(restRate)}%</span>
+              </div>
+              <div class="campfire-sub">回复 30% 最大生命 · 残血保命</div>
+            </button>
+
+            <button class="campfire-choice smith-choice" id="btnAct2Smith" type="button">
+              <div class="campfire-icon-wrap">
+                <img class="campfire-icon-img" src="${STORY_ASSETS.iconSmith}" alt="锻造"
+                  onerror="this.style.display='none';this.closest('.campfire-choice').classList.add('img-fallback');" />
+                <div class="campfire-icon-fallback">🔨</div>
+                <span class="campfire-rec-tag" id="storyCampRecTag">★ 推荐路线</span>
+              </div>
+              <div class="campfire-label-row">
+                <span class="campfire-title smith-title">锻造</span>
+                <span class="campfire-rate-pill smith" id="storySmithRateHud">${curVer} · 锻造 ${fmt1(smithRate)}%</span>
+              </div>
+              <div class="campfire-sub">升级一张卡牌 · 滚起雪球上限</div>
+            </button>
+          </div>
         </div>
 
         <div class="story-fx-layer">
@@ -5124,15 +5383,22 @@ function buildAct2Banner() {
 }
 
 function buildAct3Scene() {
+  const cur = getCurSummaryRow();
   const top3 = getTopSkipped3();
-  const curVer = AppState.selectedBuild || "";
+  const curVer = cur.build_id || AppState.selectedBuild || "";
+  const skipRateStr = fmt1(cur.act1_late_skip_rate);
+  const top3Names = top3.length ? top3.map(c => c.name).join(" / ") : "-";
+
   if (StoryState.act3Sub === 0) {
     return `
       <div class="story-stage-outer">
         <div class="story-stage story-ui-stage bg-loot" id="storyAct3Stage">
+          <img class="story-ui-ambient-bg" src="${STORY_ASSETS.uiLoot}" alt="" aria-hidden="true"
+            onerror="this.style.display='none';" />
           <div class="story-tip-card">
             <span class="story-tip-pill purple">规则科普 · 第一层第 4 抓起选牌</span>
-            <span>第一层前 3 场小怪战玩家通常见牌就拿来渡过前期；从第 4 次战利品选牌起，若三选一全是卡手牌，老玩家会果断点击「跳过」。</span>
+            <span>前 3 场小怪通常见牌就拿；从第 4 抓起，若三选一全是卡手牌，老玩家会果断点击「跳过」。</span>
+            <span class="story-tip-metric" id="storyAct3MetricHud">${curVer} 跳牌率 ${skipRateStr}% · 拒抓 Top3：${top3Names}</span>
           </div>
           <button class="story-quick-skip" id="btnStoryRevealDirect" type="button">直接看数据图 →</button>
 
@@ -5142,7 +5408,7 @@ function buildAct3Scene() {
             <button class="story-hotspot" id="btnLootAddCard" type="button"
               style="left:41.4%;top:59.5%;width:19.0%;height:10.8%;"
               title="点击打开三选一卡牌界面">
-              <span class="story-hotspot-tag">👇 点击：将一张牌添加到你的牌组</span>
+              <span class="story-hotspot-tag" style="top:auto;bottom:-32px;">👆 点击：将一张牌添加到你的牌组</span>
             </button>
             <div class="story-ui-fallback">
               <div class="fb-loot-box">
@@ -5177,17 +5443,20 @@ function buildAct3Scene() {
   return `
     <div class="story-stage-outer">
       <div class="story-stage story-ui-stage bg-loot" id="storyAct3Stage">
+        <img class="story-ui-ambient-bg" src="${STORY_ASSETS.uiCardPick}" alt="" aria-hidden="true"
+          onerror="this.style.display='none';" />
         <div class="story-tip-card">
           <span class="story-tip-pill purple">第一层第 4 抓起 · 面对三选一卡手牌</span>
           <span>面对与当前体系不搭的牌，勉强抓取只会稀释关键牌上手率——点击底部发光的「跳过（Skip）」看看真实跳牌数据！</span>
+          <span class="story-tip-metric" id="storyAct3MetricHud">${curVer} 跳牌率 ${skipRateStr}%</span>
         </div>
         <button class="story-quick-skip" id="btnStoryRevealDirect" type="button">直接看数据图 →</button>
 
         <div class="story-ui-frame pick-ratio" id="storyPickFrame">
           <img class="story-ui-img" src="${STORY_ASSETS.uiCardPick}" alt="第一层选牌界面"
             onerror="this.parentElement.classList.add('img-fallback');" />
-          <div class="story-real-skip-strip">
-            <span style="color:#c4b5fd;font-weight:800;">📊 ${curVer} 第一层真实最常拒抓 Top 3：</span>
+          <div class="story-real-skip-strip" id="storyRealSkipStrip">
+            <span style="color:#c4b5fd;font-weight:800;">📊 ${curVer} 跳牌率 ${skipRateStr}% · 拒抓 Top 3：</span>
             ${chipsHtml}
           </div>
           <button class="story-hotspot" id="btnPickSkip" type="button"
@@ -5240,25 +5509,27 @@ function buildInterludeScene() {
           onerror="this.style.display='none';this.closest('.story-stage').classList.add('bg-img-missing');" />
         <div class="story-stage-vignette"></div>
 
-        <div class="story-walk-narration">
-          <div class="story-walk-kicker">✦ 过场叙事 · 穿越第二层 ✦</div>
-          <div class="story-walk-text">
-            顺利渡过一层，穿越第二层成型卡组……<br/>
-            现在，我们带着 <span class="hp-hl">80/80 满血</span> 踏入三层 Boss 房。
+        <div class="story-safe-layer">
+          <div class="story-walk-narration">
+            <div class="story-walk-kicker">✦ 过场叙事 · 穿越第二层 ✦</div>
+            <div class="story-walk-text">
+              顺利渡过一层，穿越第二层成型卡组……<br/>
+              现在，我们带着 <span class="hp-hl">80/80 满血</span> 踏入三层 Boss 房。
+            </div>
           </div>
-        </div>
 
-        <div class="story-walk-hero">
-          <div class="story-sprite-box">
-            <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手行进中"
-              onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
-            <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
-          </div>
-          <div class="story-hp-card">
-            <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full">100% HP</span></div>
-            <div class="story-hp-bar">
-              <div class="story-hp-fill hero-full" style="width:100%;"></div>
-              <div class="story-hp-text">80 / 80</div>
+          <div class="story-walk-hero">
+            <div class="story-sprite-box">
+              <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手行进中"
+                onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
+              <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
+            </div>
+            <div class="story-hp-card">
+              <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full">100% HP</span></div>
+              <div class="story-hp-bar">
+                <div class="story-hp-fill hero-full" style="width:100%;"></div>
+                <div class="story-hp-text">80 / 80</div>
+              </div>
             </div>
           </div>
         </div>
@@ -5268,35 +5539,55 @@ function buildInterludeScene() {
 }
 
 function buildAct4Scene() {
+  const cur = getCurSummaryRow();
+  const curVer = cur.build_id || AppState.selectedBuild || "";
+  const wipeRate = Number(cur.act3_high_hp_wipe_rate) || 0;
+  let dangerCls = "danger-mid";
+  let dangerText = `⚠️ ${curVer} 偏高警戒 · 满血翻车 ${fmt1(wipeRate)}%`;
+  if (wipeRate >= 32) {
+    dangerCls = "danger-high";
+    dangerText = `🚨 ${curVer} 高危预警 · 满血翻车 ${fmt1(wipeRate)}%`;
+  } else if (wipeRate < 28) {
+    dangerCls = "danger-calm";
+    dangerText = `⚡ ${curVer} 风险缓和 · 满血翻车 ${fmt1(wipeRate)}%`;
+  }
   return `
     <div class="story-stage-outer">
       <div class="story-stage bg-boss" id="storyAct4Stage">
         <img class="story-stage-bg" src="${STORY_ASSETS.act3Boss}" alt="三层终局决战 永世沙漏"
           onerror="this.style.display='none';this.closest('.story-stage').classList.add('bg-img-missing');" />
         <div class="story-stage-vignette"></div>
-        <div class="story-tip-card">
-          <span class="story-tip-pill red">规则科普 · 三层终局 Boss 决战</span>
-          <span>带着 ≥80% 健康血量甚至满血进入三层 Boss 房，本该十拿九稳——但如果卡组终局爆发与防线跟不上机制惩罚，依然会当场暴毙。</span>
-        </div>
         <button class="story-quick-skip" id="btnStoryRevealDirect" type="button">直接看数据图 →</button>
 
-        <div class="story-hero-wrap" id="storyHero4">
-          <div class="story-sprite-box">
-            <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手满血迎战"
-              onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
-            <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
+        <div class="story-safe-layer">
+          <div class="story-tip-card">
+            <span class="story-tip-pill red">规则科普 · 三层终局 Boss 决战</span>
+            <span>带着 ≥80% 健康血量甚至满血进入三层 Boss 房，本该十拿九稳——但如果卡组终局爆发与防线跟不上机制惩罚，依然会当场暴毙。</span>
           </div>
-          <div class="story-hp-card">
-            <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full" id="storyBossHeroTag">满血 100%</span></div>
-            <div class="story-hp-bar">
-              <div class="story-hp-fill hero-full" id="storyBossHeroFill" style="width:100%;"></div>
-              <div class="story-hp-text" id="storyBossHeroText">80 / 80</div>
+
+          <div class="story-hero-wrap" id="storyHero4">
+            <div class="story-sprite-box">
+              <img class="story-sprite-img" src="${STORY_ASSETS.silent}" alt="静默猎手满血迎战"
+                onerror="this.style.display='none';this.parentElement.classList.add('img-fallback');" />
+              <div class="story-sprite-fallback">${SILENT_FALLBACK_SVG}</div>
             </div>
+            <div class="story-hp-card">
+              <div class="story-hp-name"><span>静默猎手</span><span class="story-hp-badge-full" id="storyBossHeroTag">满血 100%</span></div>
+              <div class="story-hp-bar">
+                <div class="story-hp-fill hero-full" id="storyBossHeroFill" style="width:100%;"></div>
+                <div class="story-hp-text" id="storyBossHeroText">80 / 80</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-action-center">
+            <button class="story-cta-btn boss-cta" id="btnAct4Fight" type="button">⚔️ 发起决战</button>
           </div>
         </div>
 
         <div class="story-enemy-hud boss-hud">
-          <div class="story-intent-badge" style="font-size:0.92rem;border-color:#fbbf24;">⚔️ 终局重击 36</div>
+          <div class="boss-danger-badge ${dangerCls}" id="storyBossDangerHud">${dangerText}</div>
+          <div class="story-intent-badge" style="font-size:0.9rem;border-color:#fbbf24;">⚔️ 终局重击 36</div>
           <div class="story-enemy-fallback">${BOSS_FALLBACK_SVG}</div>
           <div class="story-enemy-spacer-boss"></div>
           <div class="story-hp-card" style="width:210px;border-color:rgba(251,191,36,0.5);">
@@ -5306,10 +5597,6 @@ function buildAct4Scene() {
               <div class="story-hp-text">456 / 456</div>
             </div>
           </div>
-        </div>
-
-        <div class="story-action-center">
-          <button class="story-cta-btn boss-cta" id="btnAct4Fight" type="button">⚔️ 发起决战</button>
         </div>
 
         <div class="story-fx-layer">
@@ -5407,19 +5694,27 @@ function bindStoryStageInteractions() {
     };
   }
 
-  // 第1幕：小刀攻击
+  // 第1幕：小刀攻击（叠加真实版本弱怪池均总掉血扣血 + 飘字）
   const btnAtk = document.getElementById("btnAct1Attack");
   if (btnAtk) {
     btnAtk.onclick = () => {
       if (StoryState.animating) return;
       StoryState.animating = true;
       btnAtk.disabled = true;
+      const cur = getCurSummaryRow();
+      const weakTotal = Number(cur.sample_weak_total_dmg) || 0;
+      const dmgStr = fmt1(weakTotal);
+      const remainHp = Math.max(1, 70 - weakTotal);
       const hero = document.getElementById("storyHero1");
       const slash = document.getElementById("storySlashFx");
       const pop = document.getElementById("storyDmgPop");
       const stage = document.getElementById("storyAct1Stage");
       const hpFill = document.getElementById("storyWormHpFill");
       const hpText = document.getElementById("storyWormHpText");
+      const heroFill = document.getElementById("storyHero1HpFill");
+      const heroText = document.getElementById("storyHero1HpText");
+      const heroBadge = document.getElementById("storyHero1Badge");
+      const heroPop = document.getElementById("storyHeroDmgPop");
       if (hero) hero.classList.add("lunge");
       if (slash) slash.classList.add("play");
       if (pop) pop.classList.add("play");
@@ -5428,10 +5723,29 @@ function bindStoryStageInteractions() {
       if (hpText) hpText.textContent = "18 / 24";
       setTimeout(() => {
         if (!StoryState.active || StoryState.step !== 0) return;
+        if (hero) { hero.classList.remove("lunge"); hero.classList.add("hit"); }
+        if (heroFill) {
+          heroFill.classList.remove("hero-full");
+          heroFill.style.width = `${(remainHp / 70) * 100}%`;
+        }
+        if (heroText) heroText.textContent = `${remainHp.toFixed(1)} / 70`;
+        if (heroBadge) {
+          heroBadge.textContent = `-${dmgStr} HP`;
+          heroBadge.style.color = "#fecaca";
+          heroBadge.style.borderColor = "rgba(248, 113, 113, 0.55)";
+          heroBadge.style.background = "rgba(248, 113, 113, 0.22)";
+        }
+        if (heroPop) {
+          heroPop.textContent = `-${dmgStr} HP`;
+          heroPop.classList.add("play");
+        }
+      }, 150);
+      setTimeout(() => {
+        if (!StoryState.active || StoryState.step !== 0) return;
         StoryState.animating = false;
         StoryState.expanded = false;
         renderStoryView(true);
-      }, 460);
+      }, 760);
     };
   }
 
@@ -5542,6 +5856,19 @@ function initStoryModeEvents() {
     btn.addEventListener("click", () => {
       goStoryStep(Number(btn.dataset.step), true);
     });
+  });
+
+  document.querySelectorAll(".story-quick-ver-btn[data-ver]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetVer = btn.dataset.ver;
+      if (targetVer && AppState.data?.versions?.includes(targetVer)) {
+        selectBuild(targetVer);
+      }
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (StoryState.active) syncStoryBarHeight();
   });
 
   const btnNext = document.getElementById("storyNextBtn");

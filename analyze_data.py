@@ -245,6 +245,8 @@ def analyze_all():
     overall_sankey_links = Counter()
     overall_sankey_endgame_links = Counter()
     overall_pick_order = {k: {"rewards": 0, "skips": 0} for k in PICK_ORDER_KEYS}
+    boss_name_totals = Counter()
+    raw_compact_runs = []
 
     print(
         f"{'版本组':<10} {'局数':<6} {'胜率':<8} {'弱怪均伤':<9} "
@@ -282,6 +284,7 @@ def analyze_all():
         ver_sankey_links = Counter()
         ver_sankey_endgame_links = Counter()
 
+        ver_idx = len(summary_list)
         for run in runs:
             is_win = bool(run.get("win"))
             is_abandoned = bool(run.get("was_abandoned"))
@@ -294,6 +297,8 @@ def analyze_all():
             run_weak_dmgs = []
             act1_combat_rewards = []
             first_act1_rest = None
+            run_act1_smith = 0
+            run_act1_heal = 0
 
             # ===== 1. 一层数据 =====
             if acts:
@@ -322,10 +327,12 @@ def analyze_all():
                         choices = ps.get("rest_site_choices") or []
                         if "SMITH" in choices:
                             act1_smith_cnt += 1
+                            run_act1_smith += 1
                             if first_act1_rest is None:
                                 first_act1_rest = "SMITH"
                         elif "HEAL" in choices:
                             act1_heal_cnt += 1
+                            run_act1_heal += 1
                             if first_act1_rest is None:
                                 first_act1_rest = "HEAL"
 
@@ -391,6 +398,8 @@ def analyze_all():
 
             # ===== 3. 三层 Boss 高血暴毙判定 =====
             run_outcome_stage = "e_win" if is_win else "e_mid_die"
+            run_act3_hp_int = -1
+            run_boss_zh = None
             if len(acts) >= 3:
                 act3 = acts[2]
                 boss_idx = next(
@@ -410,6 +419,10 @@ def analyze_all():
                     if max_hp > 0:
                         hp_pct = round(curr_hp / max_hp * 100, 1)
                         is_high_hp = (curr_hp / max_hp) >= 0.80
+                        hp_int = max(0, min(100, int(round(curr_hp / max_hp * 100))))
+                        if not is_high_hp and hp_int >= 80:
+                            hp_int = 79
+                        run_act3_hp_int = hp_int
                         died_at_boss = (
                             (not is_win)
                             and (not is_abandoned)
@@ -429,13 +442,15 @@ def analyze_all():
                         if died_at_boss:
                             act3_boss_outcomes[killed_by_id]["all_wipes"] += 1
                             run_outcome_stage = "e_high_wipe" if is_high_hp else "e_low_wipe"
+                            run_boss_zh = translate_encounter(killed_by_id, zh_maps)
+                            boss_name_totals[run_boss_zh] += 1
 
                         if is_high_hp and not is_abandoned:
                             act3_high_hp_entries += 1
                             if died_at_boss:
                                 act3_high_hp_wipes += 1
                                 act3_boss_outcomes[killed_by_id]["high_hp_wipes"] += 1
-            # ===== 4. 累计全量 6,400 局严格守恒桑基图 =====
+            # ===== 4. 累计全量 6,400 局严格守恒桑基图 + 紧凑明细 =====
             if not run_weak_dmgs:
                 s0 = "w_none"
             else:
@@ -454,6 +469,23 @@ def analyze_all():
                 if s3 != "e_mid_die":
                     ver_sankey_endgame_links[pair] += 1
                     overall_sankey_endgame_links[pair] += 1
+
+            first_rest_code = 1 if first_act1_rest == "SMITH" else (2 if first_act1_rest == "HEAL" else 0)
+            outcome_code = 1 if s3 == "e_win" else (2 if s3 == "e_high_wipe" else (3 if s3 == "e_low_wipe" else 0))
+            raw_compact_runs.append((
+                ver_idx,
+                int(round(total_w)) if run_weak_dmgs else -1,
+                len(run_weak_dmgs),
+                first_rest_code,
+                run_act1_smith,
+                run_act1_heal,
+                run_late_rewards,
+                run_late_skips,
+                run_act3_hp_int,
+                outcome_code,
+                run_boss_zh,
+                1 if is_abandoned else 0,
+            ))
 
         # ===== 汇总该版本指标 =====
         win_rate = round(wins / n * 100, 1)
@@ -624,6 +656,17 @@ def analyze_all():
                 score = (high - v) / (high - low) * 100.0
             row["scores"][key] = round(max(0.0, min(100.0, score)), 1)
 
+    boss_names = [name for name, _ in boss_name_totals.most_common()]
+    boss_name_to_idx = {name: i for i, name in enumerate(boss_names)}
+    runs_compact = [
+        [
+            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9],
+            boss_name_to_idx[r[10]] if r[10] is not None else -1,
+            r[11],
+        ]
+        for r in raw_compact_runs
+    ]
+
     payload = {
         "meta": {
             "total_runs": sum(r["sample_runs"] for r in summary_list),
@@ -637,12 +680,15 @@ def analyze_all():
         "overall_sankey_endgame": build_sankey_payload(overall_sankey_endgame_links),
         "overall_skip_by_order": format_pick_order(overall_pick_order),
         "details": details_map,
+        "boss_names": boss_names,
+        "runs_compact": runs_compact,
     }
-    OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # 校验桑基图流量守恒
+    # 校验桑基图流量守恒与紧凑明细
     s0_sum = sum(l["value"] for l in payload["overall_sankey"]["links"] if l["source"].startswith("w_"))
     print(f"\n桑基图流量守恒校验: 第1层总流入 = {s0_sum} / 全部样本 = {payload['meta']['total_runs']}")
+    print(f"runs_compact 条数: {len(runs_compact)} | boss_names: {boss_names}")
     print(f"已生成最终仪表盘数据: {OUT_JSON.resolve()} ({OUT_JSON.stat().st_size / 1024:.1f} KB)")
     untranslated = sorted({
         item["name"]

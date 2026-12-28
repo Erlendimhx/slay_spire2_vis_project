@@ -400,6 +400,7 @@ def analyze_all():
             run_outcome_stage = "e_win" if is_win else "e_mid_die"
             run_act3_hp_int = -1
             run_boss_zh = None
+            run_boss_enc_zhs = set()
             if len(acts) >= 3:
                 act3 = acts[2]
                 boss_idx = next(
@@ -412,6 +413,10 @@ def analyze_all():
                     if fl.get("map_point_type") == "boss"
                     for r in (fl.get("rooms") or [])
                 }
+                if not is_abandoned:
+                    for bid in act3_boss_ids:
+                        if bid:
+                            run_boss_enc_zhs.add(translate_encounter(bid, zh_maps))
                 if boss_idx is not None and boss_idx > 0 and act3[boss_idx - 1].get("player_stats"):
                     prev_ps = act3[boss_idx - 1]["player_stats"][0]
                     max_hp = prev_ps.get("max_hp", 0)
@@ -443,6 +448,7 @@ def analyze_all():
                             act3_boss_outcomes[killed_by_id]["all_wipes"] += 1
                             run_outcome_stage = "e_high_wipe" if is_high_hp else "e_low_wipe"
                             run_boss_zh = translate_encounter(killed_by_id, zh_maps)
+                            run_boss_enc_zhs.add(run_boss_zh)
                             boss_name_totals[run_boss_zh] += 1
 
                         if is_high_hp and not is_abandoned:
@@ -485,6 +491,7 @@ def analyze_all():
                 outcome_code,
                 run_boss_zh,
                 1 if is_abandoned else 0,
+                run_boss_enc_zhs,
             ))
 
         # ===== 汇总该版本指标 =====
@@ -658,14 +665,20 @@ def analyze_all():
 
     boss_names = [name for name, _ in boss_name_totals.most_common()]
     boss_name_to_idx = {name: i for i, name in enumerate(boss_names)}
-    runs_compact = [
-        [
+    runs_compact = []
+    for r in raw_compact_runs:
+        boss_mask = 0
+        if not r[11] and r[9] != 0:
+            for bname in r[12]:
+                bidx = boss_name_to_idx.get(bname)
+                if bidx is not None:
+                    boss_mask |= (1 << bidx)
+        runs_compact.append([
             r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9],
             boss_name_to_idx[r[10]] if r[10] is not None else -1,
             r[11],
-        ]
-        for r in raw_compact_runs
-    ]
+            boss_mask,
+        ])
 
     payload = {
         "meta": {

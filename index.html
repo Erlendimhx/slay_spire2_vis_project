@@ -3424,7 +3424,9 @@ function renderOverviewMain(targetSelector = "#chart-overview-main", isMainCross
       .attr("stroke-dasharray", isSel ? "none" : "3,3");
   });
 
-  const subMaxWr = showSubsetOverlay ? (d3.max(subsetRows, d => d.wr ?? 0) || 0) : 0;
+  const validSub = showSubsetOverlay ? subsetRows.filter(d => d.n >= 5 && d.wr != null) : [];
+  const smallSub = showSubsetOverlay ? subsetRows.filter(d => d.n > 0 && d.n < 5 && d.wr != null) : [];
+  const subMaxWr = showSubsetOverlay ? (d3.max(validSub, d => d.wr) || 0) : 0;
   const baseMaxWin = d3.max(rows, d => d.win_rate_ci ? d.win_rate_ci[1] : d.win_rate) || 25;
   const maxWin = Math.min(100, Math.max(25, Math.ceil((Math.max(baseMaxWin, subMaxWr) + 4) / 5) * 5));
   const yTop = d3.scaleLinear().domain([0, maxWin]).range([topH, 0]);
@@ -3522,13 +3524,13 @@ function renderOverviewMain(targetSelector = "#chart-overview-main", isMainCross
       }
     }
   } else {
-    const validSub = subsetRows.filter(d => d.wr != null);
-    if (validSub.length) {
+    if (validSub.length >= 2) {
       gTop.append("path").datum(validSub).attr("fill", "none")
         .attr("stroke", subsetColor).attr("stroke-width", 2.6)
         .style("filter", "drop-shadow(0 0 5px rgba(255, 255, 255, 0.65))")
         .attr("d", d3.line().x(d => x(d.build_id) + x.bandwidth() / 2).y(d => yTop(d.wr)));
-
+    }
+    if (validSub.length) {
       gTop.selectAll("circle.subdot").data(validSub).join("circle")
         .attr("cx", d => x(d.build_id) + x.bandwidth() / 2).attr("cy", d => yTop(d.wr))
         .attr("r", d => d.build_id === activeVerBuild ? 5.8 : 4.4)
@@ -3553,6 +3555,26 @@ function renderOverviewMain(targetSelector = "#chart-overview-main", isMainCross
         .attr("text-anchor", "middle").attr("fill", subsetColor).attr("font-size", 10.6).attr("font-weight", 800)
         .style("paint-order", "stroke").style("stroke", "#121b28").style("stroke-width", "3px")
         .text(d => `${fmt1(d.wr)}%`);
+    }
+    if (smallSub.length) {
+      gTop.selectAll("circle.subdot-small").data(smallSub).join("circle")
+        .attr("cx", d => x(d.build_id) + x.bandwidth() / 2)
+        .attr("cy", d => yTop(Math.min(maxWin, d.wr)))
+        .attr("r", d => d.build_id === activeVerBuild ? 5.2 : 4.2)
+        .attr("fill", "rgba(15, 23, 35, 0.72)")
+        .attr("stroke", "#94a3b8").attr("stroke-width", 1.5).attr("stroke-dasharray", "2,1.5")
+        .attr("opacity", 0.82)
+        .style("cursor", "pointer")
+        .on("mouseenter", (event, d) => {
+          showTip(`
+            <div class="tt-title">${d.build_id} · 当前筛选子集（小样本提示）</div>
+            <div class="tt-row"><span class="tt-k">子集胜率</span><span class="tt-v" style="color:#cbd5e1">${fmt1(d.wr)}% (${d.wins}/${d.n} 局，样本不足5局)</span></div>
+            <div class="tt-row"><span class="tt-k">全量基准胜率</span><span class="tt-v">${fmt1(d.fullWr)}%</span></div>
+          `, event);
+        })
+        .on("mousemove", moveTip)
+        .on("mouseleave", hideTip)
+        .on("click", (_, d) => onVerClick(d));
     }
   }
 
@@ -3925,6 +3947,8 @@ function renderMainSankey(
     else if (n.stage === 3) toggleFilter("outcome", n.id);
   }
 
+  const resolveRibbonColor = c => (c === SEMANTIC_COLORS.unreached ? "#94a3b8" : c);
+
   // 底层：全量守恒灰带（Ghost Baseline）
   const baseLinkSel = g.append("g").selectAll("path.base-rib").data(links).join("path")
     .attr("class", "base-rib")
@@ -3932,7 +3956,7 @@ function renderMainSankey(
     .attr("fill", l => {
       if (!isMainCrossFilter && AppState.sankeyFocusNode) {
         return (l.source.id === AppState.sankeyFocusNode || l.target.id === AppState.sankeyFocusNode)
-          ? (nodeColors[AppState.sankeyFocusNode] || "#60a5fa") : "#475569";
+          ? resolveRibbonColor(nodeColors[AppState.sankeyFocusNode] || "#60a5fa") : "#475569";
       }
       return "#64748b";
     })
@@ -3945,7 +3969,7 @@ function renderMainSankey(
     })
     .style("cursor", "default")
     .on("mouseenter", function (event, l) {
-      if (!activeFilter) d3.select(this).attr("fill", nodeColors[l.source.id] || "#60a5fa").attr("opacity", 0.72);
+      if (!activeFilter) d3.select(this).attr("fill", resolveRibbonColor(nodeColors[l.source.id] || "#60a5fa")).attr("opacity", 0.72);
       const condPct = (l.value / l.source.value * 100).toFixed(1);
       showTip(`
         <div class="tt-title">${l.source.name} → ${l.target.name}</div>
@@ -3958,7 +3982,7 @@ function renderMainSankey(
       if (!activeFilter) {
         const focused = !isMainCrossFilter && AppState.sankeyFocusNode && (l.source.id === AppState.sankeyFocusNode || l.target.id === AppState.sankeyFocusNode);
         d3.select(this)
-          .attr("fill", focused ? (nodeColors[AppState.sankeyFocusNode] || "#60a5fa") : "#64748b")
+          .attr("fill", focused ? resolveRibbonColor(nodeColors[AppState.sankeyFocusNode] || "#60a5fa") : "#64748b")
           .attr("opacity", !isMainCrossFilter && AppState.sankeyFocusNode ? (focused ? 0.66 : 0.1) : 0.24);
       }
       hideTip();
@@ -3967,7 +3991,6 @@ function renderMainSankey(
   // 顶层：激活筛选时等比例亮色实心子流带（Active Overlay）
   if (activeFilter) {
     const activeLinks = links.filter(l => l.subValue > 0);
-    const resolveRibbonColor = c => (c === SEMANTIC_COLORS.unreached ? "#94a3b8" : c);
     const activeColorForLink = l => {
       if (FilterState.bossIdx != null) {
         return l.target.stage === 3
@@ -4210,22 +4233,24 @@ function renderCfWeak() {
 
   const dmgColor = dmg => dmg <= 4 ? SEMANTIC_COLORS.good : (dmg < 15 ? SEMANTIC_COLORS.mid : SEMANTIC_COLORS.bad);
 
-  // 底层：3 个可点击区带（无重复顶部区带文字，胶囊即图例）
+  // 底层：3 个可点击区带（无重复顶部区带文字，胶囊即图例；0 命中禁点）
+  const zoneById = Object.fromEntries(zones.map(z => [z.id, z]));
   const plotZones = zones.filter(z => z.x0 != null);
   plotZones.forEach(z => {
     const isSel = selBand === z.id;
+    const clickable = z.actN > 0 || isSel;
     const zx0 = x(z.x0), zx1 = x(z.x1), zw = Math.max(10, zx1 - zx0);
-    const zg = g.append("g").style("cursor", "pointer")
+    const zg = g.append("g").style("cursor", clickable ? "pointer" : "default")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${z.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
+          <div class="tt-title">${z.label}${clickable ? `（点击${isSel ? "取消" : "交叉"}筛选）` : "（当前条件下无命中）"}</div>
           <div class="tt-row"><span class="tt-k">当前命中局数</span><span class="tt-v" style="color:${z.color}">${z.actN.toLocaleString()} / ${z.baseN.toLocaleString()} 局 (${z.share}%)</span></div>
           <div class="tt-row"><span class="tt-k">区间胜率</span><span class="tt-v">${z.wr != null ? z.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
-      .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("weakBand", z.id));
+      .on("mouseleave", hideTip);
+    if (clickable) zg.on("click", () => toggleFilter("weakBand", z.id));
 
     zg.append("rect").attr("x", zx0).attr("y", 0).attr("width", zw).attr("height", ih)
       .attr("fill", isSel ? z.color : "rgba(148, 163, 184, 0.02)")
@@ -4276,7 +4301,10 @@ function renderCfWeak() {
       const b = d.dmg <= 4 ? "w_low" : (d.dmg < 15 ? "w_mid" : "w_high");
       return b === selBand ? 0.96 : 0.16;
     })
-    .style("cursor", "pointer")
+    .style("cursor", d => {
+      const b = d.dmg <= 4 ? "w_low" : (d.dmg < 15 ? "w_mid" : "w_high");
+      return (zoneById[b]?.actN > 0 || selBand === b) ? "pointer" : "default";
+    })
     .on("mouseenter", (event, d) => {
       const b = d.dmg <= 4 ? "w_low" : (d.dmg < 15 ? "w_mid" : "w_high");
       showTip(`
@@ -4290,7 +4318,7 @@ function renderCfWeak() {
     .on("mouseleave", hideTip)
     .on("click", (_, d) => {
       const b = d.dmg <= 4 ? "w_low" : (d.dmg < 15 ? "w_mid" : "w_high");
-      toggleFilter("weakBand", b);
+      if (zoneById[b]?.actN > 0 || selBand === b) toggleFilter("weakBand", b);
     });
 
   g.append("path").datum(basePts).attr("fill", "none")
@@ -4715,13 +4743,16 @@ function renderCfSkip() {
   const maxPct = Math.max(30, Math.ceil(d3.max(bins, d => Math.max(d.basePct, d.actPct)) * 1.18 / 10) * 10);
   const yBot = d3.scaleLinear().domain([0, Math.min(100, maxPct)]).range([botH, 0]);
 
+  const skipById = Object.fromEntries(skipStripStats.map(s => [s.id, s]));
   const sides = [
     { id: "s_low",  x0: 0, x1: cutX, fill: SEMANTIC_COLORS.skipLow },
     { id: "s_high", x0: cutX, x1: iw, fill: SEMANTIC_COLORS.skipHigh }
   ];
   sides.forEach(s => {
     const isSel = selSkip === s.id;
-    const sg = gBot.append("g").style("cursor", "pointer").on("click", () => toggleFilter("skipBand", s.id));
+    const clickable = (skipById[s.id]?.actN || 0) > 0 || isSel;
+    const sg = gBot.append("g").style("cursor", clickable ? "pointer" : "default");
+    if (clickable) sg.on("click", () => toggleFilter("skipBand", s.id));
     sg.append("rect").attr("x", s.x0).attr("y", 0).attr("width", Math.max(10, s.x1 - s.x0)).attr("height", botH)
       .attr("fill", isSel ? s.fill : (s.id === "s_high" ? "rgba(192, 132, 252, 0.04)" : "rgba(129, 140, 248, 0.03)"))
       .attr("opacity", isSel ? 0.16 : 1)
@@ -4747,19 +4778,20 @@ function renderCfSkip() {
   bins.forEach(d => {
     const bx = x(d.key), bw = x.bandwidth();
     const isDim = selSkip != null && selSkip !== d.side;
+    const sideClickable = (skipById[d.side]?.actN || 0) > 0 || selSkip === d.side;
     const barColor = d.side === "s_high" ? SEMANTIC_COLORS.skipHigh : SEMANTIC_COLORS.skipLow;
-    const grp = gBot.append("g").style("cursor", "pointer")
+    const grp = gBot.append("g").style("cursor", sideClickable ? "pointer" : "default")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">一层跳过率 ${d.key}（点击筛选${d.side === "s_low" ? "低跳过" : "高跳过"}组）</div>
+          <div class="tt-title">一层跳过率 ${d.key}${sideClickable ? `（点击筛选${d.side === "s_low" ? "低跳过" : "高跳过"}组）` : "（当前条件下无命中）"}</div>
           <div class="tt-row"><span class="tt-k">当前组内占比</span><span class="tt-v" style="color:${barColor}">${d.actPct}% (${d.actN.toLocaleString()} 局)</span></div>
           <div class="tt-row"><span class="tt-k">全量基准占比</span><span class="tt-v">${d.basePct}% (${d.baseN.toLocaleString()} 局)</span></div>
           <div class="tt-row"><span class="tt-k">该档胜率</span><span class="tt-v" style="color:#f8fafc">${d.wr != null ? d.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
-      .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("skipBand", d.side));
+      .on("mouseleave", hideTip);
+    if (sideClickable) grp.on("click", () => toggleFilter("skipBand", d.side));
 
     grp.append("rect").attr("x", bx).attr("y", yBot(d.basePct)).attr("width", bw).attr("height", botH - yBot(d.basePct))
       .attr("rx", 3).attr("fill", "rgba(226, 232, 240, 0.08)").attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-dasharray", "2.5,2");
@@ -4849,18 +4881,19 @@ function renderCfWipe() {
   hdrG.append("text").attr("x", -m.left + 8).attr("y", -5).attr("fill", "#9fb0c6").attr("font-size", 10.2).attr("font-weight", 700)
     .text(`进Boss血量${medHp != null ? "·中位" + Math.round(medHp) + "%" : ""}`);
 
-  const badgeG = hdrG.append("g").style("cursor", "pointer")
+  const hiBadgeClickable = hiWipes > 0 || isHiOut;
+  const badgeG = hdrG.append("g").style("cursor", hiBadgeClickable ? "pointer" : "default")
     .on("mouseenter", event => {
       showTip(`
-        <div class="tt-title">≥80% 高血进三层 Boss 暴毙率（点击${isHiOut ? "取消" : "筛选"}高血暴毙局）</div>
+        <div class="tt-title">≥80% 高血进三层 Boss 暴毙率${hiBadgeClickable ? `（点击${isHiOut ? "取消" : "筛选"}高血暴毙局）` : "（当前条件下无命中）"}</div>
         <div class="tt-row"><span class="tt-k">高血暴毙率</span><span class="tt-v" style="color:var(--red)">${hiWipeRateTxt}</span></div>
         <div class="tt-row"><span class="tt-k">暴毙 / 高血有效完赛</span><span class="tt-v">${hiWipes} / ${hiEntries.length} 局</span></div>
         <div class="tt-row"><span class="tt-k">统计口径</span><span class="tt-v">豁免结局筛选 · 剔除中途放弃</span></div>
       `, event);
     })
     .on("mousemove", moveTip)
-    .on("mouseleave", hideTip)
-    .on("click", () => toggleFilter("outcome", "e_high_wipe"));
+    .on("mouseleave", hideTip);
+  if (hiBadgeClickable) badgeG.on("click", () => toggleFilter("outcome", "e_high_wipe"));
 
   const badgeTxt = badgeG.append("text").attr("x", iw).attr("y", -5).attr("text-anchor", "end")
     .attr("fill", isHiOut ? "#ffffff" : "#fca5a5").attr("font-size", 10.0).attr("font-weight", 800)
@@ -4988,13 +5021,14 @@ function renderCfWipe() {
     const by = yB(d.name), bh = yB.bandwidth();
     const isSel = selBossIdx === d.bIdx;
     const isDim = selBossIdx != null && !isSel;
+    const clickable = d.encN > 0 || isSel;
     const winW = xB(d.win), redW = xB(d.hi), grayW = xB(d.lo);
     const hiPct = d.encN ? (d.hi / d.encN * 100).toFixed(1) : "0.0";
 
-    const rowG = g.append("g").style("cursor", "pointer")
+    const rowG = g.append("g").style("cursor", clickable ? "pointer" : "default")
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${d.name}（点击${isSel ? "取消" : "按遭遇对局"}筛选）</div>
+          <div class="tt-title">${d.name}${clickable ? `（点击${isSel ? "取消" : "按遭遇对局"}筛选）` : "（当前条件下无命中）"}</div>
           <div class="tt-row"><span class="tt-k">当前遭遇总计</span><span class="tt-v" style="color:#fff">${d.encN.toLocaleString()} 局 (全量 ${d.baseEncN.toLocaleString()} 局)</span></div>
           <div class="tt-row"><span class="tt-k">A10 通关</span><span class="tt-v" style="color:var(--green)">${d.win} 局 (${d.encWr != null ? d.encWr + "%" : "-"})</span></div>
           <div class="tt-row"><span class="tt-k">≥80% 高血暴毙</span><span class="tt-v" style="color:var(--red)">${d.hi} 局 (${hiPct}%)</span></div>
@@ -5002,8 +5036,8 @@ function renderCfWipe() {
         `, event);
       })
       .on("mousemove", moveTip)
-      .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("bossIdx", d.bIdx));
+      .on("mouseleave", hideTip);
+    if (clickable) rowG.on("click", () => toggleFilter("bossIdx", d.bIdx));
 
     rowG.append("rect").attr("x", fullL - 3).attr("y", by - 2.5).attr("width", fullW + 6).attr("height", bh + 5).attr("rx", 4)
       .attr("fill", isSel ? "rgba(52, 211, 153, 0.14)" : "transparent")

@@ -2567,7 +2567,7 @@
         </div>
       </div>
       <div class="diag-note" style="margin-top:0;">
-        <strong>标尺口径：</strong>统一评分尺按固定机制区间映射（弱怪均伤 1.5～5.5血、一层锻造 35%～75%、第4抓起跳过 5%～30%、三层满血翻车 0%～60%）；版本内对比尺按实测极值外扩 20%。点击花瓣扇形可直达该维度深度明细。
+        <strong>标尺口径：</strong>统一评分尺按固定机制区间映射（弱怪均伤 1.5～5.5血、一层锻造 35%～75%、第4抓起跳过 5%～30%、三层高血暴毙 0%～60%）；版本内对比尺按实测极值外扩 20%。点击花瓣扇形可直达该维度深度明细。
       </div>
     </div>
   </div>
@@ -2657,7 +2657,7 @@
             <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             <span>口径说明</span>
             <div class="info-popover">
-              <strong>统一评分尺（默认）：</strong>一层小怪均伤 [1.5, 5.5]血、一层锻造率 [35%, 75%]、第4抓起跳过率 [5%, 30%]、高血进三层Boss翻车率 [0%, 60%]，线性映射至 0～100 分。<br/><br/>
+              <strong>统一评分尺（默认）：</strong>一层小怪均伤 [1.5, 5.5]血、一层锻造率 [35%, 75%]、第4抓起跳过率 [5%, 30%]、高血进三层Boss暴毙率 [0%, 60%]，线性映射至 0～100 分。<br/><br/>
               <strong>统计说明：</strong>上轨白线为全量 A10 胜率及 95% Wilson 置信区间；激活交叉筛选后，全量白线退为淡灰虚线，叠加高亮纯白子集胜率实线。
             </div>
           </span>
@@ -3967,18 +3967,23 @@ function renderMainSankey(
   // 顶层：激活筛选时等比例亮色实心子流带（Active Overlay）
   if (activeFilter) {
     const activeLinks = links.filter(l => l.subValue > 0);
+    const resolveRibbonColor = c => (c === SEMANTIC_COLORS.unreached ? "#94a3b8" : c);
     const activeColorForLink = l => {
-      if (FilterState.bossIdx != null) return SEMANTIC_COLORS.bad;
-      if (FilterState.weakBand != null) return nodeColors[FilterState.weakBand] || SEMANTIC_COLORS.good;
-      if (FilterState.firstRest != null) return nodeColors[FilterState.firstRest] || SEMANTIC_COLORS.smith;
+      if (FilterState.bossIdx != null) {
+        return l.target.stage === 3
+          ? resolveRibbonColor(nodeColors[l.target.id] || SEMANTIC_COLORS.hpNeutral)
+          : SEMANTIC_COLORS.hpNeutral;
+      }
+      if (FilterState.weakBand != null) return resolveRibbonColor(nodeColors[FilterState.weakBand] || SEMANTIC_COLORS.good);
+      if (FilterState.firstRest != null) return resolveRibbonColor(nodeColors[FilterState.firstRest] || SEMANTIC_COLORS.smith);
       if (FilterState.restCell != null) {
         return FilterState.restCell === "0_0"
-          ? SEMANTIC_COLORS.unreached
+          ? "#94a3b8"
           : (FilterState.restCell.startsWith("0_") ? SEMANTIC_COLORS.heal : SEMANTIC_COLORS.smith);
       }
-      if (FilterState.skipBand != null) return nodeColors[FilterState.skipBand] || SEMANTIC_COLORS.skipHigh;
-      if (FilterState.outcome != null) return nodeColors[FilterState.outcome] || SEMANTIC_COLORS.bad;
-      return nodeColors[l.source.id] || SEMANTIC_COLORS.good;
+      if (FilterState.skipBand != null) return resolveRibbonColor(nodeColors[FilterState.skipBand] || SEMANTIC_COLORS.skipHigh);
+      if (FilterState.outcome != null) return resolveRibbonColor(nodeColors[FilterState.outcome] || SEMANTIC_COLORS.bad);
+      return resolveRibbonColor(nodeColors[l.source.id] || SEMANTIC_COLORS.good);
     };
     g.append("g").selectAll("path.sub-rib").data(activeLinks).join("path")
       .attr("class", "sub-rib")
@@ -4106,7 +4111,7 @@ function renderMainSankey(
   const loW = wipeRuns.filter(r => r[9] === 3).length;
   const dead = hiW + loW;
   const wipeItemHtml = dead > 0
-    ? `三层Boss满血翻车占 <strong style="color:var(--red)">${(hiW / dead * 100).toFixed(1)}%</strong> <span style="color:var(--muted)">(${hiW}/${dead}局)</span>`
+    ? `三层Boss高血暴毙占 <strong style="color:var(--red)">${(hiW / dead * 100).toFixed(1)}%</strong> <span style="color:var(--muted)">(${hiW}/${dead}局)</span>`
     : `<span style="color:var(--muted)">当前条件无三层Boss战败</span>`;
 
   if (summarySelector) {
@@ -4163,21 +4168,23 @@ function renderCfWeak() {
   zones.forEach(z => {
     const isSel = selBand === z.id;
     const isDim = selBand != null && !isSel;
+    const clickable = z.actN > 0 || isSel;
     const btn = strip.append("button")
       .attr("type", "button")
       .attr("class", `weak-zone-pill${isSel ? " active" : ""}${isDim ? " dimmed" : ""}`)
+      .property("disabled", !clickable)
       .style("border-top-color", isSel ? "#ffffff" : z.color)
       .on("mouseenter", event => {
         showTip(`
-          <div class="tt-title">${z.label}（点击${isSel ? "取消" : "交叉"}筛选）</div>
+          <div class="tt-title">${z.label}${clickable ? `（点击${isSel ? "取消" : "交叉"}筛选）` : "（当前条件下无命中）"}</div>
           <div class="tt-row"><span class="tt-k">当前命中</span><span class="tt-v" style="color:${z.textColor}">${z.actN.toLocaleString()} / ${z.baseN.toLocaleString()} 局</span></div>
           <div class="tt-row"><span class="tt-k">占当前样本</span><span class="tt-v">${z.share}%</span></div>
           <div class="tt-row"><span class="tt-k">区间胜率</span><span class="tt-v">${z.wr != null ? z.wr + "%" : "-"}</span></div>
         `, event);
       })
       .on("mousemove", moveTip)
-      .on("mouseleave", hideTip)
-      .on("click", () => toggleFilter("weakBand", z.id));
+      .on("mouseleave", hideTip);
+    if (clickable) btn.on("click", () => toggleFilter("weakBand", z.id));
 
     const topSpan = btn.append("span").attr("class", "wz-top").style("color", isSel ? "#ffffff" : z.textColor);
     topSpan.append("span").attr("class", "wz-dot")
@@ -4628,15 +4635,18 @@ function renderCfSkip() {
   gTop.append("line").attr("x1", cutX).attr("x2", cutX).attr("y1", 0).attr("y2", topH)
     .attr("stroke", "rgba(148, 163, 184, 0.5)").attr("stroke-dasharray", "3,3").attr("stroke-width", 1.1).style("pointer-events", "none");
 
-  // 上轨右上角极简 — 胜率 小标注
+  // 上轨右上角极简图例：结局筛选时同步切换为虚线 -- 全量胜率
   const topTagG = gTop.append("g").style("pointer-events", "none");
   const topTagTxt = topTagG.append("text").attr("x", iw - 2).attr("y", 4).attr("text-anchor", "end")
-    .attr("fill", "#e2e8f0").attr("font-size", 9.8).attr("font-weight", 700).text("胜率");
+    .attr("fill", hideOutcomeWr ? "#cbd5e1" : "#e2e8f0").attr("font-size", 9.8).attr("font-weight", 700)
+    .text(hideOutcomeWr ? "全量胜率" : "胜率");
   const topTagW = topTagTxt.node().getComputedTextLength();
   topTagG.append("line")
-    .attr("x1", iw - 2 - topTagW - 14).attr("x2", iw - 2 - topTagW - 4)
+    .attr("x1", iw - 2 - topTagW - 15).attr("x2", iw - 2 - topTagW - 4)
     .attr("y1", 0.5).attr("y2", 0.5)
-    .attr("stroke", SEMANTIC_COLORS.winRate).attr("stroke-width", 2);
+    .attr("stroke", hideOutcomeWr ? "rgba(226, 232, 240, 0.72)" : SEMANTIC_COLORS.winRate)
+    .attr("stroke-width", hideOutcomeWr ? 1.6 : 2)
+    .attr("stroke-dasharray", hideOutcomeWr ? "3,2" : "none");
 
   const wrLineBase = d3.line().x(d => x(d.key) + x.bandwidth() / 2).y(d => yTop(d.baseWr)).curve(d3.curveMonotoneX);
   const wrLineAct = d3.line().x(d => x(d.key) + x.bandwidth() / 2).y(d => yTop(d.wr)).curve(d3.curveMonotoneX);
@@ -4830,6 +4840,7 @@ function renderCfWipe() {
   const hiEntries = scopeEntries.filter(r => r[8] >= 80);
   const hiWipes = hiEntries.filter(r => r[9] === 2).length;
   const hiWipeRate = hiEntries.length ? (hiWipes / hiEntries.length * 100).toFixed(1) : "-";
+  const hiWipeRateTxt = hiWipeRate !== "-" ? `${hiWipeRate}%` : "-";
   const actHpVals = activeRuns.filter(r => r[8] >= 0 && r[11] === 0).map(r => r[8]).sort(d3.ascending);
   const medHp = actHpVals.length ? d3.quantile(actHpVals, 0.5) : null;
 
@@ -4842,7 +4853,7 @@ function renderCfWipe() {
     .on("mouseenter", event => {
       showTip(`
         <div class="tt-title">≥80% 高血进三层 Boss 暴毙率（点击${isHiOut ? "取消" : "筛选"}高血暴毙局）</div>
-        <div class="tt-row"><span class="tt-k">高血暴毙率</span><span class="tt-v" style="color:var(--red)">${hiWipeRate}%</span></div>
+        <div class="tt-row"><span class="tt-k">高血暴毙率</span><span class="tt-v" style="color:var(--red)">${hiWipeRateTxt}</span></div>
         <div class="tt-row"><span class="tt-k">暴毙 / 高血有效完赛</span><span class="tt-v">${hiWipes} / ${hiEntries.length} 局</span></div>
         <div class="tt-row"><span class="tt-k">统计口径</span><span class="tt-v">豁免结局筛选 · 剔除中途放弃</span></div>
       `, event);
@@ -4853,7 +4864,7 @@ function renderCfWipe() {
 
   const badgeTxt = badgeG.append("text").attr("x", iw).attr("y", -5).attr("text-anchor", "end")
     .attr("fill", isHiOut ? "#ffffff" : "#fca5a5").attr("font-size", 10.0).attr("font-weight", 800)
-    .text(`≥80%暴毙 ${hiWipeRate}%`);
+    .text(`≥80%暴毙 ${hiWipeRateTxt}`);
   const btw = badgeTxt.node().getComputedTextLength();
   const badgeLeft = iw - btw - 8;
   badgeG.insert("rect", "text").attr("x", badgeLeft).attr("y", -16.5).attr("width", btw + 12).attr("height", 15.5).attr("rx", 4)
@@ -4861,16 +4872,6 @@ function renderCfWipe() {
     .attr("stroke", isHiOut ? "#ffffff" : "rgba(248, 113, 113, 0.45)")
     .attr("stroke-width", isHiOut ? 1.5 : 1)
     .style("filter", isHiOut ? "drop-shadow(0 0 6px rgba(248, 113, 113, 0.55))" : "none");
-
-  // 上半血量图顶行补极简 -- 全量（紧贴 ≥80%暴毙 左侧）
-  const hpBaseTagX = badgeLeft - 8;
-  const hpBaseTxt = hdrG.append("text").attr("x", hpBaseTagX).attr("y", -5).attr("text-anchor", "end")
-    .attr("fill", "#94a3b8").attr("font-size", 9.6).attr("font-weight", 600).text("全量");
-  const hpBaseW = hpBaseTxt.node().getComputedTextLength();
-  hdrG.append("line")
-    .attr("x1", hpBaseTagX - hpBaseW - 14).attr("x2", hpBaseTagX - hpBaseW - 4)
-    .attr("y1", -8.5).attr("y2", -8.5)
-    .attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
 
   const histTop = 4, histH = Math.max(46, Math.round(ih * 0.31));
   const binsBase = Array(10).fill(0), binsAct = Array(10).fill(0);
@@ -4925,6 +4926,13 @@ function renderCfWipe() {
   g.append("line").attr("x1", xHist(8)).attr("x2", xHist(8)).attr("y1", histTop).attr("y2", histTop + histH)
     .attr("stroke", "rgba(255, 255, 255, 0.72)").attr("stroke-dasharray", "3,2").attr("stroke-width", 1.3);
   g.append("text").attr("x", xHist(8) + 3).attr("y", histTop + 11).attr("fill", "#e2e8f0").attr("font-size", 9.8).attr("font-weight", 700).text("≥80%");
+
+  // 将 -- 全量 移至直方图左上角空档（0%~30% 天然留白处），让顶行更松快
+  const hpBaseG = g.append("g").style("pointer-events", "none");
+  hpBaseG.append("line").attr("x1", 4).attr("x2", 15).attr("y1", histTop + 7.5).attr("y2", histTop + 7.5)
+    .attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
+  hpBaseG.append("text").attr("x", 18).attr("y", histTop + 11).attr("text-anchor", "start")
+    .attr("fill", "#94a3b8").attr("font-size", 9.6).attr("font-weight", 600).text("全量");
 
   if (medHp != null) {
     const mx = xHist(Math.min(10, medHp / 10));
@@ -5334,7 +5342,7 @@ function renderDetailModule(dimKey, containerEl) {
       ? [...bosses].sort((a, b) => (b.high_hp_wipes - a.high_hp_wipes) || (b.all_wipes - a.all_wipes))[0]
       : null;
     const bossStr = topBoss
-      ? `头号杀手「<strong>${topBoss.name}</strong>」送走 <span class="hl-red">${topBoss.high_hp_wipes} 局</span>满血猎人（占其总战败 ${topBoss.all_wipes ? (topBoss.high_hp_wipes / topBoss.all_wipes * 100).toFixed(1) : "0.0"}%）。`
+      ? `头号杀手「<strong>${topBoss.name}</strong>」送走 <span class="hl-red">${topBoss.high_hp_wipes} 局</span>高血猎人（占其总战败 ${topBoss.all_wipes ? (topBoss.high_hp_wipes / topBoss.all_wipes * 100).toFixed(1) : "0.0"}%）。`
       : "";
     containerEl.innerHTML = `
       <div class="detail-module">
@@ -5346,7 +5354,7 @@ function renderDetailModule(dimKey, containerEl) {
           <article class="card">
             <div class="card-head">
               <div class="card-title-wrap">
-                <div class="card-title">满血（≥80%）进三层 Boss 翻车率趋势 <span class="scope-tag">${vCnt}版本对比</span></div>
+                <div class="card-title">高血（≥80%）进三层 Boss 暴毙率趋势 <span class="scope-tag">${vCnt}版本对比</span></div>
                 <div class="card-sub">已同步剔除 Boss 房中途放弃局；琥珀须线为 95% Wilson CI，横轴标出有效局数 n</div>
               </div>
               <div class="card-actions">
@@ -6364,9 +6372,9 @@ function renderDetailWipeTrend(root) {
     .on("mouseenter", (event, d) => {
       const ci = d.act3_high_hp_wipe_ci ? `${fmt1(d.act3_high_hp_wipe_ci[0])}% ~ ${fmt1(d.act3_high_hp_wipe_ci[1])}%` : "-";
       showTip(`
-        <div class="tt-title">${d.build_id} · ≥80% 满血进三层Boss翻车率</div>
-        <div class="tt-row"><span class="tt-k">满血翻车率</span><span class="tt-v" style="color:var(--red)">${fmt1(d.act3_high_hp_wipe_rate)}%</span></div>
-        <div class="tt-row"><span class="tt-k">翻车 / 高血有效完赛</span><span class="tt-v">${d.act3_high_hp_wipes} / ${d.act3_high_hp_entries} 局</span></div>
+        <div class="tt-title">${d.build_id} · ≥80% 高血进三层Boss暴毙率</div>
+        <div class="tt-row"><span class="tt-k">高血暴毙率</span><span class="tt-v" style="color:var(--red)">${fmt1(d.act3_high_hp_wipe_rate)}%</span></div>
+        <div class="tt-row"><span class="tt-k">暴毙 / 高血有效完赛</span><span class="tt-v">${d.act3_high_hp_wipes} / ${d.act3_high_hp_entries} 局</span></div>
         <div class="tt-row"><span class="tt-k">95% Wilson CI</span><span class="tt-v">${ci}</span></div>
       `, event);
     })
@@ -6403,7 +6411,7 @@ function renderDetailWipeEntries(root) {
     const mMed = mVals.length ? d3.quantile(mVals, 0.5) : null;
     const mHiPct = mVals.length ? (mVals.filter(v => v >= 80).length / mVals.length * 100).toFixed(1) : "0.0";
     root.select('[data-slot="wipe-entries-sub"]').html(
-      `已联动筛选「<strong style="color:#fecaca">${selBoss}</strong>」致死/遭遇局（n=${matched.length}）：进场血量中位数 <strong style="color:#fff">${mMed != null ? fmt1(mMed) + "%" : "-"}</strong>，其中 ≥80% 满血局占 <strong style="color:#f87171">${mHiPct}%</strong>`
+      `已联动筛选「<strong style="color:#fecaca">${selBoss}</strong>」致死/遭遇局（n=${matched.length}）：进场血量中位数 <strong style="color:#fff">${mMed != null ? fmt1(mMed) + "%" : "-"}</strong>，其中 ≥80% 高血局占 <strong style="color:#f87171">${mHiPct}%</strong>`
     );
   } else {
     root.select('[data-slot="wipe-entries-sub"]').text("方框代表中间一半对局血量范围，白线是中位数，蓝区为 ≥80% 健康血线；单列中途放弃组");
@@ -6411,7 +6419,7 @@ function renderDetailWipeEntries(root) {
 
   const getCat = d => d.win ? "通关" : (d.died_at_boss ? "三层Boss战败" : (d.abandoned ? "Boss房中途放弃" : "其他结局"));
   const allCats = ["通关", "三层Boss战败", "Boss房中途放弃", "其他结局"];
-  const catColors = { "通关": SEMANTIC_COLORS.weak, "三层Boss战败": SEMANTIC_COLORS.highWipe, "Boss房中途放弃": SEMANTIC_COLORS.baseline, "其他结局": SEMANTIC_COLORS.lowWipe };
+  const catColors = { "通关": SEMANTIC_COLORS.weak, "三层Boss战败": SEMANTIC_COLORS.highWipe, "Boss房中途放弃": "#94a3b8", "其他结局": SEMANTIC_COLORS.lowWipe };
   const grouped = new Map(allCats.map(c => [c, entries.filter(d => getCat(d) === c)]));
   const cats = allCats.filter(c => (grouped.get(c)?.length || 0) > 0);
 
@@ -6549,7 +6557,7 @@ function renderDetailWipeBosses(root) {
     const showBossTip = event => {
       showTip(`
         <div class="tt-title">${d.name}（点击联动高亮上方箱线图散点）</div>
-        <div class="tt-row"><span class="tt-k">≥80% 满血翻车</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct1}%)</span></div>
+        <div class="tt-row"><span class="tt-k">≥80% 高血暴毙</span><span class="tt-v" style="color:var(--red)">${d.high_hp_wipes} 局 (${pct1}%)</span></div>
         <div class="tt-row"><span class="tt-k">低于 80% 残血战败</span><span class="tt-v">${lowW} 局</span></div>
         <div class="tt-row"><span class="tt-k">该 Boss 总战败</span><span class="tt-v">${d.all_wipes} 局</span></div>
       `, event);
@@ -7461,13 +7469,13 @@ function buildAct4Scene() {
   const curVer = cur.build_id || AppState.selectedBuild || "";
   const wipeRate = Number(cur.act3_high_hp_wipe_rate) || 0;
   let dangerCls = "danger-mid";
-  let dangerText = `⚠️ ${curVer} 偏高警戒 · 满血翻车 ${fmt1(wipeRate)}%`;
+  let dangerText = `⚠️ ${curVer} 偏高警戒 · 高血暴毙 ${fmt1(wipeRate)}%`;
   if (wipeRate >= 32) {
     dangerCls = "danger-high";
-    dangerText = `🚨 ${curVer} 高危预警 · 满血翻车 ${fmt1(wipeRate)}%`;
+    dangerText = `🚨 ${curVer} 高危预警 · 高血暴毙 ${fmt1(wipeRate)}%`;
   } else if (wipeRate < 28) {
     dangerCls = "danger-calm";
-    dangerText = `⚡ ${curVer} 风险缓和 · 满血翻车 ${fmt1(wipeRate)}%`;
+    dangerText = `⚡ ${curVer} 风险缓和 · 高血暴毙 ${fmt1(wipeRate)}%`;
   }
   return `
     <div class="story-stage-outer">
@@ -7535,10 +7543,10 @@ function buildAct4Banner() {
         <div class="story-banner-main">
           <div class="story-banner-meta">
             <span class="story-banner-act red">第 4 幕 · 三层终局决战 · 永世沙漏</span>
-            <span class="story-banner-title">假设④ 证实：三层高血暴毙才是致命瓶颈（当前 ${cur.build_id || ""} 满血翻车 ${fmt1(cur.act3_high_hp_wipe_rate)}%）</span>
+            <span class="story-banner-title">假设④ 证实：三层高血暴毙才是致命瓶颈（当前 ${cur.build_id || ""} 高血暴毙 ${fmt1(cur.act3_high_hp_wipe_rate)}%）</span>
           </div>
           <div class="story-banner-quote">
-            <strong>剧情结论：</strong><span style="color:var(--red);font-weight:800;">满血进 Boss 仍翻车高达 27%～38%</span>，才是低谷期最致命的体验瓶颈；其中「永世沙漏」是高血猎人的头号终结者。
+            <strong>剧情结论：</strong><span style="color:var(--red);font-weight:800;">≥80% 高血进 Boss 仍暴毙高达 27%～38%</span>，才是低谷期最致命的体验瓶颈；其中「永世沙漏」是高血猎人的头号终结者。
           </div>
         </div>
         <div class="story-banner-actions">
@@ -7582,7 +7590,7 @@ function buildAct5Summary() {
             <span class="verdict-title">假设④ 三层暴毙</span>
             <span class="verdict-pill confirmed-red">证实</span>
           </div>
-          <div class="verdict-desc">≥80% 健康血量进三层 Boss 仍翻车高达 27%～38%（本版 ${fmt1(cur.act3_high_hp_wipe_rate)}%），是低谷期最致命的体验瓶颈。</div>
+          <div class="verdict-desc">≥80% 高血进三层 Boss 仍暴毙高达 27%～38%（本版 ${fmt1(cur.act3_high_hp_wipe_rate)}%），是低谷期最致命的体验瓶颈。</div>
         </div>
       </div>
 

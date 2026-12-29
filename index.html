@@ -2503,7 +2503,7 @@
 <div class="filter-status-bar" id="filterStatusBar">
   <div class="filter-chips-group" id="filterChipsGroup">
     <svg class="ui-ico" viewBox="0 0 24 24" style="color:var(--green)" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-    <span>点击任意图形交叉筛选 · 虚线为全量基准</span>
+    <span>点击任意图形即可交叉筛选全部 6,400 局</span>
   </div>
   <div class="filter-stats-right" id="filterStatsRight"></div>
 </div>
@@ -2531,7 +2531,7 @@
 
         <div class="slider-item">
           <div class="slider-head">
-            <span class="slider-label"><span class="swatch" style="background:#b6c6d8"></span>① 弱怪得分</span>
+            <span class="slider-label"><span class="swatch" style="background:#305070;border:1px solid rgba(226,232,240,0.32)"></span>① 弱怪得分</span>
             <span class="slider-val" id="pct-weak">25%</span>
           </div>
           <input type="range" id="w-weak" min="0" max="3" step="0.1" value="1" />
@@ -2539,7 +2539,7 @@
 
         <div class="slider-item">
           <div class="slider-head">
-            <span class="slider-label"><span class="swatch" style="background:#7f9ab8"></span>② 火堆得分</span>
+            <span class="slider-label"><span class="swatch" style="background:#557ea6"></span>② 火堆得分</span>
             <span class="slider-val" id="pct-smith">25%</span>
           </div>
           <input type="range" id="w-smith" min="0" max="3" step="0.1" value="1" />
@@ -2547,7 +2547,7 @@
 
         <div class="slider-item">
           <div class="slider-head">
-            <span class="slider-label"><span class="swatch" style="background:#4f6f94"></span>③ 跳过得分</span>
+            <span class="slider-label"><span class="swatch" style="background:#8fb1d4"></span>③ 跳过得分</span>
             <span class="slider-val" id="pct-skip">25%</span>
           </div>
           <input type="range" id="w-skip" min="0" max="3" step="0.1" value="1" />
@@ -2555,7 +2555,7 @@
 
         <div class="slider-item">
           <div class="slider-head">
-            <span class="slider-label"><span class="swatch" style="background:#2d4a6e;border:1px solid rgba(226,232,240,0.32)"></span>④ 终局得分</span>
+            <span class="slider-label"><span class="swatch" style="background:#dde8f5"></span>④ 终局得分</span>
             <span class="slider-val" id="pct-wipe">25%</span>
           </div>
           <input type="range" id="w-wipe" min="0" max="3" step="0.1" value="1" />
@@ -2665,10 +2665,10 @@
       </div>
       <div class="legend-bar" id="overviewMainLegend">
         <span class="legend-item"><span class="legend-line" style="background:#f8fafc"></span>A10胜率</span>
-        <span class="legend-item"><span class="swatch" style="background:#b6c6d8"></span>①弱怪</span>
-        <span class="legend-item"><span class="swatch" style="background:#7f9ab8"></span>②火堆</span>
-        <span class="legend-item"><span class="swatch" style="background:#4f6f94"></span>③跳过</span>
-        <span class="legend-item"><span class="swatch" style="background:#2d4a6e;border:1px solid rgba(226,232,240,0.32)"></span>④终局</span>
+        <span class="legend-item"><span class="swatch" style="background:#305070;border:1px solid rgba(226,232,240,0.32)"></span>①弱怪</span>
+        <span class="legend-item"><span class="swatch" style="background:#557ea6"></span>②火堆</span>
+        <span class="legend-item"><span class="swatch" style="background:#8fb1d4"></span>③跳过</span>
+        <span class="legend-item"><span class="swatch" style="background:#dde8f5"></span>④终局</span>
       </div>
       <div class="chart-wrap" id="chart-overview-main"></div>
     </article>
@@ -2795,11 +2795,11 @@ const SEMANTIC_COLORS = {
   baseline:     "rgba(226, 232, 240, 0.40)",
   baseLineSoft: "rgba(226, 232, 240, 0.35)",
 
-  // 3) 左上 4 维得分堆叠柱 & 顶栏花瓣图（专属 4 阶低饱和钢蓝阶梯）
-  dimWeak:   "#b6c6d8",
-  dimSmith:  "#7f9ab8",
-  dimSkip:   "#4f6f94",
-  dimWipe:   "#2d4a6e",
+  // 3) 左上 4 维得分堆叠柱 & 顶栏花瓣图（高对比 4 阶钢蓝单色阶梯，底深顶亮）
+  dimWeak:   "#305070",
+  dimSmith:  "#557ea6",
+  dimSkip:   "#8fb1d4",
+  dimWipe:   "#dde8f5",
 
   // 4) 行为分类色（专用于桑基列 ②③、下排卡片 ②③ 及对应深度明细弹层）
   smith:     "#38bdf8",
@@ -2826,10 +2826,10 @@ const FIXED_BOUNDS = {
 };
 
 const DIM_META = [
-  { key: "weak",  label: "① 弱怪得分", shortLabel: "① 弱怪", field: "sample_weak_dmg",       color: SEMANTIC_COLORS.dimWeak,  textColor: "#cbd5e1", unit: "血" },
-  { key: "smith", label: "② 火堆得分", shortLabel: "② 火堆", field: "act1_smith_rate",       color: SEMANTIC_COLORS.dimSmith, textColor: "#9fb8d4", unit: "%" },
-  { key: "skip",  label: "③ 跳过得分", shortLabel: "③ 跳过", field: "act1_late_skip_rate",   color: SEMANTIC_COLORS.dimSkip,  textColor: "#7ea1c9", unit: "%" },
-  { key: "wipe",  label: "④ 终局得分", shortLabel: "④ 终局", field: "act3_high_hp_wipe_rate", color: SEMANTIC_COLORS.dimWipe,  textColor: "#7496bd", unit: "%" }
+  { key: "weak",  label: "① 弱怪得分", shortLabel: "① 弱怪", field: "sample_weak_dmg",       color: SEMANTIC_COLORS.dimWeak,  textColor: "#7ca5cc", unit: "血" },
+  { key: "smith", label: "② 火堆得分", shortLabel: "② 火堆", field: "act1_smith_rate",       color: SEMANTIC_COLORS.dimSmith, textColor: "#8cb4dc", unit: "%" },
+  { key: "skip",  label: "③ 跳过得分", shortLabel: "③ 跳过", field: "act1_late_skip_rate",   color: SEMANTIC_COLORS.dimSkip,  textColor: "#b3cde6", unit: "%" },
+  { key: "wipe",  label: "④ 终局得分", shortLabel: "④ 终局", field: "act3_high_hp_wipe_rate", color: SEMANTIC_COLORS.dimWipe,  textColor: "#e8f0f8", unit: "%" }
 ];
 
 const AppState = {
@@ -3241,7 +3241,7 @@ function renderFilterStatusBar() {
     bar.classed("active", false);
     chipsBox.html(`
       <svg class="ui-ico" viewBox="0 0 24 24" style="color:var(--green)" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-      <span>点击任意图形交叉筛选 · 虚线为全量基准</span>
+      <span>点击任意图形即可交叉筛选全部 6,400 局</span>
     `);
     const allWins = all.filter(r => r[9] === 1).length;
     const allWr = all.length ? (allWins / all.length * 100).toFixed(1) : "-";
@@ -3282,6 +3282,8 @@ function renderFilterStatusBar() {
   const wrColor = filtered.length === 0 ? "#94a3b8" : (fWr >= allWr ? "var(--green)" : "var(--red)");
 
   statsBox.html(`
+    <span class="legend-item" style="color:#9fb0c6;font-size:0.71rem;"><span class="legend-dash" style="border-top-color:rgba(226,232,240,0.68);"></span>虚线=全量基准</span>
+    <span style="color:#33475e;">|</span>
     <span>命中 <strong style="color:#fff;">${filtered.length.toLocaleString()}</strong> 局 (${share}%) · 胜率 <strong style="color:${wrColor};">${filtered.length ? fWr.toFixed(1) + "%" : "-"}</strong> <span style="color:var(--muted);">vs 全量 ${allWr.toFixed(1)}%</span></span>
     <button class="btn-reset-filters" id="btnResetFilters" type="button" style="display:inline-flex;align-items:center;gap:4px;">
       <svg class="ui-ico" viewBox="0 0 24 24" style="width:12px;height:12px;" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -3406,7 +3408,7 @@ function renderOverviewMain(targetSelector = "#chart-overview-main", isMainCross
 
   if (isMainCrossFilter) {
     const dimSwatches = DIM_META.map(dm =>
-      `<span class="legend-item"><span class="swatch" style="background:${dm.color}${dm.key === "wipe" ? ";border:1px solid rgba(226,232,240,0.32)" : ""}"></span>${dm.shortLabel.replace(" ", "")}</span>`
+      `<span class="legend-item"><span class="swatch" style="background:${dm.color}${dm.key === "weak" ? ";border:1px solid rgba(226,232,240,0.32)" : ""}"></span>${dm.shortLabel.replace(" ", "")}</span>`
     ).join("");
     d3.select("#overviewMainLegend").html(`
       <span class="legend-item"><span class="${showSubsetOverlay ? "legend-dash" : "legend-line"}" style="${showSubsetOverlay ? `border-top-color:${SEMANTIC_COLORS.baseLineSoft};` : `background:${SEMANTIC_COLORS.winRate};`}"></span>${showSubsetOverlay ? "全量" : "A10胜率"}</span>
@@ -3599,7 +3601,8 @@ function renderOverviewMain(targetSelector = "#chart-overview-main", isMainCross
       .attr("x", d => x(d.data.build_id)).attr("width", x.bandwidth())
       .attr("y", d => yBot(d[1])).attr("height", d => Math.max(0, yBot(d[0]) - yBot(d[1])))
       .attr("fill", colorMap[k])
-      .attr("opacity", d => (!activeVerBuild || d.data.build_id === activeVerBuild) ? 0.94 : 0.34)
+      .attr("stroke", "#121b28").attr("stroke-width", 1.2)
+      .attr("opacity", d => (!activeVerBuild || d.data.build_id === activeVerBuild) ? 0.96 : 0.34)
       .style("cursor", "pointer")
       .on("mouseenter", (event, d) => {
         const r = d.data;
@@ -4272,16 +4275,6 @@ function renderCfWeak() {
       .attr("stroke-dasharray", "3,3").attr("stroke-width", 1.1).style("pointer-events", "none");
   });
 
-  // 图内右上角极简 -- 全量 小标注
-  const baseTagG = g.append("g").style("pointer-events", "none");
-  const baseTagTxt = baseTagG.append("text").attr("x", iw - 2).attr("y", 8).attr("text-anchor", "end")
-    .attr("fill", "#94a3b8").attr("font-size", 9.8).attr("font-weight", 600).text("全量");
-  const baseTagW = baseTagTxt.node().getComputedTextLength();
-  baseTagG.append("line")
-    .attr("x1", iw - 2 - baseTagW - 15).attr("x2", iw - 2 - baseTagW - 4)
-    .attr("y1", 4.5).attr("y2", 4.5)
-    .attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
-
   // 按掉血段严格分色柱 + 全量灰虚线轮廓
   const basePts = basePct.map((p, i) => ({ dmg: i, p, n: baseBins[i] }));
   const actPts = scopePct.map((p, i) => ({ dmg: i, p, n: scopeBins[i] }));
@@ -4766,15 +4759,6 @@ function renderCfSkip() {
   gBot.append("line").attr("x1", cutX).attr("x2", cutX).attr("y1", 0).attr("y2", botH)
     .attr("stroke", "rgba(148, 163, 184, 0.65)").attr("stroke-dasharray", "3,3").attr("stroke-width", 1.2).style("pointer-events", "none");
 
-  const botTagG = gBot.append("g").style("pointer-events", "none");
-  const botTagTxt = botTagG.append("text").attr("x", iw - 2).attr("y", 9).attr("text-anchor", "end")
-    .attr("fill", "#94a3b8").attr("font-size", 9.8).attr("font-weight", 600).text("全量");
-  const botTagW = botTagTxt.node().getComputedTextLength();
-  botTagG.append("line")
-    .attr("x1", iw - 2 - botTagW - 15).attr("x2", iw - 2 - botTagW - 4)
-    .attr("y1", 5.5).attr("y2", 5.5)
-    .attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
-
   bins.forEach(d => {
     const bx = x(d.key), bw = x.bandwidth();
     const isDim = selSkip != null && selSkip !== d.side;
@@ -4960,13 +4944,6 @@ function renderCfWipe() {
     .attr("stroke", "rgba(255, 255, 255, 0.72)").attr("stroke-dasharray", "3,2").attr("stroke-width", 1.3);
   g.append("text").attr("x", xHist(8) + 3).attr("y", histTop + 11).attr("fill", "#e2e8f0").attr("font-size", 9.8).attr("font-weight", 700).text("≥80%");
 
-  // 将 -- 全量 移至直方图左上角空档（0%~30% 天然留白处），让顶行更松快
-  const hpBaseG = g.append("g").style("pointer-events", "none");
-  hpBaseG.append("line").attr("x1", 4).attr("x2", 15).attr("y1", histTop + 7.5).attr("y2", histTop + 7.5)
-    .attr("stroke", SEMANTIC_COLORS.baseline).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
-  hpBaseG.append("text").attr("x", 18).attr("y", histTop + 11).attr("text-anchor", "start")
-    .attr("fill", "#94a3b8").attr("font-size", 9.6).attr("font-weight", 600).text("全量");
-
   if (medHp != null) {
     const mx = xHist(Math.min(10, medHp / 10));
     g.append("line").attr("x1", mx).attr("x2", mx).attr("y1", histTop).attr("y2", histTop + histH)
@@ -4974,25 +4951,12 @@ function renderCfWipe() {
       .style("pointer-events", "none");
   }
 
-  // ===== 下半：三层 Boss 3 段遭遇结局堆叠条（仅保留 ■通关 ■高血暴毙 ■残血战败，无多余 -- 全量） =====
+  // ===== 下半：三层 Boss 3 段遭遇结局堆叠条（复用顶部胶囊与桑基第4列三色，不重复画图例） =====
   const fullL = -m.left + 8, fullW = W - 16;
   const sepY = histTop + histH + 20;
   g.append("line").attr("x1", fullL).attr("x2", fullL + fullW).attr("y1", sepY).attr("y2", sepY).attr("stroke", "#253447").attr("stroke-dasharray", "3,3");
-
-  const wipeLegG = g.append("g");
-  const wLegY = sepY + 12;
-  let wCurX = fullL;
-  [
-    { c: SEMANTIC_COLORS.good,    t: "通关" },
-    { c: SEMANTIC_COLORS.bad,     t: "高血暴毙" },
-    { c: SEMANTIC_COLORS.lowWipe, t: "残血战败" }
-  ].forEach(it => {
-    wipeLegG.append("rect").attr("x", wCurX).attr("y", wLegY - 4).attr("width", 8).attr("height", 8).attr("rx", 1.5).attr("fill", it.c);
-    wCurX += 12;
-    const lt = wipeLegG.append("text").attr("x", wCurX).attr("y", wLegY + 3.5)
-      .attr("fill", "#cbd5e1").attr("font-size", 10.2).attr("font-weight", 600).text(it.t);
-    wCurX += lt.node().getComputedTextLength() + 10;
-  });
+  g.append("text").attr("x", fullL).attr("y", sepY + 13).attr("fill", "#9fb0c6").attr("font-size", 10.2).attr("font-weight", 700)
+    .text("三层 Boss 遭遇");
 
   const bossRows = bossNames.map((name, bIdx) => {
     const bAllEnc = all.filter(r => runHitBoss(r, bIdx));
@@ -5009,7 +4973,7 @@ function renderCfWipe() {
     };
   });
 
-  const bTop = sepY + 21;
+  const bTop = sepY + 18;
   const bH = Math.max(82, ih - bTop);
   const yB = d3.scaleBand().domain(bossRows.map(d => d.name)).range([bTop, bTop + bH]).padding(0.22);
   const lblW = 74, rightW = 48;
@@ -7067,7 +7031,7 @@ function renderStoryExpandedPanel() {
   const totalStr = AppState.data.meta.total_runs.toLocaleString();
   if (tabId === "overview") {
     const storyDimLegend = DIM_META.map(dm =>
-      `<span class="legend-item"><span class="swatch" style="background:${dm.color}${dm.key === "wipe" ? ";border:1px solid rgba(226,232,240,0.32)" : ""}"></span>${dm.label}</span>`
+      `<span class="legend-item"><span class="swatch" style="background:${dm.color}${dm.key === "weak" ? ";border:1px solid rgba(226,232,240,0.32)" : ""}"></span>${dm.label}</span>`
     ).join("");
     detailHost.innerHTML = `
       <div class="detail-module">
